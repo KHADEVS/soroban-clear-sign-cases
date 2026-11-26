@@ -1,4 +1,4 @@
-[not described: Stellar Asset Contract whose asset does not hash to its ID]
+[not described: no asset the wallet holds hashes to this contract ID]
 Contract           CBFWQUVJMK7AEEGB2NJAE5KIHEJWOK4EZ5FWKCHE6VIRI53ZGPM5KQW6
 Function           transfer
 arg 0              GAXK4ABJ673Y2PJ2HFOHSA2Z3BQ532KLWAWYCGKAVFDUBBKXUTJE555M

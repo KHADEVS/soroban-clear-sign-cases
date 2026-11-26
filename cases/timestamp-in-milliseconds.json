@@ -1,0 +1,61 @@
+{
+  "id": "timestamp-in-milliseconds",
+  "title": "A timestamp field that holds milliseconds: the whole call is raw",
+  "draft_sections": [
+    "3.2",
+    "4.4"
+  ],
+  "invocation": {
+    "contract_address": "CDHV7JP3JJ2VKZO7ANQOF2OHSOZYSPL5N2JLIHWZ5AOG66PE7Y2QE4M5",
+    "function_name": "submit_price",
+    "args": [
+      {
+        "address": "GAXK4ABJ673Y2PJ2HFOHSA2Z3BQ532KLWAWYCGKAVFDUBBKXUTJE555M"
+      },
+      {
+        "i128": "123456789"
+      },
+      {
+        "u64": "1795442400000"
+      }
+    ]
+  },
+  "contracts": {
+    "CDHV7JP3JJ2VKZO7ANQOF2OHSOZYSPL5N2JLIHWZ5AOG66PE7Y2QE4M5": {
+      "kind": "wasm",
+      "wasm_hash": "e02a9c4fdf397277d65ebc5e4bd3d546bd00113ce281e541b1a92efffb17f88f"
+    }
+  },
+  "descriptors": [
+    "descriptors/crafted/oracle.json"
+  ],
+  "notes": [
+    "Crafted after the oracle input seen in the survey, whose package_timestamp is in milliseconds. Read as seconds it is past 9999-12-31T23:59:59Z, has no RFC 3339 form, and §3.2 makes it a check failure. A curator who mistakes the unit gets a raw call, not a wrong date."
+  ],
+  "expected": {
+    "operations": [
+      {
+        "invocation": {
+          "contract": "CDHV7JP3JJ2VKZO7ANQOF2OHSOZYSPL5N2JLIHWZ5AOG66PE7Y2QE4M5",
+          "described": false,
+          "function": "submit_price",
+          "not_described": "argument check failed: \"Time\": 1795442400000 has no RFC 3339 form (past 9999-12-31T23:59:59Z)",
+          "raw": [
+            {
+              "label": "updater",
+              "value": "GAXK4ABJ673Y2PJ2HFOHSA2Z3BQ532KLWAWYCGKAVFDUBBKXUTJE555M"
+            },
+            {
+              "label": "price",
+              "value": "123456789"
+            },
+            {
+              "label": "package_timestamp",
+              "value": "1795442400000"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

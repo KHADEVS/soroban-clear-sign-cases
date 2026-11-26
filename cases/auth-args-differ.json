@@ -58,8 +58,8 @@
   ],
   "notes": [
     "Reconstruction of the issue's shape: the call takes (from: Address, id: u64) and its authorization carries (token: Address, id: u64). The real transaction (eca9efdd…18af) is older than the public Horizon history (SDF's starts at ledger 59,240,161), so the function name and addresses here are made up.",
-    "With auth wrongly set to true, the argument check passes (same arity, same types) and the token contract is labelled \"From\": the limitation the draft documents.",
-    "The entry's credentials name the authorizer (the user), and the field labelled From holds a contract that is not the user. A rule that checks the authorizer-naming field against the credential address would catch this case, at the root and in sub-invocations alike, because every node of an entry is authorized by the same address."
+    "The descriptor sets auth to [\"from\"] although the function demands authorization over other arguments. The argument check passes (same arity, same types), but the address at the auth path is the token contract, not the entry's authorizer, so the node is raw and no contract is labelled \"From\".",
+    "The check cannot see a wrong assertion when the first argument happens to be the authorizer too."
   ],
   "expected": {
     "operations": [
@@ -102,19 +102,9 @@
         "tree": {
           "display": {
             "contract": "CAACULRZ2P264FJ2N5BCCZ3NLJFD5XCGUP2Q35XNJZWK2OVNCNQBKC3X",
-            "described": true,
-            "fields": [
-              {
-                "label": "From",
-                "value": "CCGLOJGKOQ2PFAU2JFAY6X66PZOBOP7DCVHFTRJ37E2II3Z6CRFLVVGW"
-              },
-              {
-                "label": "ID",
-                "value": "7"
-              }
-            ],
+            "described": false,
             "function": "claim",
-            "intent": "Claim",
+            "not_described": "the address at the auth path (CCGLOJGKOQ2PFAU2JFAY6X66PZOBOP7DCVHFTRJ37E2II3Z6CRFLVVGW) is not the entry's authorizer",
             "raw": [
               {
                 "label": "arg 0",

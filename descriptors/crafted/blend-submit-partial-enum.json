@@ -1,0 +1,50 @@
+{
+  "functions": {
+    "submit": {
+      "fields": [
+        {
+          "format": "enum",
+          "label": "Action 1",
+          "path": [
+            "requests",
+            0,
+            "request_type"
+          ],
+          "values": {
+            "0": "Supply",
+            "1": "Withdraw",
+            "2": "Supply collateral",
+            "4": "Borrow"
+          }
+        },
+        {
+          "format": "amount",
+          "label": "Amount 1",
+          "path": [
+            "requests",
+            0,
+            "amount"
+          ],
+          "token": {
+            "path": [
+              "requests",
+              0,
+              "address"
+            ]
+          }
+        },
+        {
+          "label": "Account",
+          "path": [
+            "from"
+          ]
+        }
+      ],
+      "intent": "Update lending position"
+    }
+  },
+  "version": 1,
+  "wasm_hashes": [
+    "0e4f8f45b94e6b0d017a496ac5620ad0e3f866533cf45acd2b070bedda1e7356"
+  ]
+}

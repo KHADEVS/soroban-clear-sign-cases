@@ -79,7 +79,7 @@
     "descriptors/crafted/kale-plant.json"
   ],
   "notes": [
-    "The entry of kale-plant-legacy-credentials with its credentials switched to ADDRESS_V2 (CAP-71), everything else unchanged. Now plant is described through its descriptor and the burn through §5.3."
+    "The entry of kale-plant-legacy-credentials with its credentials switched to ADDRESS_V2 (CAP-71), everything else unchanged. Signed alone, its preimage carries the address, so plant is described through its descriptor (auth names farmer, who is that address) and the burn through §5.3."
   ],
   "expected": {
     "operations": [],
@@ -108,11 +108,11 @@
             "intent": "Stake tokens",
             "raw": [
               {
-                "label": "arg 0",
+                "label": "farmer",
                 "value": "GA67XL6BKALWWXL6HKA2Q63C5IUJ4E4NQVMJ5NGMSVXQ2BBSCI3OQJ3U"
               },
               {
-                "label": "arg 1",
+                "label": "amount",
                 "value": "6408734"
               }
             ]
@@ -120,6 +120,7 @@
           "sub_invocations": [
             {
               "display": {
+                "asset": "KALE (issuer GBDVX4VELCDSQ54KQJYTNHXAHFLBCA77ZY2USQBM4CSHTTV7DME7KALE)",
                 "contract": "CB23WRDQWGSP6YPMY4UV5C4OW5CBTXKYN3XEATG7KJEZCXMJBYEHOUOV",
                 "described": true,
                 "fields": [
@@ -136,11 +137,11 @@
                 "intent": "Burn tokens",
                 "raw": [
                   {
-                    "label": "arg 0",
+                    "label": "from",
                     "value": "GA67XL6BKALWWXL6HKA2Q63C5IUJ4E4NQVMJ5NGMSVXQ2BBSCI3OQJ3U"
                   },
                   {
-                    "label": "arg 1",
+                    "label": "amount",
                     "value": "6408734"
                   }
                 ]

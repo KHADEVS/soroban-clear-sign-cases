@@ -1,6 +1,6 @@
 use soroban_clear_sign_cases::case::{to_text, Case};
 use soroban_clear_sign_cases::descriptor::parse_strict;
-use soroban_clear_sign_cases::render::{clean_symbol, duration, rfc3339, scaled};
+use soroban_clear_sign_cases::render::{duration, rfc3339, scaled, shown_symbol};
 use std::fs;
 use std::path::Path;
 
@@ -23,7 +23,7 @@ fn every_case_still_renders_as_recorded() {
         );
         n += 1;
     }
-    assert!(n >= 13);
+    assert!(n >= 23);
 }
 
 #[test]
@@ -62,6 +62,7 @@ fn timestamps_and_durations() {
     // §3.3's examples
     assert_eq!(duration(2_592_000), "30d");
     assert_eq!(duration(5_400), "1h 30m");
+    assert_eq!(duration(3_601), "1h 1s");
     assert_eq!(duration(90_061), "1d 1h 1m 1s");
     assert_eq!(duration(0), "0s");
 }
@@ -74,11 +75,13 @@ fn duplicate_keys_are_refused_at_any_depth() {
 
 #[test]
 fn symbols_are_sanitized() {
-    assert_eq!(clean_symbol("USDC").as_deref(), Some("USDC"));
-    assert_eq!(clean_symbol("USD\u{202e}C"), None);
-    assert_eq!(clean_symbol("A\nB"), None);
+    assert_eq!(shown_symbol("USDC").as_deref(), Some("USDC"));
+    assert_eq!(shown_symbol("USD\u{202e}C"), None);
+    assert_eq!(shown_symbol("A\nB"), None);
+    assert_eq!(shown_symbol(""), None);
+    assert_eq!(shown_symbol("\u{c9}UR"), None);
     assert_eq!(
-        clean_symbol(&"X".repeat(40)).as_deref(),
+        shown_symbol(&"X".repeat(40)).as_deref(),
         Some(format!("{}…", "X".repeat(32)).as_str())
     );
 }

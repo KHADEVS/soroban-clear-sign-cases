@@ -1,0 +1,1230 @@
+{
+  "id": "kale-batch-plant-no-descriptor",
+  "title": "Legacy entries whose root is not described: the SAC burn below is raw too",
+  "draft_sections": [
+    "5.2",
+    "5.3",
+    "6"
+  ],
+  "transaction": "real/kale-batch-plant.json",
+  "descriptors": [],
+  "notes": [
+    "The same transaction with no descriptor for plant. Under the legacy rule nothing below an undescribed root is described, so the SAC burn that §5.3 describes on its own with other credentials stays raw."
+  ],
+  "expected": {
+    "operations": [
+      {
+        "invocation": {
+          "contract": "CCISQHV7UC3NZQ5WGADCNDYCG4FRWNKPISEGPLKADC3FFYEBG7QYIPRO",
+          "described": false,
+          "function": "batch_plant",
+          "not_described": "no descriptor for this Wasm",
+          "raw": [
+            {
+              "label": "invoker",
+              "value": "GDYV5FD247LAKQD5DPMB5GW4VUF7JI42PDSVTVUZK5EWKWDSOR4SWNFB"
+            },
+            {
+              "label": "kale_contract",
+              "value": "CDL74RF5BLYR2YBLCCI7F5FB6TPSCLKEJUBSD2RSVWZ4YHF3VMFAIGWA"
+            },
+            {
+              "label": "farmers",
+              "value": "{\"vec\":[{\"address\":\"GA67XL6BKALWWXL6HKA2Q63C5IUJ4E4NQVMJ5NGMSVXQ2BBSCI3OQJ3U\"},{\"address\":\"GCDYVEGJRPAL6RWJEBDQS6MOPPOECHPEP7AWPE4SBQWIGVOFOTXDA4F2\"},{\"address\":\"GDJXOG4ME77LGWLE6D7REQ42AM5B5V6SK55WY5M7EWWD4KYQ4E3HG636\"},{\"address\":\"GBERTOYTEPHV5LK7L46DWL7YJJL62QYOOBPKQAIIHCJ6SQYSJRQLJ3C3\"},{\"address\":\"GBY5NUBAXQEWXOG56XUV5MWGUQTBQJRTPE6SGW5A3RME3ASW6GFN2HG2\"},{\"address\":\"GA2X6WDAG7JARDUO6PBSST6NGZEUZUAUAIMJM5NWSSZ7BHXXNSPICPB4\"},{\"address\":\"GD2DST6NXMBDPEDPG6HTMOXLD5CR43FGLH2QM5AEVTXSW6AMSGAYSRTS\"},{\"address\":\"GCFBFG55COSNSNQJHRSPX5KLECPGHBXT3PGJVQPRODXP2UWM3BBLIZOW\"},{\"address\":\"GCVRF3WUTF4PUASGOD3HVG3E3LP52AA2RTMR2QH64ZGUCIC6TTIKWSRT\"},{\"address\":\"GBTETNDFSFRCDSJDZA2WV3KOES7PNFK6WYOWBIUJI2UIN67CD2APZMXZ\"},{\"address\":\"GAKNTCSM7SPRIR7QPH3ENA6SNVA3EFWVP5BPVC6NMCW66OCSVTJZOCLC\"},{\"address\":\"GAAMB3MD336AONIIJXZ7CFHJWXLLXECACL7C4NLLVYQB6N26UVS5MGY3\"},{\"address\":\"GAZJQRI3JBDG4ZXG2IMMUR4T6YFKVYAYVLPFXB7VMDR5KXPHUH6CMDPN\"},{\"address\":\"GAZQWEVJUBGCCYOJYYGOJYYKZVKUMPGBDJQFFCG6IAKUV5ZJSOYB2ST3\"},{\"address\":\"GDRV6Z2AMDSQ74C3TKN6PJVJ24XIXLXDDBFN6JGLYYDSD6XGLYQ22KBR\"},{\"address\":\"GAGLDZRIUQZQW722XUP53DWW6VATBPIEB4VZLAXTL5XODUKL266BPPGJ\"},{\"address\":\"GAW4FMYN6QOLT2FCRTQAJNW6JN56UBEMMPFB3PQL6GGZYN2O5UCO2I7M\"},{\"address\":\"GCH3G6DDWRVCYTR3BP6NIX6HOSVZVFGXUO3L2QYIZKYD6KGDRCHAOJIK\"},{\"address\":\"GBQDFQ7LHYM5UIIJ4O7GSAHG3J6H3A24YAJSIBGFC4F3GTM6UBEZCZLU\"},{\"address\":\"GAJCBZ5ONTXM5BKBGA3SOLAPKDF67ERMULDQBVHNAOTPZJOHAPYZRLE3\"},{\"address\":\"GBMO5MH33KGTZLVQRMYTWEYBMH7JEQN2W373P2TBNYVCG3NEIDF7ZEYX\"},{\"address\":\"GCOFVETXAKVNLQPYGFEQH24EXS2O3ZUJCMB5X5PVM35E35OXO2EYAFOO\"},{\"address\":\"GCSYERCHBTGYWKQTKM4QKNSDBDSG272ZURKNGUSQ2X4PUHBVLBGA32PV\"},{\"address\":\"GBU4EOFO2JZNSLZQ2SKJ4SDHPBN4C4AIN4BZKCAIYVYSGUVYH6MZND37\"},{\"address\":\"GDMHQGWXWVEG2UIDLXZ7HSKZVYOURG4QOFAMGUY46LDFLXXIGF2J4CLY\"}]}"
+            },
+            {
+              "label": "amounts",
+              "value": "{\"vec\":[{\"i128\":\"6408734\"},{\"i128\":\"4563528\"},{\"i128\":\"6263850\"},{\"i128\":\"5793199\"},{\"i128\":\"4707022\"},{\"i128\":\"5999037\"},{\"i128\":\"4936857\"},{\"i128\":\"5277497\"},{\"i128\":\"4561583\"},{\"i128\":\"5685958\"},{\"i128\":\"5639724\"},{\"i128\":\"6460327\"},{\"i128\":\"5876988\"},{\"i128\":\"6080771\"},{\"i128\":\"5269355\"},{\"i128\":\"6172933\"},{\"i128\":\"6347286\"},{\"i128\":\"4709751\"},{\"i128\":\"4695112\"},{\"i128\":\"5748836\"},{\"i128\":\"4648694\"},{\"i128\":\"5914356\"},{\"i128\":\"4612919\"},{\"i128\":\"5438297\"},{\"i128\":\"6349367\"}]}"
+            }
+          ]
+        },
+        "auth": [
+          {
+            "credentials": {
+              "address": "GDYV5FD247LAKQD5DPMB5GW4VUF7JI42PDSVTVUZK5EWKWDSOR4SWNFB",
+              "kind": "address (legacy)",
+              "note": "the signature does not cover this address",
+              "signature_expiration_ledger": 65546419
+            },
+            "tree": {
+              "display": {
+                "contract": "CCISQHV7UC3NZQ5WGADCNDYCG4FRWNKPISEGPLKADC3FFYEBG7QYIPRO",
+                "described": false,
+                "function": "batch_plant",
+                "not_described": "legacy credentials and the entry's root node is not described",
+                "raw": [
+                  {
+                    "label": "arg 0",
+                    "value": "GDYV5FD247LAKQD5DPMB5GW4VUF7JI42PDSVTVUZK5EWKWDSOR4SWNFB"
+                  },
+                  {
+                    "label": "arg 1",
+                    "value": "CDL74RF5BLYR2YBLCCI7F5FB6TPSCLKEJUBSD2RSVWZ4YHF3VMFAIGWA"
+                  },
+                  {
+                    "label": "arg 2",
+                    "value": "{\"vec\":[{\"address\":\"GA67XL6BKALWWXL6HKA2Q63C5IUJ4E4NQVMJ5NGMSVXQ2BBSCI3OQJ3U\"},{\"address\":\"GCDYVEGJRPAL6RWJEBDQS6MOPPOECHPEP7AWPE4SBQWIGVOFOTXDA4F2\"},{\"address\":\"GDJXOG4ME77LGWLE6D7REQ42AM5B5V6SK55WY5M7EWWD4KYQ4E3HG636\"},{\"address\":\"GBERTOYTEPHV5LK7L46DWL7YJJL62QYOOBPKQAIIHCJ6SQYSJRQLJ3C3\"},{\"address\":\"GBY5NUBAXQEWXOG56XUV5MWGUQTBQJRTPE6SGW5A3RME3ASW6GFN2HG2\"},{\"address\":\"GA2X6WDAG7JARDUO6PBSST6NGZEUZUAUAIMJM5NWSSZ7BHXXNSPICPB4\"},{\"address\":\"GD2DST6NXMBDPEDPG6HTMOXLD5CR43FGLH2QM5AEVTXSW6AMSGAYSRTS\"},{\"address\":\"GCFBFG55COSNSNQJHRSPX5KLECPGHBXT3PGJVQPRODXP2UWM3BBLIZOW\"},{\"address\":\"GCVRF3WUTF4PUASGOD3HVG3E3LP52AA2RTMR2QH64ZGUCIC6TTIKWSRT\"},{\"address\":\"GBTETNDFSFRCDSJDZA2WV3KOES7PNFK6WYOWBIUJI2UIN67CD2APZMXZ\"},{\"address\":\"GAKNTCSM7SPRIR7QPH3ENA6SNVA3EFWVP5BPVC6NMCW66OCSVTJZOCLC\"},{\"address\":\"GAAMB3MD336AONIIJXZ7CFHJWXLLXECACL7C4NLLVYQB6N26UVS5MGY3\"},{\"address\":\"GAZJQRI3JBDG4ZXG2IMMUR4T6YFKVYAYVLPFXB7VMDR5KXPHUH6CMDPN\"},{\"address\":\"GAZQWEVJUBGCCYOJYYGOJYYKZVKUMPGBDJQFFCG6IAKUV5ZJSOYB2ST3\"},{\"address\":\"GDRV6Z2AMDSQ74C3TKN6PJVJ24XIXLXDDBFN6JGLYYDSD6XGLYQ22KBR\"},{\"address\":\"GAGLDZRIUQZQW722XUP53DWW6VATBPIEB4VZLAXTL5XODUKL266BPPGJ\"},{\"address\":\"GAW4FMYN6QOLT2FCRTQAJNW6JN56UBEMMPFB3PQL6GGZYN2O5UCO2I7M\"},{\"address\":\"GCH3G6DDWRVCYTR3BP6NIX6HOSVZVFGXUO3L2QYIZKYD6KGDRCHAOJIK\"},{\"address\":\"GBQDFQ7LHYM5UIIJ4O7GSAHG3J6H3A24YAJSIBGFC4F3GTM6UBEZCZLU\"},{\"address\":\"GAJCBZ5ONTXM5BKBGA3SOLAPKDF67ERMULDQBVHNAOTPZJOHAPYZRLE3\"},{\"address\":\"GBMO5MH33KGTZLVQRMYTWEYBMH7JEQN2W373P2TBNYVCG3NEIDF7ZEYX\"},{\"address\":\"GCOFVETXAKVNLQPYGFEQH24EXS2O3ZUJCMB5X5PVM35E35OXO2EYAFOO\"},{\"address\":\"GCSYERCHBTGYWKQTKM4QKNSDBDSG272ZURKNGUSQ2X4PUHBVLBGA32PV\"},{\"address\":\"GBU4EOFO2JZNSLZQ2SKJ4SDHPBN4C4AIN4BZKCAIYVYSGUVYH6MZND37\"},{\"address\":\"GDMHQGWXWVEG2UIDLXZ7HSKZVYOURG4QOFAMGUY46LDFLXXIGF2J4CLY\"}]}"
+                  },
+                  {
+                    "label": "arg 3",
+                    "value": "{\"vec\":[{\"i128\":\"6408734\"},{\"i128\":\"4563528\"},{\"i128\":\"6263850\"},{\"i128\":\"5793199\"},{\"i128\":\"4707022\"},{\"i128\":\"5999037\"},{\"i128\":\"4936857\"},{\"i128\":\"5277497\"},{\"i128\":\"4561583\"},{\"i128\":\"5685958\"},{\"i128\":\"5639724\"},{\"i128\":\"6460327\"},{\"i128\":\"5876988\"},{\"i128\":\"6080771\"},{\"i128\":\"5269355\"},{\"i128\":\"6172933\"},{\"i128\":\"6347286\"},{\"i128\":\"4709751\"},{\"i128\":\"4695112\"},{\"i128\":\"5748836\"},{\"i128\":\"4648694\"},{\"i128\":\"5914356\"},{\"i128\":\"4612919\"},{\"i128\":\"5438297\"},{\"i128\":\"6349367\"}]}"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "credentials": {
+              "address": "GA67XL6BKALWWXL6HKA2Q63C5IUJ4E4NQVMJ5NGMSVXQ2BBSCI3OQJ3U",
+              "kind": "address (legacy)",
+              "note": "the signature does not cover this address",
+              "signature_expiration_ledger": 65551358
+            },
+            "tree": {
+              "display": {
+                "contract": "CDL74RF5BLYR2YBLCCI7F5FB6TPSCLKEJUBSD2RSVWZ4YHF3VMFAIGWA",
+                "described": false,
+                "function": "plant",
+                "not_described": "legacy credentials and the entry's root node is not described",
+                "raw": [
+                  {
+                    "label": "arg 0",
+                    "value": "GA67XL6BKALWWXL6HKA2Q63C5IUJ4E4NQVMJ5NGMSVXQ2BBSCI3OQJ3U"
+                  },
+                  {
+                    "label": "arg 1",
+                    "value": "6408734"
+                  }
+                ]
+              },
+              "sub_invocations": [
+                {
+                  "display": {
+                    "contract": "CB23WRDQWGSP6YPMY4UV5C4OW5CBTXKYN3XEATG7KJEZCXMJBYEHOUOV",
+                    "described": false,
+                    "function": "burn",
+                    "not_described": "legacy credentials and the entry's root node is not described",
+                    "raw": [
+                      {
+                        "label": "arg 0",
+                        "value": "GA67XL6BKALWWXL6HKA2Q63C5IUJ4E4NQVMJ5NGMSVXQ2BBSCI3OQJ3U"
+                      },
+                      {
+                        "label": "arg 1",
+                        "value": "6408734"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "credentials": {
+              "address": "GCDYVEGJRPAL6RWJEBDQS6MOPPOECHPEP7AWPE4SBQWIGVOFOTXDA4F2",
+              "kind": "address (legacy)",
+              "note": "the signature does not cover this address",
+              "signature_expiration_ledger": 65551358
+            },
+            "tree": {
+              "display": {
+                "contract": "CDL74RF5BLYR2YBLCCI7F5FB6TPSCLKEJUBSD2RSVWZ4YHF3VMFAIGWA",
+                "described": false,
+                "function": "plant",
+                "not_described": "legacy credentials and the entry's root node is not described",
+                "raw": [
+                  {
+                    "label": "arg 0",
+                    "value": "GCDYVEGJRPAL6RWJEBDQS6MOPPOECHPEP7AWPE4SBQWIGVOFOTXDA4F2"
+                  },
+                  {
+                    "label": "arg 1",
+                    "value": "4563528"
+                  }
+                ]
+              },
+              "sub_invocations": [
+                {
+                  "display": {
+                    "contract": "CB23WRDQWGSP6YPMY4UV5C4OW5CBTXKYN3XEATG7KJEZCXMJBYEHOUOV",
+                    "described": false,
+                    "function": "burn",
+                    "not_described": "legacy credentials and the entry's root node is not described",
+                    "raw": [
+                      {
+                        "label": "arg 0",
+                        "value": "GCDYVEGJRPAL6RWJEBDQS6MOPPOECHPEP7AWPE4SBQWIGVOFOTXDA4F2"
+                      },
+                      {
+                        "label": "arg 1",
+                        "value": "4563528"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "credentials": {
+              "address": "GDJXOG4ME77LGWLE6D7REQ42AM5B5V6SK55WY5M7EWWD4KYQ4E3HG636",
+              "kind": "address (legacy)",
+              "note": "the signature does not cover this address",
+              "signature_expiration_ledger": 65551358
+            },
+            "tree": {
+              "display": {
+                "contract": "CDL74RF5BLYR2YBLCCI7F5FB6TPSCLKEJUBSD2RSVWZ4YHF3VMFAIGWA",
+                "described": false,
+                "function": "plant",
+                "not_described": "legacy credentials and the entry's root node is not described",
+                "raw": [
+                  {
+                    "label": "arg 0",
+                    "value": "GDJXOG4ME77LGWLE6D7REQ42AM5B5V6SK55WY5M7EWWD4KYQ4E3HG636"
+                  },
+                  {
+                    "label": "arg 1",
+                    "value": "6263850"
+                  }
+                ]
+              },
+              "sub_invocations": [
+                {
+                  "display": {
+                    "contract": "CB23WRDQWGSP6YPMY4UV5C4OW5CBTXKYN3XEATG7KJEZCXMJBYEHOUOV",
+                    "described": false,
+                    "function": "burn",
+                    "not_described": "legacy credentials and the entry's root node is not described",
+                    "raw": [
+                      {
+                        "label": "arg 0",
+                        "value": "GDJXOG4ME77LGWLE6D7REQ42AM5B5V6SK55WY5M7EWWD4KYQ4E3HG636"
+                      },
+                      {
+                        "label": "arg 1",
+                        "value": "6263850"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "credentials": {
+              "address": "GBERTOYTEPHV5LK7L46DWL7YJJL62QYOOBPKQAIIHCJ6SQYSJRQLJ3C3",
+              "kind": "address (legacy)",
+              "note": "the signature does not cover this address",
+              "signature_expiration_ledger": 65551358
+            },
+            "tree": {
+              "display": {
+                "contract": "CDL74RF5BLYR2YBLCCI7F5FB6TPSCLKEJUBSD2RSVWZ4YHF3VMFAIGWA",
+                "described": false,
+                "function": "plant",
+                "not_described": "legacy credentials and the entry's root node is not described",
+                "raw": [
+                  {
+                    "label": "arg 0",
+                    "value": "GBERTOYTEPHV5LK7L46DWL7YJJL62QYOOBPKQAIIHCJ6SQYSJRQLJ3C3"
+                  },
+                  {
+                    "label": "arg 1",
+                    "value": "5793199"
+                  }
+                ]
+              },
+              "sub_invocations": [
+                {
+                  "display": {
+                    "contract": "CB23WRDQWGSP6YPMY4UV5C4OW5CBTXKYN3XEATG7KJEZCXMJBYEHOUOV",
+                    "described": false,
+                    "function": "burn",
+                    "not_described": "legacy credentials and the entry's root node is not described",
+                    "raw": [
+                      {
+                        "label": "arg 0",
+                        "value": "GBERTOYTEPHV5LK7L46DWL7YJJL62QYOOBPKQAIIHCJ6SQYSJRQLJ3C3"
+                      },
+                      {
+                        "label": "arg 1",
+                        "value": "5793199"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "credentials": {
+              "address": "GBY5NUBAXQEWXOG56XUV5MWGUQTBQJRTPE6SGW5A3RME3ASW6GFN2HG2",
+              "kind": "address (legacy)",
+              "note": "the signature does not cover this address",
+              "signature_expiration_ledger": 65551358
+            },
+            "tree": {
+              "display": {
+                "contract": "CDL74RF5BLYR2YBLCCI7F5FB6TPSCLKEJUBSD2RSVWZ4YHF3VMFAIGWA",
+                "described": false,
+                "function": "plant",
+                "not_described": "legacy credentials and the entry's root node is not described",
+                "raw": [
+                  {
+                    "label": "arg 0",
+                    "value": "GBY5NUBAXQEWXOG56XUV5MWGUQTBQJRTPE6SGW5A3RME3ASW6GFN2HG2"
+                  },
+                  {
+                    "label": "arg 1",
+                    "value": "4707022"
+                  }
+                ]
+              },
+              "sub_invocations": [
+                {
+                  "display": {
+                    "contract": "CB23WRDQWGSP6YPMY4UV5C4OW5CBTXKYN3XEATG7KJEZCXMJBYEHOUOV",
+                    "described": false,
+                    "function": "burn",
+                    "not_described": "legacy credentials and the entry's root node is not described",
+                    "raw": [
+                      {
+                        "label": "arg 0",
+                        "value": "GBY5NUBAXQEWXOG56XUV5MWGUQTBQJRTPE6SGW5A3RME3ASW6GFN2HG2"
+                      },
+                      {
+                        "label": "arg 1",
+                        "value": "4707022"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "credentials": {
+              "address": "GA2X6WDAG7JARDUO6PBSST6NGZEUZUAUAIMJM5NWSSZ7BHXXNSPICPB4",
+              "kind": "address (legacy)",
+              "note": "the signature does not cover this address",
+              "signature_expiration_ledger": 65551358
+            },
+            "tree": {
+              "display": {
+                "contract": "CDL74RF5BLYR2YBLCCI7F5FB6TPSCLKEJUBSD2RSVWZ4YHF3VMFAIGWA",
+                "described": false,
+                "function": "plant",
+                "not_described": "legacy credentials and the entry's root node is not described",
+                "raw": [
+                  {
+                    "label": "arg 0",
+                    "value": "GA2X6WDAG7JARDUO6PBSST6NGZEUZUAUAIMJM5NWSSZ7BHXXNSPICPB4"
+                  },
+                  {
+                    "label": "arg 1",
+                    "value": "5999037"
+                  }
+                ]
+              },
+              "sub_invocations": [
+                {
+                  "display": {
+                    "contract": "CB23WRDQWGSP6YPMY4UV5C4OW5CBTXKYN3XEATG7KJEZCXMJBYEHOUOV",
+                    "described": false,
+                    "function": "burn",
+                    "not_described": "legacy credentials and the entry's root node is not described",
+                    "raw": [
+                      {
+                        "label": "arg 0",
+                        "value": "GA2X6WDAG7JARDUO6PBSST6NGZEUZUAUAIMJM5NWSSZ7BHXXNSPICPB4"
+                      },
+                      {
+                        "label": "arg 1",
+                        "value": "5999037"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "credentials": {
+              "address": "GD2DST6NXMBDPEDPG6HTMOXLD5CR43FGLH2QM5AEVTXSW6AMSGAYSRTS",
+              "kind": "address (legacy)",
+              "note": "the signature does not cover this address",
+              "signature_expiration_ledger": 65551358
+            },
+            "tree": {
+              "display": {
+                "contract": "CDL74RF5BLYR2YBLCCI7F5FB6TPSCLKEJUBSD2RSVWZ4YHF3VMFAIGWA",
+                "described": false,
+                "function": "plant",
+                "not_described": "legacy credentials and the entry's root node is not described",
+                "raw": [
+                  {
+                    "label": "arg 0",
+                    "value": "GD2DST6NXMBDPEDPG6HTMOXLD5CR43FGLH2QM5AEVTXSW6AMSGAYSRTS"
+                  },
+                  {
+                    "label": "arg 1",
+                    "value": "4936857"
+                  }
+                ]
+              },
+              "sub_invocations": [
+                {
+                  "display": {
+                    "contract": "CB23WRDQWGSP6YPMY4UV5C4OW5CBTXKYN3XEATG7KJEZCXMJBYEHOUOV",
+                    "described": false,
+                    "function": "burn",
+                    "not_described": "legacy credentials and the entry's root node is not described",
+                    "raw": [
+                      {
+                        "label": "arg 0",
+                        "value": "GD2DST6NXMBDPEDPG6HTMOXLD5CR43FGLH2QM5AEVTXSW6AMSGAYSRTS"
+                      },
+                      {
+                        "label": "arg 1",
+                        "value": "4936857"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "credentials": {
+              "address": "GCFBFG55COSNSNQJHRSPX5KLECPGHBXT3PGJVQPRODXP2UWM3BBLIZOW",
+              "kind": "address (legacy)",
+              "note": "the signature does not cover this address",
+              "signature_expiration_ledger": 65551358
+            },
+            "tree": {
+              "display": {
+                "contract": "CDL74RF5BLYR2YBLCCI7F5FB6TPSCLKEJUBSD2RSVWZ4YHF3VMFAIGWA",
+                "described": false,
+                "function": "plant",
+                "not_described": "legacy credentials and the entry's root node is not described",
+                "raw": [
+                  {
+                    "label": "arg 0",
+                    "value": "GCFBFG55COSNSNQJHRSPX5KLECPGHBXT3PGJVQPRODXP2UWM3BBLIZOW"
+                  },
+                  {
+                    "label": "arg 1",
+                    "value": "5277497"
+                  }
+                ]
+              },
+              "sub_invocations": [
+                {
+                  "display": {
+                    "contract": "CB23WRDQWGSP6YPMY4UV5C4OW5CBTXKYN3XEATG7KJEZCXMJBYEHOUOV",
+                    "described": false,
+                    "function": "burn",
+                    "not_described": "legacy credentials and the entry's root node is not described",
+                    "raw": [
+                      {
+                        "label": "arg 0",
+                        "value": "GCFBFG55COSNSNQJHRSPX5KLECPGHBXT3PGJVQPRODXP2UWM3BBLIZOW"
+                      },
+                      {
+                        "label": "arg 1",
+                        "value": "5277497"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "credentials": {
+              "address": "GCVRF3WUTF4PUASGOD3HVG3E3LP52AA2RTMR2QH64ZGUCIC6TTIKWSRT",
+              "kind": "address (legacy)",
+              "note": "the signature does not cover this address",
+              "signature_expiration_ledger": 65551358
+            },
+            "tree": {
+              "display": {
+                "contract": "CDL74RF5BLYR2YBLCCI7F5FB6TPSCLKEJUBSD2RSVWZ4YHF3VMFAIGWA",
+                "described": false,
+                "function": "plant",
+                "not_described": "legacy credentials and the entry's root node is not described",
+                "raw": [
+                  {
+                    "label": "arg 0",
+                    "value": "GCVRF3WUTF4PUASGOD3HVG3E3LP52AA2RTMR2QH64ZGUCIC6TTIKWSRT"
+                  },
+                  {
+                    "label": "arg 1",
+                    "value": "4561583"
+                  }
+                ]
+              },
+              "sub_invocations": [
+                {
+                  "display": {
+                    "contract": "CB23WRDQWGSP6YPMY4UV5C4OW5CBTXKYN3XEATG7KJEZCXMJBYEHOUOV",
+                    "described": false,
+                    "function": "burn",
+                    "not_described": "legacy credentials and the entry's root node is not described",
+                    "raw": [
+                      {
+                        "label": "arg 0",
+                        "value": "GCVRF3WUTF4PUASGOD3HVG3E3LP52AA2RTMR2QH64ZGUCIC6TTIKWSRT"
+                      },
+                      {
+                        "label": "arg 1",
+                        "value": "4561583"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "credentials": {
+              "address": "GBTETNDFSFRCDSJDZA2WV3KOES7PNFK6WYOWBIUJI2UIN67CD2APZMXZ",
+              "kind": "address (legacy)",
+              "note": "the signature does not cover this address",
+              "signature_expiration_ledger": 65551358
+            },
+            "tree": {
+              "display": {
+                "contract": "CDL74RF5BLYR2YBLCCI7F5FB6TPSCLKEJUBSD2RSVWZ4YHF3VMFAIGWA",
+                "described": false,
+                "function": "plant",
+                "not_described": "legacy credentials and the entry's root node is not described",
+                "raw": [
+                  {
+                    "label": "arg 0",
+                    "value": "GBTETNDFSFRCDSJDZA2WV3KOES7PNFK6WYOWBIUJI2UIN67CD2APZMXZ"
+                  },
+                  {
+                    "label": "arg 1",
+                    "value": "5685958"
+                  }
+                ]
+              },
+              "sub_invocations": [
+                {
+                  "display": {
+                    "contract": "CB23WRDQWGSP6YPMY4UV5C4OW5CBTXKYN3XEATG7KJEZCXMJBYEHOUOV",
+                    "described": false,
+                    "function": "burn",
+                    "not_described": "legacy credentials and the entry's root node is not described",
+                    "raw": [
+                      {
+                        "label": "arg 0",
+                        "value": "GBTETNDFSFRCDSJDZA2WV3KOES7PNFK6WYOWBIUJI2UIN67CD2APZMXZ"
+                      },
+                      {
+                        "label": "arg 1",
+                        "value": "5685958"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "credentials": {
+              "address": "GAKNTCSM7SPRIR7QPH3ENA6SNVA3EFWVP5BPVC6NMCW66OCSVTJZOCLC",
+              "kind": "address (legacy)",
+              "note": "the signature does not cover this address",
+              "signature_expiration_ledger": 65551358
+            },
+            "tree": {
+              "display": {
+                "contract": "CDL74RF5BLYR2YBLCCI7F5FB6TPSCLKEJUBSD2RSVWZ4YHF3VMFAIGWA",
+                "described": false,
+                "function": "plant",
+                "not_described": "legacy credentials and the entry's root node is not described",
+                "raw": [
+                  {
+                    "label": "arg 0",
+                    "value": "GAKNTCSM7SPRIR7QPH3ENA6SNVA3EFWVP5BPVC6NMCW66OCSVTJZOCLC"
+                  },
+                  {
+                    "label": "arg 1",
+                    "value": "5639724"
+                  }
+                ]
+              },
+              "sub_invocations": [
+                {
+                  "display": {
+                    "contract": "CB23WRDQWGSP6YPMY4UV5C4OW5CBTXKYN3XEATG7KJEZCXMJBYEHOUOV",
+                    "described": false,
+                    "function": "burn",
+                    "not_described": "legacy credentials and the entry's root node is not described",
+                    "raw": [
+                      {
+                        "label": "arg 0",
+                        "value": "GAKNTCSM7SPRIR7QPH3ENA6SNVA3EFWVP5BPVC6NMCW66OCSVTJZOCLC"
+                      },
+                      {
+                        "label": "arg 1",
+                        "value": "5639724"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "credentials": {
+              "address": "GAAMB3MD336AONIIJXZ7CFHJWXLLXECACL7C4NLLVYQB6N26UVS5MGY3",
+              "kind": "address (legacy)",
+              "note": "the signature does not cover this address",
+              "signature_expiration_ledger": 65551358
+            },
+            "tree": {
+              "display": {
+                "contract": "CDL74RF5BLYR2YBLCCI7F5FB6TPSCLKEJUBSD2RSVWZ4YHF3VMFAIGWA",
+                "described": false,
+                "function": "plant",
+                "not_described": "legacy credentials and the entry's root node is not described",
+                "raw": [
+                  {
+                    "label": "arg 0",
+                    "value": "GAAMB3MD336AONIIJXZ7CFHJWXLLXECACL7C4NLLVYQB6N26UVS5MGY3"
+                  },
+                  {
+                    "label": "arg 1",
+                    "value": "6460327"
+                  }
+                ]
+              },
+              "sub_invocations": [
+                {
+                  "display": {
+                    "contract": "CB23WRDQWGSP6YPMY4UV5C4OW5CBTXKYN3XEATG7KJEZCXMJBYEHOUOV",
+                    "described": false,
+                    "function": "burn",
+                    "not_described": "legacy credentials and the entry's root node is not described",
+                    "raw": [
+                      {
+                        "label": "arg 0",
+                        "value": "GAAMB3MD336AONIIJXZ7CFHJWXLLXECACL7C4NLLVYQB6N26UVS5MGY3"
+                      },
+                      {
+                        "label": "arg 1",
+                        "value": "6460327"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "credentials": {
+              "address": "GAZJQRI3JBDG4ZXG2IMMUR4T6YFKVYAYVLPFXB7VMDR5KXPHUH6CMDPN",
+              "kind": "address (legacy)",
+              "note": "the signature does not cover this address",
+              "signature_expiration_ledger": 65551358
+            },
+            "tree": {
+              "display": {
+                "contract": "CDL74RF5BLYR2YBLCCI7F5FB6TPSCLKEJUBSD2RSVWZ4YHF3VMFAIGWA",
+                "described": false,
+                "function": "plant",
+                "not_described": "legacy credentials and the entry's root node is not described",
+                "raw": [
+                  {
+                    "label": "arg 0",
+                    "value": "GAZJQRI3JBDG4ZXG2IMMUR4T6YFKVYAYVLPFXB7VMDR5KXPHUH6CMDPN"
+                  },
+                  {
+                    "label": "arg 1",
+                    "value": "5876988"
+                  }
+                ]
+              },
+              "sub_invocations": [
+                {
+                  "display": {
+                    "contract": "CB23WRDQWGSP6YPMY4UV5C4OW5CBTXKYN3XEATG7KJEZCXMJBYEHOUOV",
+                    "described": false,
+                    "function": "burn",
+                    "not_described": "legacy credentials and the entry's root node is not described",
+                    "raw": [
+                      {
+                        "label": "arg 0",
+                        "value": "GAZJQRI3JBDG4ZXG2IMMUR4T6YFKVYAYVLPFXB7VMDR5KXPHUH6CMDPN"
+                      },
+                      {
+                        "label": "arg 1",
+                        "value": "5876988"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "credentials": {
+              "address": "GAZQWEVJUBGCCYOJYYGOJYYKZVKUMPGBDJQFFCG6IAKUV5ZJSOYB2ST3",
+              "kind": "address (legacy)",
+              "note": "the signature does not cover this address",
+              "signature_expiration_ledger": 65551358
+            },
+            "tree": {
+              "display": {
+                "contract": "CDL74RF5BLYR2YBLCCI7F5FB6TPSCLKEJUBSD2RSVWZ4YHF3VMFAIGWA",
+                "described": false,
+                "function": "plant",
+                "not_described": "legacy credentials and the entry's root node is not described",
+                "raw": [
+                  {
+                    "label": "arg 0",
+                    "value": "GAZQWEVJUBGCCYOJYYGOJYYKZVKUMPGBDJQFFCG6IAKUV5ZJSOYB2ST3"
+                  },
+                  {
+                    "label": "arg 1",
+                    "value": "6080771"
+                  }
+                ]
+              },
+              "sub_invocations": [
+                {
+                  "display": {
+                    "contract": "CB23WRDQWGSP6YPMY4UV5C4OW5CBTXKYN3XEATG7KJEZCXMJBYEHOUOV",
+                    "described": false,
+                    "function": "burn",
+                    "not_described": "legacy credentials and the entry's root node is not described",
+                    "raw": [
+                      {
+                        "label": "arg 0",
+                        "value": "GAZQWEVJUBGCCYOJYYGOJYYKZVKUMPGBDJQFFCG6IAKUV5ZJSOYB2ST3"
+                      },
+                      {
+                        "label": "arg 1",
+                        "value": "6080771"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "credentials": {
+              "address": "GDRV6Z2AMDSQ74C3TKN6PJVJ24XIXLXDDBFN6JGLYYDSD6XGLYQ22KBR",
+              "kind": "address (legacy)",
+              "note": "the signature does not cover this address",
+              "signature_expiration_ledger": 65551358
+            },
+            "tree": {
+              "display": {
+                "contract": "CDL74RF5BLYR2YBLCCI7F5FB6TPSCLKEJUBSD2RSVWZ4YHF3VMFAIGWA",
+                "described": false,
+                "function": "plant",
+                "not_described": "legacy credentials and the entry's root node is not described",
+                "raw": [
+                  {
+                    "label": "arg 0",
+                    "value": "GDRV6Z2AMDSQ74C3TKN6PJVJ24XIXLXDDBFN6JGLYYDSD6XGLYQ22KBR"
+                  },
+                  {
+                    "label": "arg 1",
+                    "value": "5269355"
+                  }
+                ]
+              },
+              "sub_invocations": [
+                {
+                  "display": {
+                    "contract": "CB23WRDQWGSP6YPMY4UV5C4OW5CBTXKYN3XEATG7KJEZCXMJBYEHOUOV",
+                    "described": false,
+                    "function": "burn",
+                    "not_described": "legacy credentials and the entry's root node is not described",
+                    "raw": [
+                      {
+                        "label": "arg 0",
+                        "value": "GDRV6Z2AMDSQ74C3TKN6PJVJ24XIXLXDDBFN6JGLYYDSD6XGLYQ22KBR"
+                      },
+                      {
+                        "label": "arg 1",
+                        "value": "5269355"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "credentials": {
+              "address": "GAGLDZRIUQZQW722XUP53DWW6VATBPIEB4VZLAXTL5XODUKL266BPPGJ",
+              "kind": "address (legacy)",
+              "note": "the signature does not cover this address",
+              "signature_expiration_ledger": 65551358
+            },
+            "tree": {
+              "display": {
+                "contract": "CDL74RF5BLYR2YBLCCI7F5FB6TPSCLKEJUBSD2RSVWZ4YHF3VMFAIGWA",
+                "described": false,
+                "function": "plant",
+                "not_described": "legacy credentials and the entry's root node is not described",
+                "raw": [
+                  {
+                    "label": "arg 0",
+                    "value": "GAGLDZRIUQZQW722XUP53DWW6VATBPIEB4VZLAXTL5XODUKL266BPPGJ"
+                  },
+                  {
+                    "label": "arg 1",
+                    "value": "6172933"
+                  }
+                ]
+              },
+              "sub_invocations": [
+                {
+                  "display": {
+                    "contract": "CB23WRDQWGSP6YPMY4UV5C4OW5CBTXKYN3XEATG7KJEZCXMJBYEHOUOV",
+                    "described": false,
+                    "function": "burn",
+                    "not_described": "legacy credentials and the entry's root node is not described",
+                    "raw": [
+                      {
+                        "label": "arg 0",
+                        "value": "GAGLDZRIUQZQW722XUP53DWW6VATBPIEB4VZLAXTL5XODUKL266BPPGJ"
+                      },
+                      {
+                        "label": "arg 1",
+                        "value": "6172933"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "credentials": {
+              "address": "GAW4FMYN6QOLT2FCRTQAJNW6JN56UBEMMPFB3PQL6GGZYN2O5UCO2I7M",
+              "kind": "address (legacy)",
+              "note": "the signature does not cover this address",
+              "signature_expiration_ledger": 65551358
+            },
+            "tree": {
+              "display": {
+                "contract": "CDL74RF5BLYR2YBLCCI7F5FB6TPSCLKEJUBSD2RSVWZ4YHF3VMFAIGWA",
+                "described": false,
+                "function": "plant",
+                "not_described": "legacy credentials and the entry's root node is not described",
+                "raw": [
+                  {
+                    "label": "arg 0",
+                    "value": "GAW4FMYN6QOLT2FCRTQAJNW6JN56UBEMMPFB3PQL6GGZYN2O5UCO2I7M"
+                  },
+                  {
+                    "label": "arg 1",
+                    "value": "6347286"
+                  }
+                ]
+              },
+              "sub_invocations": [
+                {
+                  "display": {
+                    "contract": "CB23WRDQWGSP6YPMY4UV5C4OW5CBTXKYN3XEATG7KJEZCXMJBYEHOUOV",
+                    "described": false,
+                    "function": "burn",
+                    "not_described": "legacy credentials and the entry's root node is not described",
+                    "raw": [
+                      {
+                        "label": "arg 0",
+                        "value": "GAW4FMYN6QOLT2FCRTQAJNW6JN56UBEMMPFB3PQL6GGZYN2O5UCO2I7M"
+                      },
+                      {
+                        "label": "arg 1",
+                        "value": "6347286"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "credentials": {
+              "address": "GCH3G6DDWRVCYTR3BP6NIX6HOSVZVFGXUO3L2QYIZKYD6KGDRCHAOJIK",
+              "kind": "address (legacy)",
+              "note": "the signature does not cover this address",
+              "signature_expiration_ledger": 65551358
+            },
+            "tree": {
+              "display": {
+                "contract": "CDL74RF5BLYR2YBLCCI7F5FB6TPSCLKEJUBSD2RSVWZ4YHF3VMFAIGWA",
+                "described": false,
+                "function": "plant",
+                "not_described": "legacy credentials and the entry's root node is not described",
+                "raw": [
+                  {
+                    "label": "arg 0",
+                    "value": "GCH3G6DDWRVCYTR3BP6NIX6HOSVZVFGXUO3L2QYIZKYD6KGDRCHAOJIK"
+                  },
+                  {
+                    "label": "arg 1",
+                    "value": "4709751"
+                  }
+                ]
+              },
+              "sub_invocations": [
+                {
+                  "display": {
+                    "contract": "CB23WRDQWGSP6YPMY4UV5C4OW5CBTXKYN3XEATG7KJEZCXMJBYEHOUOV",
+                    "described": false,
+                    "function": "burn",
+                    "not_described": "legacy credentials and the entry's root node is not described",
+                    "raw": [
+                      {
+                        "label": "arg 0",
+                        "value": "GCH3G6DDWRVCYTR3BP6NIX6HOSVZVFGXUO3L2QYIZKYD6KGDRCHAOJIK"
+                      },
+                      {
+                        "label": "arg 1",
+                        "value": "4709751"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "credentials": {
+              "address": "GBQDFQ7LHYM5UIIJ4O7GSAHG3J6H3A24YAJSIBGFC4F3GTM6UBEZCZLU",
+              "kind": "address (legacy)",
+              "note": "the signature does not cover this address",
+              "signature_expiration_ledger": 65551358
+            },
+            "tree": {
+              "display": {
+                "contract": "CDL74RF5BLYR2YBLCCI7F5FB6TPSCLKEJUBSD2RSVWZ4YHF3VMFAIGWA",
+                "described": false,
+                "function": "plant",
+                "not_described": "legacy credentials and the entry's root node is not described",
+                "raw": [
+                  {
+                    "label": "arg 0",
+                    "value": "GBQDFQ7LHYM5UIIJ4O7GSAHG3J6H3A24YAJSIBGFC4F3GTM6UBEZCZLU"
+                  },
+                  {
+                    "label": "arg 1",
+                    "value": "4695112"
+                  }
+                ]
+              },
+              "sub_invocations": [
+                {
+                  "display": {
+                    "contract": "CB23WRDQWGSP6YPMY4UV5C4OW5CBTXKYN3XEATG7KJEZCXMJBYEHOUOV",
+                    "described": false,
+                    "function": "burn",
+                    "not_described": "legacy credentials and the entry's root node is not described",
+                    "raw": [
+                      {
+                        "label": "arg 0",
+                        "value": "GBQDFQ7LHYM5UIIJ4O7GSAHG3J6H3A24YAJSIBGFC4F3GTM6UBEZCZLU"
+                      },
+                      {
+                        "label": "arg 1",
+                        "value": "4695112"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "credentials": {
+              "address": "GAJCBZ5ONTXM5BKBGA3SOLAPKDF67ERMULDQBVHNAOTPZJOHAPYZRLE3",
+              "kind": "address (legacy)",
+              "note": "the signature does not cover this address",
+              "signature_expiration_ledger": 65551358
+            },
+            "tree": {
+              "display": {
+                "contract": "CDL74RF5BLYR2YBLCCI7F5FB6TPSCLKEJUBSD2RSVWZ4YHF3VMFAIGWA",
+                "described": false,
+                "function": "plant",
+                "not_described": "legacy credentials and the entry's root node is not described",
+                "raw": [
+                  {
+                    "label": "arg 0",
+                    "value": "GAJCBZ5ONTXM5BKBGA3SOLAPKDF67ERMULDQBVHNAOTPZJOHAPYZRLE3"
+                  },
+                  {
+                    "label": "arg 1",
+                    "value": "5748836"
+                  }
+                ]
+              },
+              "sub_invocations": [
+                {
+                  "display": {
+                    "contract": "CB23WRDQWGSP6YPMY4UV5C4OW5CBTXKYN3XEATG7KJEZCXMJBYEHOUOV",
+                    "described": false,
+                    "function": "burn",
+                    "not_described": "legacy credentials and the entry's root node is not described",
+                    "raw": [
+                      {
+                        "label": "arg 0",
+                        "value": "GAJCBZ5ONTXM5BKBGA3SOLAPKDF67ERMULDQBVHNAOTPZJOHAPYZRLE3"
+                      },
+                      {
+                        "label": "arg 1",
+                        "value": "5748836"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "credentials": {
+              "address": "GBMO5MH33KGTZLVQRMYTWEYBMH7JEQN2W373P2TBNYVCG3NEIDF7ZEYX",
+              "kind": "address (legacy)",
+              "note": "the signature does not cover this address",
+              "signature_expiration_ledger": 65551358
+            },
+            "tree": {
+              "display": {
+                "contract": "CDL74RF5BLYR2YBLCCI7F5FB6TPSCLKEJUBSD2RSVWZ4YHF3VMFAIGWA",
+                "described": false,
+                "function": "plant",
+                "not_described": "legacy credentials and the entry's root node is not described",
+                "raw": [
+                  {
+                    "label": "arg 0",
+                    "value": "GBMO5MH33KGTZLVQRMYTWEYBMH7JEQN2W373P2TBNYVCG3NEIDF7ZEYX"
+                  },
+                  {
+                    "label": "arg 1",
+                    "value": "4648694"
+                  }
+                ]
+              },
+              "sub_invocations": [
+                {
+                  "display": {
+                    "contract": "CB23WRDQWGSP6YPMY4UV5C4OW5CBTXKYN3XEATG7KJEZCXMJBYEHOUOV",
+                    "described": false,
+                    "function": "burn",
+                    "not_described": "legacy credentials and the entry's root node is not described",
+                    "raw": [
+                      {
+                        "label": "arg 0",
+                        "value": "GBMO5MH33KGTZLVQRMYTWEYBMH7JEQN2W373P2TBNYVCG3NEIDF7ZEYX"
+                      },
+                      {
+                        "label": "arg 1",
+                        "value": "4648694"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "credentials": {
+              "address": "GCOFVETXAKVNLQPYGFEQH24EXS2O3ZUJCMB5X5PVM35E35OXO2EYAFOO",
+              "kind": "address (legacy)",
+              "note": "the signature does not cover this address",
+              "signature_expiration_ledger": 65551358
+            },
+            "tree": {
+              "display": {
+                "contract": "CDL74RF5BLYR2YBLCCI7F5FB6TPSCLKEJUBSD2RSVWZ4YHF3VMFAIGWA",
+                "described": false,
+                "function": "plant",
+                "not_described": "legacy credentials and the entry's root node is not described",
+                "raw": [
+                  {
+                    "label": "arg 0",
+                    "value": "GCOFVETXAKVNLQPYGFEQH24EXS2O3ZUJCMB5X5PVM35E35OXO2EYAFOO"
+                  },
+                  {
+                    "label": "arg 1",
+                    "value": "5914356"
+                  }
+                ]
+              },
+              "sub_invocations": [
+                {
+                  "display": {
+                    "contract": "CB23WRDQWGSP6YPMY4UV5C4OW5CBTXKYN3XEATG7KJEZCXMJBYEHOUOV",
+                    "described": false,
+                    "function": "burn",
+                    "not_described": "legacy credentials and the entry's root node is not described",
+                    "raw": [
+                      {
+                        "label": "arg 0",
+                        "value": "GCOFVETXAKVNLQPYGFEQH24EXS2O3ZUJCMB5X5PVM35E35OXO2EYAFOO"
+                      },
+                      {
+                        "label": "arg 1",
+                        "value": "5914356"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "credentials": {
+              "address": "GCSYERCHBTGYWKQTKM4QKNSDBDSG272ZURKNGUSQ2X4PUHBVLBGA32PV",
+              "kind": "address (legacy)",
+              "note": "the signature does not cover this address",
+              "signature_expiration_ledger": 65551358
+            },
+            "tree": {
+              "display": {
+                "contract": "CDL74RF5BLYR2YBLCCI7F5FB6TPSCLKEJUBSD2RSVWZ4YHF3VMFAIGWA",
+                "described": false,
+                "function": "plant",
+                "not_described": "legacy credentials and the entry's root node is not described",
+                "raw": [
+                  {
+                    "label": "arg 0",
+                    "value": "GCSYERCHBTGYWKQTKM4QKNSDBDSG272ZURKNGUSQ2X4PUHBVLBGA32PV"
+                  },
+                  {
+                    "label": "arg 1",
+                    "value": "4612919"
+                  }
+                ]
+              },
+              "sub_invocations": [
+                {
+                  "display": {
+                    "contract": "CB23WRDQWGSP6YPMY4UV5C4OW5CBTXKYN3XEATG7KJEZCXMJBYEHOUOV",
+                    "described": false,
+                    "function": "burn",
+                    "not_described": "legacy credentials and the entry's root node is not described",
+                    "raw": [
+                      {
+                        "label": "arg 0",
+                        "value": "GCSYERCHBTGYWKQTKM4QKNSDBDSG272ZURKNGUSQ2X4PUHBVLBGA32PV"
+                      },
+                      {
+                        "label": "arg 1",
+                        "value": "4612919"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "credentials": {
+              "address": "GBU4EOFO2JZNSLZQ2SKJ4SDHPBN4C4AIN4BZKCAIYVYSGUVYH6MZND37",
+              "kind": "address (legacy)",
+              "note": "the signature does not cover this address",
+              "signature_expiration_ledger": 65551358
+            },
+            "tree": {
+              "display": {
+                "contract": "CDL74RF5BLYR2YBLCCI7F5FB6TPSCLKEJUBSD2RSVWZ4YHF3VMFAIGWA",
+                "described": false,
+                "function": "plant",
+                "not_described": "legacy credentials and the entry's root node is not described",
+                "raw": [
+                  {
+                    "label": "arg 0",
+                    "value": "GBU4EOFO2JZNSLZQ2SKJ4SDHPBN4C4AIN4BZKCAIYVYSGUVYH6MZND37"
+                  },
+                  {
+                    "label": "arg 1",
+                    "value": "5438297"
+                  }
+                ]
+              },
+              "sub_invocations": [
+                {
+                  "display": {
+                    "contract": "CB23WRDQWGSP6YPMY4UV5C4OW5CBTXKYN3XEATG7KJEZCXMJBYEHOUOV",
+                    "described": false,
+                    "function": "burn",
+                    "not_described": "legacy credentials and the entry's root node is not described",
+                    "raw": [
+                      {
+                        "label": "arg 0",
+                        "value": "GBU4EOFO2JZNSLZQ2SKJ4SDHPBN4C4AIN4BZKCAIYVYSGUVYH6MZND37"
+                      },
+                      {
+                        "label": "arg 1",
+                        "value": "5438297"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "credentials": {
+              "address": "GDMHQGWXWVEG2UIDLXZ7HSKZVYOURG4QOFAMGUY46LDFLXXIGF2J4CLY",
+              "kind": "address (legacy)",
+              "note": "the signature does not cover this address",
+              "signature_expiration_ledger": 65551358
+            },
+            "tree": {
+              "display": {
+                "contract": "CDL74RF5BLYR2YBLCCI7F5FB6TPSCLKEJUBSD2RSVWZ4YHF3VMFAIGWA",
+                "described": false,
+                "function": "plant",
+                "not_described": "legacy credentials and the entry's root node is not described",
+                "raw": [
+                  {
+                    "label": "arg 0",
+                    "value": "GDMHQGWXWVEG2UIDLXZ7HSKZVYOURG4QOFAMGUY46LDFLXXIGF2J4CLY"
+                  },
+                  {
+                    "label": "arg 1",
+                    "value": "6349367"
+                  }
+                ]
+              },
+              "sub_invocations": [
+                {
+                  "display": {
+                    "contract": "CB23WRDQWGSP6YPMY4UV5C4OW5CBTXKYN3XEATG7KJEZCXMJBYEHOUOV",
+                    "described": false,
+                    "function": "burn",
+                    "not_described": "legacy credentials and the entry's root node is not described",
+                    "raw": [
+                      {
+                        "label": "arg 0",
+                        "value": "GDMHQGWXWVEG2UIDLXZ7HSKZVYOURG4QOFAMGUY46LDFLXXIGF2J4CLY"
+                      },
+                      {
+                        "label": "arg 1",
+                        "value": "6349367"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

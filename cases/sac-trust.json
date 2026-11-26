@@ -1,0 +1,51 @@
+{
+  "id": "sac-trust",
+  "title": "A SAC trust call: the asset code stands next to the contract ID",
+  "draft_sections": [
+    "5.3"
+  ],
+  "invocation": {
+    "contract_address": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+    "function_name": "trust",
+    "args": [
+      {
+        "address": "GAXK4ABJ673Y2PJ2HFOHSA2Z3BQ532KLWAWYCGKAVFDUBBKXUTJE555M"
+      }
+    ]
+  },
+  "contracts": {
+    "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75": {
+      "kind": "stellar_asset",
+      "asset": "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN"
+    }
+  },
+  "descriptors": [],
+  "notes": [
+    "trust has no amount to carry the symbol, so §5.3 requires the asset code next to the contract ID; the issuer is shown with it. No trust call appeared in the survey's 120 ledgers."
+  ],
+  "expected": {
+    "operations": [
+      {
+        "invocation": {
+          "asset": "USDC (issuer GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN)",
+          "contract": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+          "described": true,
+          "fields": [
+            {
+              "label": "Account",
+              "value": "GAXK4ABJ673Y2PJ2HFOHSA2Z3BQ532KLWAWYCGKAVFDUBBKXUTJE555M"
+            }
+          ],
+          "function": "trust",
+          "intent": "Add trustline",
+          "raw": [
+            {
+              "label": "addr",
+              "value": "GAXK4ABJ673Y2PJ2HFOHSA2Z3BQ532KLWAWYCGKAVFDUBBKXUTJE555M"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

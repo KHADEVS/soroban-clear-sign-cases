@@ -1,0 +1,5 @@
+[not described: argument check failed: a tuple of 2 holds 3 elements]
+Contract           CCS3W36VEUN3LAACTFU7KW4CDVQA3E5DUZLAVGDJDM4GVF56AB3ACNFY
+Function           pay
+user               GAXK4ABJ673Y2PJ2HFOHSA2Z3BQ532KLWAWYCGKAVFDUBBKXUTJE555M
+pair               {"vec":[{"address":"GBHIYTQKRY23I5QT3EO54YNC657BMUAQN5T2YKMOLHAVY5UURATCS2XH"},{"i128":"5000"},{"i128":"9999"}]}

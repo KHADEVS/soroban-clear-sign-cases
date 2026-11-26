@@ -1,0 +1,22 @@
+[not described: argument check failed: "Action 1": the value 5 has no entry]
+Contract           CACSQWCMKG45TUHCQ3LXHOB7YEEJH4W376ZHQPXH2IZ3TE4NJHFZMCY7
+Function           submit
+from               GBOT34TBVIIOXU3YIWU4ZA7H44EIXTUCHMNB6J5QMRKSU3M4R3HCDPLR
+spender            GBOT34TBVIIOXU3YIWU4ZA7H44EIXTUCHMNB6J5QMRKSU3M4R3HCDPLR
+to                 GBOT34TBVIIOXU3YIWU4ZA7H44EIXTUCHMNB6J5QMRKSU3M4R3HCDPLR
+requests           {"vec":[{"map":[{"key":{"symbol":"address"},"val":{"address":"CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA"}},{"key":{"symbol":"amount"},"val":{"i128":"50030001282"}},{"key":{"symbol":"request_type"},"val":{"u32":5}}]},{"map":[{"key":{"symbol":"address"},"val":{"address":"CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75"}},{"key":{"symbol":"amount"},"val":{"i128":"30359887324"}},{"key":{"symbol":"request_type"},"val":{"u32":3}}]}]}
+
+Authorization entry 1: address (legacy) GBOT34TBVIIOXU3YIWU4ZA7H44EIXTUCHMNB6J5QMRKSU3M4R3HCDPLR, signature expires at ledger 65467968 (the signature does not cover this address)
+  [not described: legacy credentials and the entry's root node is not described]
+  Contract           CACSQWCMKG45TUHCQ3LXHOB7YEEJH4W376ZHQPXH2IZ3TE4NJHFZMCY7
+  Function           submit
+  arg 0              GBOT34TBVIIOXU3YIWU4ZA7H44EIXTUCHMNB6J5QMRKSU3M4R3HCDPLR
+  arg 1              GBOT34TBVIIOXU3YIWU4ZA7H44EIXTUCHMNB6J5QMRKSU3M4R3HCDPLR
+  arg 2              GBOT34TBVIIOXU3YIWU4ZA7H44EIXTUCHMNB6J5QMRKSU3M4R3HCDPLR
+  arg 3              {"vec":[{"map":[{"key":{"symbol":"address"},"val":{"address":"CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA"}},{"key":{"symbol":"amount"},"val":{"i128":"50030001282"}},{"key":{"symbol":"request_type"},"val":{"u32":5}}]},{"map":[{"key":{"symbol":"address"},"val":{"address":"CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75"}},{"key":{"symbol":"amount"},"val":{"i128":"30359887324"}},{"key":{"symbol":"request_type"},"val":{"u32":3}}]}]}
+    [not described: legacy credentials and the entry's root node is not described]
+    Contract           CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA
+    Function           transfer
+    arg 0              GBOT34TBVIIOXU3YIWU4ZA7H44EIXTUCHMNB6J5QMRKSU3M4R3HCDPLR
+    arg 1              CACSQWCMKG45TUHCQ3LXHOB7YEEJH4W376ZHQPXH2IZ3TE4NJHFZMCY7
+    arg 2              50030001282

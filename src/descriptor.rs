@@ -1,5 +1,5 @@
 //! Descriptor documents (§1) and the validation of a function descriptor against a spec (§2, §3, §4.3).
-use crate::spec::{text, type_name, Spec};
+use crate::spec::{text, tuple_struct_arity, type_name, Spec};
 use serde::de::{self, Deserialize, Deserializer, MapAccess, SeqAccess, Visitor};
 use serde_json::{Map, Value};
 use sha2::{Digest, Sha256};
@@ -141,7 +141,8 @@ pub enum Format {
     Duration,
     Percent(u32),
     Bool(String, String),
-    Enum(BTreeMap<i128, String>),
+    /// Phrases by key, the keys kept as written: §3.6 looks a value up by its decimal string.
+    Enum(BTreeMap<String, String>),
 }
 
 #[derive(Clone, Debug)]
@@ -157,12 +158,18 @@ pub struct Field {
 #[derive(Clone, Debug)]
 pub struct FunctionDescriptor {
     pub intent: String,
-    pub auth: bool,
+    /// Path to the argument that holds the authorizing address (§2), when the curator set one.
+    pub auth: Option<Vec<Step>>,
     pub fields: Vec<Field>,
 }
 
 pub fn printable_ascii(s: &str) -> bool {
     s.bytes().all(|b| (0x20..=0x7e).contains(&b))
+}
+
+/// The charset rule for `intent`, labels and phrases: non-empty printable ASCII.
+fn phrase_ok(s: &str) -> bool {
+    !s.is_empty() && printable_ascii(s)
 }
 
 fn path_of(v: &Value, what: &str) -> Result<Vec<Step>, String> {
@@ -175,7 +182,13 @@ fn path_of(v: &Value, what: &str) -> Result<Vec<Step>, String> {
         match s {
             Value::String(name) => steps.push(Step::Name(name.clone())),
             Value::Number(n) if i > 0 && n.as_i64().is_some() && !n.is_f64() => {
-                steps.push(Step::Index(n.as_i64().unwrap()))
+                let index = n.as_i64().unwrap();
+                if i32::try_from(index).is_err() {
+                    return Err(format!(
+                        "{what} has an index {index} that does not fit in a signed 32-bit value"
+                    ));
+                }
+                steps.push(Step::Index(index))
             }
             _ if i == 0 => return Err(format!("{what} does not start with an input name")),
             other => {
@@ -186,6 +199,91 @@ fn path_of(v: &Value, what: &str) -> Result<Vec<Step>, String> {
         }
     }
     Ok(steps)
+}
+
+/// What a step does to a value, once the spec type it steps into is known (§2.1, §4.4).
+#[derive(Clone, Debug, PartialEq)]
+pub enum StepKind {
+    /// Into a `vec`: the index counts from the end when negative, and one outside the vector
+    /// omits the field.
+    VecElement(i64),
+    /// Into a `tuple` or a tuple struct of this arity, at a position already known to be inside.
+    Positional { arity: usize, position: usize },
+    /// Into a member of a struct; `optional` when the member's spec type is `option`.
+    Member { name: String, optional: bool },
+}
+
+/// One step through a spec type: the type it reaches and how the value is stepped into.
+pub fn step_type(
+    spec: Option<&Spec>,
+    t: &ScSpecTypeDef,
+    step: &Step,
+) -> Result<(ScSpecTypeDef, StepKind), String> {
+    let positional = |i: i64, types: Vec<ScSpecTypeDef>, what: &str| {
+        let len = types.len() as i64;
+        let idx = if i < 0 { len + i } else { i };
+        if idx < 0 || idx >= len {
+            return Err(format!("index {i} is outside {what} of {len}"));
+        }
+        let position = idx as usize;
+        Ok((
+            types[position].clone(),
+            StepKind::Positional {
+                arity: types.len(),
+                position,
+            },
+        ))
+    };
+    let struct_of = |name: &str| {
+        spec.and_then(|s| s.struct_named(name))
+            .ok_or(format!("\"{name}\" is not a struct UDT of the spec"))
+    };
+    match (step, t) {
+        (Step::Index(i), ScSpecTypeDef::Vec(v)) => {
+            Ok(((*v.element_type).clone(), StepKind::VecElement(*i)))
+        }
+        (Step::Index(i), ScSpecTypeDef::Tuple(tp)) => {
+            positional(*i, tp.value_types.to_vec(), "a tuple")
+        }
+        (Step::Index(i), ScSpecTypeDef::Udt(u)) => {
+            let udt = text(u.name.as_slice());
+            let st = struct_of(&udt)?;
+            if tuple_struct_arity(st).is_none() {
+                return Err(format!(
+                    "struct \"{udt}\" is not a tuple struct: an integer does not step into it"
+                ));
+            }
+            positional(
+                *i,
+                st.fields.iter().map(|f| f.type_.clone()).collect(),
+                "a tuple struct",
+            )
+        }
+        (Step::Name(n), ScSpecTypeDef::Udt(u)) => {
+            let udt = text(u.name.as_slice());
+            let st = struct_of(&udt)?;
+            if tuple_struct_arity(st).is_some() {
+                return Err(format!(
+                    "struct \"{udt}\" is a tuple struct: a string does not step into it"
+                ));
+            }
+            let member = st
+                .fields
+                .iter()
+                .find(|f| text(f.name.as_slice()) == *n)
+                .map(|f| f.type_.clone())
+                .ok_or(format!("struct \"{udt}\" has no member \"{n}\""))?;
+            let optional = matches!(member, ScSpecTypeDef::Option(_));
+            Ok((
+                member,
+                StepKind::Member {
+                    name: n.clone(),
+                    optional,
+                },
+            ))
+        }
+        (s, t) => Err(format!("cannot step {s:?} into {}", type_name(t))),
+    }
 }
 
 /// Follows a path through spec types (§4.3, "every path resolves against the spec").
@@ -203,29 +301,7 @@ pub fn resolve_type(
         .map(|(_, t)| t.clone())
         .ok_or(format!("no input named \"{first}\""))?;
     for step in &path[1..] {
-        t = match (step, &t) {
-            (Step::Index(_), ScSpecTypeDef::Vec(v)) => (*v.element_type).clone(),
-            (Step::Index(i), ScSpecTypeDef::Tuple(tp)) => {
-                let len = tp.value_types.len() as i64;
-                let idx = if *i < 0 { len + i } else { *i };
-                if idx < 0 || idx >= len {
-                    return Err(format!("index {i} is outside a tuple of {len}"));
-                }
-                tp.value_types[idx as usize].clone()
-            }
-            (Step::Name(n), ScSpecTypeDef::Udt(u)) => {
-                let udt = text(u.name.as_slice());
-                let st = spec
-                    .and_then(|s| s.struct_named(&udt))
-                    .ok_or(format!("\"{udt}\" is not a struct UDT of the spec"))?;
-                st.fields
-                    .iter()
-                    .find(|f| text(f.name.as_slice()) == *n)
-                    .map(|f| f.type_.clone())
-                    .ok_or(format!("struct \"{udt}\" has no member \"{n}\""))?
-            }
-            (s, t) => return Err(format!("cannot step {s:?} into {}", type_name(t))),
-        };
+        t = step_type(spec, &t, step)?.0;
     }
     Ok(t)
 }
@@ -276,13 +352,19 @@ pub fn validate_function(
         .and_then(Value::as_str)
         .ok_or("intent missing or not a string")?
         .to_owned();
-    if !printable_ascii(&intent) {
-        return Err("intent is not printable ASCII".into());
+    if !phrase_ok(&intent) {
+        return Err("intent is empty or not printable ASCII".into());
     }
     let auth = match obj.get("auth") {
-        None => false,
-        Some(Value::Bool(b)) => *b,
-        Some(_) => return Err("auth is not a boolean".into()),
+        None => None,
+        Some(v) => {
+            let path = path_of(v, "auth")?;
+            let end = resolve_type(spec, inputs, &path).map_err(|e| format!("auth: {e}"))?;
+            if end != ScSpecTypeDef::Address {
+                return Err(format!("auth ends at {}, not address", type_name(&end)));
+            }
+            Some(path)
+        }
     };
     let mut fields = Vec::new();
     let empty = Vec::new();
@@ -310,8 +392,8 @@ pub fn validate_function(
             .and_then(Value::as_str)
             .ok_or(format!("{what} label missing or not a string"))?
             .to_owned();
-        if !printable_ascii(&label) {
-            return Err(format!("{what} label is not printable ASCII"));
+        if !phrase_ok(&label) {
+            return Err(format!("{what} label is empty or not printable ASCII"));
         }
         let end_type = resolve_type(spec, inputs, &path).map_err(|e| format!("{what}: {e}"))?;
         let format_name = match fo.get("format") {
@@ -376,27 +458,35 @@ pub fn validate_function(
                     "bool" => {
                         let t = fo["true"]
                             .as_str()
-                            .filter(|s| printable_ascii(s))
-                            .ok_or(format!("{what}: true is not printable ASCII text"))?;
+                            .filter(|s| phrase_ok(s))
+                            .ok_or(format!("{what}: true is empty or not printable ASCII text"))?;
                         let f = fo["false"]
                             .as_str()
-                            .filter(|s| printable_ascii(s))
-                            .ok_or(format!("{what}: false is not printable ASCII text"))?;
+                            .filter(|s| phrase_ok(s))
+                            .ok_or(format!(
+                                "{what}: false is empty or not printable ASCII text"
+                            ))?;
                         Format::Bool(t.to_owned(), f.to_owned())
                     }
                     _ => {
                         let vals = fo["values"]
                             .as_object()
                             .ok_or(format!("{what}: values is not an object"))?;
+                        if vals.is_empty() {
+                            return Err(format!("{what}: values has no entry"));
+                        }
                         let mut out = BTreeMap::new();
                         for (k, v) in vals {
-                            let key: i128 = k.parse().map_err(|_| {
-                                format!("{what}: values key \"{k}\" is not a decimal integer")
-                            })?;
-                            let phrase = v.as_str().filter(|s| printable_ascii(s)).ok_or(
-                                format!("{what}: values phrase is not printable ASCII text"),
-                            )?;
-                            out.insert(key, phrase.to_owned());
+                            let digits = k.strip_prefix('-').unwrap_or(k);
+                            if digits.is_empty() || !digits.bytes().all(|b| b.is_ascii_digit()) {
+                                return Err(format!(
+                                    "{what}: values key \"{k}\" is not a decimal integer"
+                                ));
+                            }
+                            let phrase = v.as_str().filter(|s| phrase_ok(s)).ok_or(format!(
+                                "{what}: values phrase is empty or not printable ASCII text"
+                            ))?;
+                            out.insert(k.clone(), phrase.to_owned());
                         }
                         Format::Enum(out)
                     }

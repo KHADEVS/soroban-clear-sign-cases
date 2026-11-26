@@ -1,7 +1,9 @@
 {
   "functions": {
     "claim": {
-      "auth": true,
+      "auth": [
+        "from"
+      ],
       "fields": [
         {
           "label": "From",

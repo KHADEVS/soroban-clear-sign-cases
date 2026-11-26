@@ -59,6 +59,29 @@ pub fn operations(env: &TransactionEnvelope) -> Vec<stellar_xdr::Operation> {
     }
 }
 
+/// The account that authorizes an operation's `SOROBAN_CREDENTIALS_SOURCE_ACCOUNT` entries
+/// (§5.2): the operation's source, or the transaction's when it sets none (the inner
+/// transaction's for a fee bump). A muxed account counts as its underlying account.
+pub fn source_account(env: &TransactionEnvelope, op: &stellar_xdr::Operation) -> String {
+    use stellar_xdr::{MuxedAccount, PublicKey, Uint256};
+    let account =
+        |key: &Uint256| AccountId(PublicKey::PublicKeyTypeEd25519(key.clone())).to_string();
+    let muxed = |m: &MuxedAccount| match m {
+        MuxedAccount::Ed25519(key) => account(key),
+        MuxedAccount::MuxedEd25519(m) => account(&m.ed25519),
+    };
+    if let Some(source) = &op.source_account {
+        return muxed(source);
+    }
+    match env {
+        TransactionEnvelope::TxV0(e) => account(&e.tx.source_account_ed25519),
+        TransactionEnvelope::Tx(e) => muxed(&e.tx.source_account),
+        TransactionEnvelope::TxFeeBump(e) => match &e.tx.inner_tx {
+            stellar_xdr::FeeBumpTransactionInnerTx::Tx(i) => muxed(&i.tx.source_account),
+        },
+    }
+}
+
 /// Every contract address an envelope's Soroban operations touch: callees and authorization nodes.
 pub fn contracts_in(env: &TransactionEnvelope) -> Vec<ScAddress> {
     fn walk(inv: &SorobanAuthorizedInvocation, out: &mut Vec<ScAddress>) {

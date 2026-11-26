@@ -6,7 +6,7 @@
   "functions": {
     "swap_chained": {
       "intent": "Swap tokens",
-      "auth": true,
+      "auth": ["user"],
       "fields": [
         {
           "path": ["in_amount"],

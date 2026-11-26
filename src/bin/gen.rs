@@ -4,14 +4,15 @@
 use serde_json::{json, Value};
 use sha2::{Digest, Sha256};
 use soroban_clear_sign_cases::case::Case;
-use soroban_clear_sign_cases::chain::{operations, ContractRecord};
-use soroban_clear_sign_cases::render::TokenMeta;
+use soroban_clear_sign_cases::chain::{operations, parse_asset, ContractRecord};
+use soroban_clear_sign_cases::render::{asset_contract_id, network_id, TokenMeta, MAINNET};
 use std::collections::BTreeMap;
 use std::fs;
 use stellar_xdr::{
     AccountId, ContractId, Hash, Int128Parts, InvokeContractArgs, Limits, OperationBody, PublicKey,
-    ReadXdr, ScAddress, ScSpecEntry, ScSpecFunctionInputV0, ScSpecFunctionV0, ScSpecTypeDef,
-    ScSymbol, ScVal, SorobanAddressCredentials, SorobanAuthorizationEntry,
+    ReadXdr, ScAddress, ScMap, ScMapEntry, ScSpecEntry, ScSpecFunctionInputV0, ScSpecFunctionV0,
+    ScSpecTypeDef, ScSpecTypeOption, ScSpecTypeUdt, ScSpecUdtStructFieldV0, ScSpecUdtStructV0,
+    ScSymbol, ScVal, ScVec, SorobanAddressCredentials, SorobanAuthorizationEntry,
     SorobanAuthorizedFunction, SorobanAuthorizedInvocation, SorobanCredentials, StringM,
     TransactionEnvelope, Uint256, VecM,
 };
@@ -67,6 +68,54 @@ fn function(name: &str, inputs: &[(&str, ScSpecTypeDef)]) -> ScSpecEntry {
         inputs: inputs.try_into().unwrap(),
         outputs: VecM::default(),
     })
+}
+fn strukt(name: &str, members: &[(&str, ScSpecTypeDef)]) -> ScSpecEntry {
+    let fields: Vec<ScSpecUdtStructFieldV0> = members
+        .iter()
+        .map(|(n, t)| ScSpecUdtStructFieldV0 {
+            doc: StringM::default(),
+            name: (*n).try_into().unwrap(),
+            type_: t.clone(),
+        })
+        .collect();
+    ScSpecEntry::UdtStructV0(ScSpecUdtStructV0 {
+        doc: StringM::default(),
+        lib: StringM::default(),
+        name: name.try_into().unwrap(),
+        fields: fields.try_into().unwrap(),
+    })
+}
+fn udt(name: &str) -> ScSpecTypeDef {
+    ScSpecTypeDef::Udt(ScSpecTypeUdt {
+        name: name.try_into().unwrap(),
+    })
+}
+fn map(entries: Vec<(&str, ScVal)>) -> ScVal {
+    let entries: Vec<ScMapEntry> = entries
+        .into_iter()
+        .map(|(k, val)| ScMapEntry {
+            key: ScVal::Symbol(sym(k)),
+            val,
+        })
+        .collect();
+    ScVal::Map(Some(ScMap(entries.try_into().unwrap())))
+}
+fn vector(values: Vec<ScVal>) -> ScVal {
+    ScVal::Vec(Some(ScVec(values.try_into().unwrap())))
+}
+fn address_v2(address: &ScAddress) -> SorobanCredentials {
+    SorobanCredentials::AddressV2(SorobanAddressCredentials {
+        address: address.clone(),
+        nonce: 1,
+        signature_expiration_ledger: 65_600_000,
+        signature: ScVal::Void,
+    })
+}
+fn sub_call(c: InvokeContractArgs) -> SorobanAuthorizedInvocation {
+    SorobanAuthorizedInvocation {
+        function: SorobanAuthorizedFunction::ContractFn(c),
+        sub_invocations: VecM::default(),
+    }
 }
 fn entry(
     cred: SorobanCredentials,
@@ -164,13 +213,14 @@ fn main() {
     let mut c = base(
         "aquarius-swap-chained",
         "The draft's authorization-tree example, run on the real Mainnet transaction",
-        &["3.0", "3.1", "3.4", "5.1", "5.2", "5.3"],
+        &["2", "3.0", "3.1", "3.4", "5.1", "5.2", "5.3"],
     );
     c.transaction = Some("real/aquarius-swap-chained.json".into());
     c.descriptors = vec!["descriptors/draft/aquarius-front.json".into()];
     notes(&mut c, &[
         "Transaction 02c785c9…8a44 and the descriptor are the draft's own (Example Usage, \"Authorization tree\"); the descriptor is copied unchanged.",
-        "Every value matches the draft's rendering. One line differs: the draft shows \"+1 more parameter (swaps_chain, in the raw view)\", but token_in is not a listed field either, so under §5.1 two parameters are left out.",
+        "Every value and the omission line (\"+2 more parameters\") match the draft's rendering.",
+        "Both nodes are described because the address at their auth path, user for swap_chained and from for transfer, is the entry's authorizer: the inner transaction's source, not the fee bump's fee source.",
     ]);
     save(&c);
 
@@ -184,7 +234,7 @@ fn main() {
     c.descriptors = vec!["descriptors/cases/aquarius-front-duplicate-key.json".into()];
     notes(&mut c, &[
         "The draft's descriptor with \"label\" given twice in one field. §4.3 makes the whole document invalid, so swap_chained is shown raw with the §6 marker.",
-        "The SAC transfer below it is still described: §5.3 needs no descriptor.",
+        "The SAC transfer below it is still described: §5.3 needs no descriptor, and with source-account credentials every node is evaluated on its own.",
     ]);
     save(&c);
 
@@ -227,12 +277,12 @@ fn main() {
     let kale = descriptor(
         "kale-plant.json",
         "db2c14290d4964e3805f2527dd132939ba5fb3fccac56b30bfab8fd091011627",
-        json!({ "plant": { "intent": "Stake tokens", "auth": true, "fields": [ { "path": ["amount"], "label": "Amount" }, { "path": ["farmer"], "label": "Farmer" } ] } }),
+        json!({ "plant": { "intent": "Stake tokens", "auth": ["farmer"], "fields": [ { "path": ["amount"], "label": "Amount" }, { "path": ["farmer"], "label": "Farmer" } ] } }),
     );
     let (farmer_index, farmer_entry) = real_auth("real/kale-batch-plant.json", "plant");
     let mut c = base(
         "kale-plant-legacy-credentials",
-        "What a KALE farmer signs today: a legacy-credential entry, shown raw",
+        "What a KALE farmer is asked to sign alone: a legacy preimage, shown raw",
         &["5.2", "5.3", "6"],
     );
     c.auth = vec![farmer_entry.clone()];
@@ -243,7 +293,8 @@ fn main() {
     );
     notes(&mut c, &[
         first_note.as_str(),
-        "It uses SOROBAN_CREDENTIALS_ADDRESS, which §5.2 puts out of scope: every node is raw, even the SAC burn that §5.3 would otherwise describe. In the survey, 5,613 of the 5,621 address-credential entries signed by G accounts were of this kind, and 2,397 accounts signed a SAC burn this way.",
+        "It uses SOROBAN_CREDENTIALS_ADDRESS. Signed alone (§5.2, \"Signing a single entry\"), what the wallet receives is the legacy preimage, which contains no address: every node is raw, even the SAC burn that §5.3 would otherwise describe. kale-batch-plant-transaction shows the same entry inside its transaction, where the legacy rule describes it.",
+        "In the survey, 5,613 of the 5,621 address-credential entries signed by G accounts were of this kind, and 2,397 accounts signed a SAC burn this way. The chain does not say whether they were signed alone or inside a transaction.",
         "The plant descriptor is ours, written for the case; amount has no format because the token is not an argument (Limitations, \"Token must be in the arguments\").",
     ]);
     save(&c);
@@ -259,7 +310,7 @@ fn main() {
     );
     c.auth = vec![v2];
     c.descriptors = vec![kale];
-    notes(&mut c, &["The entry of kale-plant-legacy-credentials with its credentials switched to ADDRESS_V2 (CAP-71), everything else unchanged. Now plant is described through its descriptor and the burn through §5.3."]);
+    notes(&mut c, &["The entry of kale-plant-legacy-credentials with its credentials switched to ADDRESS_V2 (CAP-71), everything else unchanged. Signed alone, its preimage carries the address, so plant is described through its descriptor (auth names farmer, who is that address) and the burn through §5.3."]);
     save(&c);
 
     // 7. Blend-style submit: struct paths and the enum format.
@@ -288,8 +339,8 @@ fn main() {
     c.descriptors = vec![blend];
     notes(&mut c, &[
         "Mainnet transaction b8fe358b…27d3 on a pool with Blend's submit interface: repay 5003.0001282 XLM, withdraw 3035.9887324 USDC of collateral. Request is a named struct, so paths like [\"requests\", 0, \"amount\"] work.",
-        "The enum values are Blend's RequestType (blend-contracts-v2, pool/src/pool/actions.rs: 0 Supply … 5 Repay). The draft's §3.6 example maps \"2\" to \"Supply\"; in Blend, 2 is SupplyCollateral and 0 is Supply.",
-        "The descriptor lists three request positions; the call has two, so the third one is omitted under §4.4 and counted in the omission line. auth is left false: we did not review the source, so the authorization node stays raw (it also uses legacy credentials).",
+        "The enum values are Blend's RequestType (blend-contracts-v2, pool/src/pool/actions.rs: 0 Supply … 5 Repay).",
+        "The descriptor lists three request positions; the call has two, so the third one is omitted under §4.4 and counted in the omission line. auth is not set: we did not review the source. The entry uses legacy credentials and its root node is therefore not described, so every node of it is raw.",
     ]);
     save(&c);
 
@@ -315,27 +366,27 @@ fn main() {
     );
     let mut c = base(
         "tuple-struct-by-member-name",
-        "Tuple-struct members named \"0\", \"1\": valid per §4.3, then every call fails §4.4",
-        &["2.1", "4.3", "4.4"],
+        "A string step into a tuple struct is refused by §4.3",
+        &["2.1", "4.3"],
     );
     c.transaction = Some("real/mint-batch.json".into());
     c.descriptors = vec![by_name];
     notes(&mut c, &[
         "Mainnet transaction 423202b5…abbe: mint_batch(operations: Vec<MintBatchOperation>, …), where MintBatchOperation is a tuple struct (address, i128). soroban-sdk names its members \"0\" and \"1\" in the spec (soroban-sdk-macros, derive_struct_tuple.rs) but encodes the value as SCV_VEC.",
-        "A string step passes §4.3 (the spec has a member named \"0\"), but §4.4 then requires an SCV_MAP, finds an SCV_VEC, and renders the whole call raw, on every call. The informative JSON Schema rejects \"0\" anyway (names must start with a letter or _).",
+        "§2.1 now defines a tuple struct (members named exactly \"0\" to \"n-1\") and lets only an integer step into it, so this descriptor is invalid and the call is raw. Before, it passed §4.3 and failed §4.4 on every call.",
     ]);
     save(&c);
 
     let mut c = base(
         "tuple-struct-by-index",
-        "Tuple-struct members by position: refused by §4.3",
-        &["2.1", "4.3"],
+        "Tuple-struct members reached by position",
+        &["2.1", "4.3", "4.4"],
     );
     c.transaction = Some("real/mint-batch.json".into());
     c.descriptors = vec![by_index];
     notes(&mut c, &[
-        "The same call, with integer steps into the tuple struct. §2.1 and §4.3 allow integer steps only into vec and tuple types, so the descriptor is invalid. Together with tuple-struct-by-member-name, there is no way to reach a tuple-struct member.",
-        "A possible rule: a struct whose members are named exactly \"0\" to \"n-1\" is encoded as SCV_VEC, and paths step into it by position.",
+        "The same call, with integer steps into the tuple struct: the first recipient and amount are shown. The token is the contract itself, whose metadata the wallet could not resolve here, so the amount is left in raw units.",
+        "The entry uses legacy credentials and the descriptor sets no auth path, so its nodes are raw.",
     ]);
     save(&c);
 
@@ -389,7 +440,7 @@ fn main() {
     let token_desc = descriptor(
         "token.json",
         &token_spec,
-        json!({ "transfer": { "intent": "Send tokens", "auth": true, "fields": [
+        json!({ "transfer": { "intent": "Send tokens", "auth": ["from"], "fields": [
             { "path": ["amount"], "label": "Amount", "format": "amount", "token": { "self": true } },
             { "path": ["to"], "label": "Recipient" },
             { "path": ["from"], "label": "From" }
@@ -398,8 +449,8 @@ fn main() {
     let tok = contract("token with bidi symbol");
     let mut c = base(
         "hostile-symbol",
-        "A token whose own symbol carries a right-to-left override",
-        &["3.1"],
+        "A token whose own symbol carries a right-to-left override: the whole call is raw",
+        &["3.1", "4.4"],
     );
     c.invocation = Some(call(
         &tok,
@@ -418,11 +469,12 @@ fn main() {
             decimals: Some(7),
             symbol: Some("USD\u{202e}CTEST".into()),
             source: "contract".into(),
+            second_source_decimals: None,
         },
     );
     c.descriptors = vec![token_desc];
     notes(&mut c, &[
-        "The symbol returned by the token contains U+202E. §3.1 says it MUST NOT, without saying what the wallet shows instead; here it is treated as unresolved, so the contract ID stands in its place (§3.1's rule for a missing symbol).",
+        "The symbol returned by the token contains U+202E. §3.1 requires printable ASCII and makes anything else a check failure, so the intent is not shown and the call is raw.",
     ]);
     save(&c);
 
@@ -437,7 +489,7 @@ fn main() {
     let claim_desc = descriptor(
         "claim.json",
         &claim_spec,
-        json!({ "claim": { "intent": "Claim", "auth": true, "fields": [ { "path": ["from"], "label": "From" }, { "path": ["id"], "label": "ID" } ] } }),
+        json!({ "claim": { "intent": "Claim", "auth": ["from"], "fields": [ { "path": ["from"], "label": "From" }, { "path": ["id"], "label": "ID" } ] } }),
     );
     let claim_contract = contract("claim");
     let token = contract("some token");
@@ -470,8 +522,300 @@ fn main() {
     c.descriptors = vec![claim_desc];
     notes(&mut c, &[
         "Reconstruction of the issue's shape: the call takes (from: Address, id: u64) and its authorization carries (token: Address, id: u64). The real transaction (eca9efdd…18af) is older than the public Horizon history (SDF's starts at ledger 59,240,161), so the function name and addresses here are made up.",
-        "With auth wrongly set to true, the argument check passes (same arity, same types) and the token contract is labelled \"From\": the limitation the draft documents.",
-        "The entry's credentials name the authorizer (the user), and the field labelled From holds a contract that is not the user. A rule that checks the authorizer-naming field against the credential address would catch this case, at the root and in sub-invocations alike, because every node of an entry is authorized by the same address.",
+        "The descriptor sets auth to [\"from\"] although the function demands authorization over other arguments. The argument check passes (same arity, same types), but the address at the auth path is the token contract, not the entry's authorizer, so the node is raw and no contract is labelled \"From\".",
+        "The check cannot see a wrong assertion when the first argument happens to be the authorizer too.",
+    ]);
+    save(&c);
+
+    // 14-15. The KALE transaction as its submitter sees it: the legacy rule.
+    let kale = "descriptors/crafted/kale-plant.json".to_string();
+    let mut c = base(
+        "kale-batch-plant-transaction",
+        "Legacy entries inside their transaction: described when the root node is",
+        &["5.2", "5.3"],
+    );
+    c.transaction = Some("real/kale-batch-plant.json".into());
+    c.descriptors = vec![kale];
+    notes(&mut c, &[
+        "Mainnet transaction 64d07a4e…4034 whole, as a wallet that signs the transaction sees it. Each entry rooted at plant has SOROBAN_CREDENTIALS_ADDRESS credentials. Its root node is described, because the farmer argument at the auth path is the credentials' address, so its SAC burn is described too.",
+        "kale-plant-legacy-credentials is the first of these entries signed alone: there every node is raw.",
+    ]);
+    save(&c);
+
+    let mut c = base(
+        "kale-batch-plant-no-descriptor",
+        "Legacy entries whose root is not described: the SAC burn below is raw too",
+        &["5.2", "5.3", "6"],
+    );
+    c.transaction = Some("real/kale-batch-plant.json".into());
+    notes(&mut c, &["The same transaction with no descriptor for plant. Under the legacy rule nothing below an undescribed root is described, so the SAC burn that §5.3 describes on its own with other credentials stays raw."]);
+    save(&c);
+
+    // 16. Two sources that disagree on a token's decimals.
+    let tok = contract("token with two decimals");
+    let token_hash = crafted_hash("token");
+    let mut c = base(
+        "decimals-disagree",
+        "Two sources give different decimals for a token: the whole call is raw",
+        &["3.1", "4.4"],
+    );
+    c.invocation = Some(call(
+        &tok,
+        "transfer",
+        vec![a(&user), a(&account("recipient")), i128v(250_000_000)],
+    ));
+    c.contracts.insert(
+        tok.to_string(),
+        ContractRecord::Wasm {
+            wasm_hash: token_hash.clone(),
+        },
+    );
+    c.tokens.insert(
+        tok.to_string(),
+        TokenMeta {
+            decimals: Some(7),
+            symbol: Some("TEST".into()),
+            source: "curated".into(),
+            second_source_decimals: Some(6),
+        },
+    );
+    c.descriptors = vec!["descriptors/crafted/token.json".into()];
+    notes(&mut c, &["A curated list says 7 decimals and the token's own decimals() says 6. §3.1 forbids a scaled amount from either and makes it a check failure: 25 TEST or 250 TEST is never shown."]);
+    save(&c);
+
+    // 17. An enum value the curator did not list.
+    let partial =
+        json!({ "0": "Supply", "1": "Withdraw", "2": "Supply collateral", "4": "Borrow" });
+    let blend_partial = descriptor(
+        "blend-submit-partial-enum.json",
+        "0e4f8f45b94e6b0d017a496ac5620ad0e3f866533cf45acd2b070bedda1e7356",
+        json!({ "submit": { "intent": "Update lending position", "fields": [
+            { "path": ["requests", 0, "request_type"], "label": "Action 1", "format": "enum", "values": partial },
+            { "path": ["requests", 0, "amount"], "label": "Amount 1", "format": "amount", "token": { "path": ["requests", 0, "address"] } },
+            { "path": ["from"], "label": "Account" }
+        ] } }),
+    );
+    let mut c = base(
+        "enum-unlisted-value",
+        "An enum value with no entry: the whole call is raw",
+        &["3.6", "4.4"],
+    );
+    c.transaction = Some("real/blend-submit.json".into());
+    c.descriptors = vec![blend_partial];
+    notes(&mut c, &["The transaction of blend-submit with a descriptor that lists four of the six request types. Its first request is a repayment (5), which has no entry, so §3.6 makes the call raw instead of showing an amount under a missing action."]);
+    save(&c);
+
+    // 18. A timestamp field that holds milliseconds.
+    let oracle_spec = spec(
+        "oracle",
+        vec![function(
+            "submit_price",
+            &[
+                ("updater", ScSpecTypeDef::Address),
+                ("price", ScSpecTypeDef::I128),
+                ("package_timestamp", ScSpecTypeDef::U64),
+            ],
+        )],
+    );
+    let oracle_desc = descriptor(
+        "oracle.json",
+        &oracle_spec,
+        json!({ "submit_price": { "intent": "Submit price", "fields": [
+            { "path": ["price"], "label": "Price" },
+            { "path": ["package_timestamp"], "label": "Time", "format": "timestamp" },
+            { "path": ["updater"], "label": "Updater" }
+        ] } }),
+    );
+    let oracle = contract("oracle");
+    let mut c = base(
+        "timestamp-in-milliseconds",
+        "A timestamp field that holds milliseconds: the whole call is raw",
+        &["3.2", "4.4"],
+    );
+    c.invocation = Some(call(
+        &oracle,
+        "submit_price",
+        vec![a(&user), i128v(123_456_789), ScVal::U64(1_795_442_400_000)],
+    ));
+    c.contracts.insert(
+        oracle.to_string(),
+        ContractRecord::Wasm {
+            wasm_hash: oracle_spec,
+        },
+    );
+    c.descriptors = vec![oracle_desc];
+    notes(&mut c, &["Crafted after the oracle input seen in the survey, whose package_timestamp is in milliseconds. Read as seconds it is past 9999-12-31T23:59:59Z, has no RFC 3339 form, and §3.2 makes it a check failure. A curator who mistakes the unit gets a raw call, not a wrong date."]);
+    save(&c);
+
+    // 19. SAC trust.
+    let usdc = format!("USDC:{USDC_ISSUER}");
+    let usdc_sac = asset_contract_id(&network_id(MAINNET), &parse_asset(&usdc).unwrap());
+    let mut c = base(
+        "sac-trust",
+        "A SAC trust call: the asset code stands next to the contract ID",
+        &["5.3"],
+    );
+    c.invocation = Some(call(&usdc_sac.parse().unwrap(), "trust", vec![a(&user)]));
+    c.contracts.insert(
+        usdc_sac.clone(),
+        ContractRecord::StellarAsset { asset: usdc },
+    );
+    notes(&mut c, &["trust has no amount to carry the symbol, so §5.3 requires the asset code next to the contract ID; the issuer is shown with it. No trust call appeared in the survey's 120 ledgers."]);
+    save(&c);
+
+    // 20-21. A struct with an empty optional member, and a tuple struct of the wrong length.
+    let orders_spec = spec(
+        "orders",
+        vec![
+            strukt(
+                "Order",
+                &[
+                    ("amount", ScSpecTypeDef::I128),
+                    (
+                        "expires",
+                        ScSpecTypeDef::Option(Box::new(ScSpecTypeOption {
+                            value_type: Box::new(ScSpecTypeDef::U64),
+                        })),
+                    ),
+                ],
+            ),
+            strukt(
+                "Pair",
+                &[("0", ScSpecTypeDef::Address), ("1", ScSpecTypeDef::I128)],
+            ),
+            function(
+                "place",
+                &[("user", ScSpecTypeDef::Address), ("order", udt("Order"))],
+            ),
+            function(
+                "pay",
+                &[("user", ScSpecTypeDef::Address), ("pair", udt("Pair"))],
+            ),
+        ],
+    );
+    let orders_desc = descriptor(
+        "orders.json",
+        &orders_spec,
+        json!({
+            "place": { "intent": "Place order", "auth": ["user"], "fields": [
+                { "path": ["order", "amount"], "label": "Amount" },
+                { "path": ["order", "expires"], "label": "Expires" },
+                { "path": ["user"], "label": "Account" }
+            ] },
+            "pay": { "intent": "Pay", "auth": ["user"], "fields": [
+                { "path": ["pair", 0], "label": "Recipient" },
+                { "path": ["pair", 1], "label": "Amount" },
+                { "path": ["user"], "label": "Account" }
+            ] }
+        }),
+    );
+    let orders = contract("orders");
+    let mut c = base(
+        "option-member-absent",
+        "A struct that leaves out an empty optional member",
+        &["4.4"],
+    );
+    c.invocation = Some(call(
+        &orders,
+        "place",
+        vec![a(&user), map(vec![("amount", i128v(5_000))])],
+    ));
+    c.contracts.insert(
+        orders.to_string(),
+        ContractRecord::Wasm {
+            wasm_hash: orders_spec.clone(),
+        },
+    );
+    c.descriptors = vec![orders_desc.clone()];
+    notes(&mut c, &["Order has members amount: i128 and expires: option<u64>, and the map holds amount only. CAP-86 lets a struct omit an empty optional member, so §4.4 reads it as void and the call stays described. A missing member of another type would fail the check."]);
+    save(&c);
+
+    let mut c = base(
+        "tuple-struct-wrong-length",
+        "A tuple struct value with one element too many: the whole call is raw",
+        &["4.4"],
+    );
+    c.invocation = Some(call(
+        &orders,
+        "pay",
+        vec![
+            a(&user),
+            vector(vec![a(&account("recipient")), i128v(5_000), i128v(9_999)]),
+        ],
+    ));
+    c.contracts.insert(
+        orders.to_string(),
+        ContractRecord::Wasm {
+            wasm_hash: orders_spec,
+        },
+    );
+    c.descriptors = vec![orders_desc];
+    notes(&mut c, &["Pair is a tuple struct (address, i128); the value carries three elements. §4.4 requires exactly the declared number, so nothing is described even though positions 0 and 1 hold values of the right types."]);
+    save(&c);
+
+    // 22. A sub-invocation whose auth argument is not the entry's authorizer.
+    let tok = contract("plain token");
+    let mut c = base(
+        "sub-invocation-other-authorizer",
+        "A sub-invocation that spends from another address is raw",
+        &["2", "5.2", "5.3"],
+    );
+    c.auth = vec![entry(
+        address_v2(&user),
+        call(
+            &tok,
+            "transfer",
+            vec![a(&user), a(&account("recipient")), i128v(10_000_000)],
+        ),
+        vec![sub_call(call(
+            &NATIVE_SAC.parse().unwrap(),
+            "transfer",
+            vec![
+                a(&account("someone else")),
+                a(&account("recipient")),
+                i128v(10_000_000),
+            ],
+        ))],
+    )];
+    c.contracts.insert(
+        tok.to_string(),
+        ContractRecord::Wasm {
+            wasm_hash: token_hash,
+        },
+    );
+    c.tokens.insert(
+        tok.to_string(),
+        TokenMeta {
+            decimals: Some(7),
+            symbol: Some("TEST".into()),
+            source: "curated".into(),
+            second_source_decimals: None,
+        },
+    );
+    c.descriptors = vec!["descriptors/crafted/token.json".into()];
+    notes(&mut c, &["An ADDRESS_V2 entry for the user. Its root, a token transfer from the user, is described. The XLM transfer below it names another account as from: the address at the auth path is not the entry's authorizer, so that node is raw and is not shown as \"Send tokens\" from someone else."]);
+    save(&c);
+
+    // 23. An enum key that is not the decimal form of its integer.
+    let padded = json!({ "0": "Supply", "1": "Withdraw", "2": "Supply collateral", "3": "Withdraw collateral", "4": "Borrow", "05": "Repay" });
+    let blend_padded = descriptor(
+        "blend-submit-padded-key.json",
+        "0e4f8f45b94e6b0d017a496ac5620ad0e3f866533cf45acd2b070bedda1e7356",
+        json!({ "submit": { "intent": "Update lending position", "fields": [
+            { "path": ["requests", 0, "request_type"], "label": "Action 1", "format": "enum", "values": padded },
+            { "path": ["from"], "label": "Account" }
+        ] } }),
+    );
+    let mut c = base(
+        "enum-key-not-canonical",
+        "An enum key written \"05\": a key for 5, or for nothing?",
+        &["3.6", "4.3", "4.4"],
+    );
+    c.transaction = Some("real/blend-submit.json".into());
+    c.descriptors = vec![blend_padded];
+    notes(&mut c, &[
+        "The first request of this transaction has type 5. The descriptor lists it under the key \"05\". §4.3 asks for keys that are decimal integer strings, which \"05\" is, and §3.6 looks a value up by its decimal string form, which is \"5\". Read to the letter, as here, the key matches nothing and the call is raw.",
+        "A wallet that parses the keys as integers finds \"Repay\" instead, and with both \"5\" and \"05\" present it has to pick one. The text does not say whether such a key is valid.",
     ]);
     save(&c);
 }

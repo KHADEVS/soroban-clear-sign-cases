@@ -10,7 +10,7 @@ in_amount          10000000
 out_min            27796236
 fee_fraction       0
 
-Authorization entry 1: the operation's source account
+Authorization entry 1: the source account GDM22NKY7E67YQ25HDWZFQCNN3XUITQDXAWC5RAIUTCEJUQMJRNW5DHK authorizes
   [not described: no descriptor for this Wasm]
   Contract           CCPGFQUTSEHDIQODRE3GJDNE64A35HZ32L7LPDN7GXOCIYNBJSMS6V6B
   Function           swap_chained
@@ -22,6 +22,7 @@ Authorization entry 1: the operation's source account
   arg 5              0
     Send tokens
     Contract           CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA
+    Asset              XLM (native asset)
     Function           transfer
     Amount             1 XLM
     Recipient          CCPGFQUTSEHDIQODRE3GJDNE64A35HZ32L7LPDN7GXOCIYNBJSMS6V6B

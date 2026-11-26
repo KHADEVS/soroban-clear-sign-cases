@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "wasm_hashes": [
+    "c99539b023df4a28d7857d33ca4c915c2e20fec04f12b125132b84fbdf94dad3"
+  ],
+  "functions": {
+    "swap": {
+      "intent": "Swap tokens",
+      "auth": ["user"],
+      "fields": [
+        {
+          "path": ["in_amount"],
+          "label": "You pay",
+          "format": "amount",
+          "token": { "path": ["token_in"] }
+        },
+        {
+          "path": ["out_min"],
+          "label": "You receive (min)",
+          "format": "amount",
+          "token": { "path": ["token_out"] }
+        },
+        { "path": ["user"], "label": "Account" }
+      ]
+    }
+  }
+}

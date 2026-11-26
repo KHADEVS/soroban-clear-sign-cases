@@ -1,8 +1,8 @@
 # Soroban clear-sign cases
 
-Test cases for the draft SEP *Contract Display Descriptors* ([HackMD draft](https://hackmd.io/@overcat/SyeplgIaMg), discussed in [stellar-protocol #2026](https://github.com/orgs/stellar/discussions/2026)): real Mainnet invocations and crafted ones, run through a small Rust implementation of the draft's rules, so that a wallet, a hardware signer or an explorer can check that it shows the same thing. A survey of what is actually signed on Mainnet comes with them.
+Test cases for the draft SEP *Contract Display Descriptors* ([draft](https://github.com/overcat/stellar-protocol/blob/sep-contract-display-descriptors/ecosystem/sep_contractdisplaydescriptors.md), discussed in [stellar-protocol #2026](https://github.com/orgs/stellar/discussions/2026)): real Mainnet invocations and crafted ones, run through a small Rust implementation of the draft's rules, so that a wallet, a hardware signer or an explorer can check that it shows the same thing. A survey of what is actually signed on Mainnet comes with them.
 
-The implementation follows the draft as it read on 2026-11-18 (version 0.0.1). It is a reading of the draft, not a reference anyone has agreed on: where the text leaves a choice, the choice made here is listed below. Corrections are welcome.
+The implementation follows the draft as it read on 2026-11-26 (branch `sep-contract-display-descriptors` at 2113bc6). It is a reading of the draft, not a reference anyone has agreed on: where the text leaves a choice, the choice made here is listed below. Corrections are welcome. The tag `draft-0.0.1-2026-11-18` keeps the cases as they were for the first version of the draft.
 
 ## What a case holds
 
@@ -29,30 +29,37 @@ Each case also has a `.txt` file with the same outcome laid out like the draft's
 | `aquarius-duplicate-key` | A descriptor with a duplicate key is ignored as a whole |
 | `aquarius-unknown-key` | An unknown key inside a field invalidates that function descriptor |
 | `share-token-approve` | The draft's SEP-41 example on the real share token's spec |
-| `kale-plant-legacy-credentials` | What a KALE farmer signs today, with legacy credentials |
+| `kale-batch-plant-transaction` | Legacy entries inside their transaction: described when the root node is |
+| `kale-batch-plant-no-descriptor` | The same transaction with no descriptor for the root: everything below is raw |
+| `kale-plant-legacy-credentials` | One of those entries signed alone: a legacy preimage, raw |
 | `kale-plant-address-v2` | The same entry with `ADDRESS_V2` credentials |
 | `blend-submit` | A lending `submit` with a vector of request structs: struct paths, `enum` |
-| `tuple-struct-by-member-name` | A real call taking tuple structs, reached by member name |
-| `tuple-struct-by-index` | The same call, reached by position |
-| `sac-approve-zero` | A SAC `approve` of 0 (the §5.3 TODO) |
+| `enum-unlisted-value` | An `enum` value with no entry makes the whole call raw |
+| `enum-key-not-canonical` | An `enum` key written `"05"` |
+| `tuple-struct-by-index` | A real call taking tuple structs, reached by position |
+| `tuple-struct-by-member-name` | The same call with a string step: refused |
+| `tuple-struct-wrong-length` | A tuple struct value with one element too many |
+| `option-member-absent` | A struct that leaves out an empty optional member (CAP-86) |
+| `sac-approve-zero` | A SAC `approve` of 0 |
+| `sac-trust` | A SAC `trust`, with the asset code next to the contract ID |
 | `sac-impersonation` | A contract presented as the USDC SAC whose asset does not hash to it |
 | `hostile-symbol` | A token symbol carrying a right-to-left override |
+| `decimals-disagree` | Two sources that give different decimals for a token |
+| `timestamp-in-milliseconds` | A `timestamp` field that holds milliseconds |
 | `auth-args-differ` | [stellar/freighter#2196](https://github.com/stellar/freighter/issues/2196) reconstructed: the authorization carries other arguments |
+| `sub-invocation-other-authorizer` | A sub-invocation that spends from another address |
 
 ## What the cases show
 
-1. **Almost every address-credential entry signed today is legacy, so it renders raw.** §5.2 puts `SOROBAN_CREDENTIALS_ADDRESS` out of scope. In the survey, 5,613 of the 5,621 address-credential entries signed by G accounts used it, against 8 with `ADDRESS_V2`. KALE farmers alone account for 2,397 accounts signing a SAC `burn` this way. `kale-plant-legacy-credentials` shows such an entry fully raw; `kale-plant-address-v2` shows the same entry, credentials switched, read as "Stake tokens" with "Burn tokens, 0.6408734 KALE" below it. The rule is sound, but until wallets and dApps build `ADDRESS_V2` entries, the described view mostly reaches source-account entries.
-2. **Tuple-struct members cannot be reached.** soroban-sdk names a tuple struct's members "0", "1"… in the spec and encodes the value as `SCV_VEC`. A string step passes §4.3 and then fails §4.4 on every call (`tuple-struct-by-member-name`); an integer step is refused by §4.3 (`tuple-struct-by-index`); the JSON Schema rejects "0" as a name. `mint_batch(operations: Vec<MintBatchOperation>)`, with `MintBatchOperation(Address, i128)`, is a live example. A possible rule: a struct whose members are named exactly "0" to "n-1" is stepped into by position.
-3. **The draft's example counts one parameter short.** In `aquarius-swap-chained`, every value matches the draft's rendering, but `token_in` is referenced only by a token path, like `swaps_chain`, so §5.1 leaves out two parameters, not one ("+1 more parameter" in the draft).
-4. **A field that names the authorizer can be checked against the credentials.** In `auth-args-differ`, `auth: true` set by mistake labels a token contract "From". Every node of an entry is authorized by the address in its credentials (or the operation's source), at the root and in sub-invocations alike, so a descriptor that says which field names the authorizer (as in the `"auth": ["from"]` idea from the discussion) lets the wallet refuse this case. It does not help when the authorizer is read from storage.
-5. **The built-in SAC functions match what is signed.** Stellar Asset Contract functions seen in the survey, by distinct signers: `burn` 2,397, `transfer` 73, `approve` 3, `mint` 1 (an issuer). No `trust`, `transfer_from`, `burn_from`, `clawback`, `set_admin` or `set_authorized` in the sample.
-6. **The most common swap shape cannot use `amount`.** Pool functions that take token indices, `swap(user, in_idx, out_idx, in_amount, out_min)`, were signed by 18, 7, 6, 3 and 2 distinct accounts on five pools, against 11 and 3 for `swap_chained` on its two contracts. Their tokens live in contract state, the case the draft lists under Limitations; the SAC `transfer` sub-invocation then carries the real token, unless the entry uses legacy credentials (point 1).
-7. **Smaller points.**
-    - §3.1 says a symbol MUST NOT contain bidirectional or control characters but not what to show instead; `hostile-symbol` treats it as unresolved and shows the contract ID.
-    - §3.6's example maps `"2"` to "Supply". If it is meant for Blend, 2 is SupplyCollateral and 0 is Supply (`blend-submit`).
-    - An oracle input, `submit_prices(…, package_timestamp: u64)`, carried milliseconds in all three samples: read as seconds, the date falls after year 9999 and has no RFC 3339 form. §3.2 could say what to show then.
-    - `sac-approve-zero` shows the revocation rendering the §5.3 TODO describes.
-    - Among the 40 Wasm functions with the most distinct signers, no authorization node had a different number of arguments from the function. This cannot detect same-arity `require_auth_for_args` lists such as freighter#2196.
+1. **The draft's own example comes out line for line.** `aquarius-swap-chained` gives every value of the "Authorization tree" example, the `+2 more parameters` line included, and both nodes are described because the address at their `auth` path is the inner transaction's source.
+2. **Legacy entries are described inside a transaction, and raw when signed alone.** `kale-batch-plant-transaction` is a real transaction with 26 entries under `SOROBAN_CREDENTIALS_ADDRESS`. The 25 rooted at `plant` are described under the legacy rule, each with its SAC `burn` ("Burn tokens, 0.6408734 KALE" for the first). `kale-plant-legacy-credentials` is the first of them as a wallet gets it from `signAuthEntry`: the legacy preimage contains no address, so every node is raw. In the survey, 5,613 of the 5,621 address-credential entries signed by G accounts were legacy; the chain does not say how they were signed.
+3. **With legacy credentials, a root without an `auth` path hides what is below it.** In `blend-submit` the entry's root is `submit`, whose descriptor sets no `auth` path, so the SAC transfer of 5,003.0001282 XLM out of the account is raw. With source-account credentials each node stands on its own: `aquarius-duplicate-key` shows a described transfer under a raw root.
+4. **The `auth` path catches the two wrong shapes we could build.** In `auth-args-differ` (stellar/freighter#2196 reconstructed) the node carries a token contract where the declared `from` is, and it is raw: nothing is labelled "From". In `sub-invocation-other-authorizer` a transfer below the root spends from another account, and it is raw too. The check cannot see a wrong assertion when the first argument happens to be the authorizer.
+5. **What cannot be shown as described is shown raw, whole.** A symbol with a right-to-left override (`hostile-symbol`), two decimals for one token (`decimals-disagree`), a timestamp in milliseconds (`timestamp-in-milliseconds`), an `enum` value the curator did not list (`enum-unlisted-value`), a tuple struct of the wrong length (`tuple-struct-wrong-length`): each fails §4.4, and no intent is displayed.
+6. **Tuple structs are reached by position.** `tuple-struct-by-index` shows the first recipient and amount of a real `mint_batch(Vec<MintBatchOperation>)`; the same path with a string step is refused at validation (`tuple-struct-by-member-name`).
+7. **An `enum` key that is not the decimal form of its integer is undecided.** §4.3 asks for keys that are "decimal integer strings" and §3.6 looks a value up by "the decimal string form of an integer". With the key `"05"`, a wallet that compares strings finds nothing for the value 5 and shows the call raw (`enum-key-not-canonical`, the reading taken here); a wallet that parses keys as integers shows the phrase, and has to choose when both `"5"` and `"05"` are present. One sentence would settle it, for example: a key MUST be the shortest decimal form of its integer.
+8. **Built-in SAC functions against what is signed (the §5.3 TODO).** Stellar Asset Contract functions seen in the survey, by distinct signers: `burn` 2,397, `transfer` 73, `approve` 3, `mint` 1 (an issuer). No `trust`, `transfer_from`, `burn_from`, `clawback`, `set_admin` or `set_authorized` in 120 ledgers out of about 120,000, which only says they are much rarer than `burn`. `sac-trust` and `sac-approve-zero` show the two built-in renderings the survey did not meet.
+9. **The most common swap shape cannot use `amount`.** Pool functions that take token indices, `swap(user, in_idx, out_idx, in_amount, out_min)`, were signed by 18, 7, 6, 3 and 2 distinct accounts on five pools, against 11 and 3 for `swap_chained` on its two contracts. Their tokens live in contract state, the case the draft lists under Limitations.
 
 ## Survey
 
@@ -60,14 +67,16 @@ Each case also has a `.txt` file with the same outcome laid out like the draft's
 
 ## How the draft is read here
 
+- **An entry signed alone (§5.2).** The entries under a case's `auth` are read as what `signAuthEntry` hands a wallet: the preimage with the address for `ADDRESS_V2` credentials, the legacy preimage for `SOROBAN_CREDENTIALS_ADDRESS`. Entries inside a `transaction` are read with their credentials.
 - **Omission count (§5.1).** A parameter counts as listed when some field's path starts at it; a token path alone does not list it. Each field omitted under §4.4 adds one.
-- **Negative indices (§4.4).** "An index beyond its length" is read as covering a negative index before the start too: the field is omitted.
-- **Rejected symbols (§3.1).** A symbol that breaks the character rule is treated as unresolved.
+- **Negative indices (§4.4).** "An index beyond its length" is read as covering a negative index before the start of a vector too: the field is omitted.
+- **Enum keys (§3.6).** A key is accepted when it is an optional `-` followed by digits, and a value is looked up by its decimal string, so `"05"` matches nothing.
+- **Two sources (§3.1).** A token's metadata can carry `second_source_decimals`, the decimals a second source gave; when they differ the check fails.
+- **Asset line (§5.3).** The asset's code and issuer are shown for every described SAC call, not only for `trust`, where the draft requires the code.
 - **Raw values (§3.0).** Values other than addresses, integers, booleans and symbols are shown in their XDR-JSON form.
-- **Duration (§3.3).** Zero units are dropped wherever they are, as in the draft's example `1h 30m`.
 - **Unverified metadata (§3.1).** Decimals and symbol read from the token's own metadata are marked `(unverified)`.
 
-Not exercised yet: CAP-85 external executables (none among the most used contracts), muxed addresses, `timestamp`, `duration`, `percent` on non-zero values and `bool` on real contracts, fee-bump source rules beyond the Aquarius case.
+Not exercised yet: CAP-85 external executables (none among the most used contracts), muxed addresses, `ADDRESS_WITH_DELEGATES` and the "on behalf of" indication, credential types beyond those of the XDR library used here, `duration`, `percent` on non-zero values and `bool` on real contracts.
 
 ## Running
 

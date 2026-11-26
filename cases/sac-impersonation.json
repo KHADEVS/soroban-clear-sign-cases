@@ -37,7 +37,7 @@
           "contract": "CBFWQUVJMK7AEEGB2NJAE5KIHEJWOK4EZ5FWKCHE6VIRI53ZGPM5KQW6",
           "described": false,
           "function": "transfer",
-          "not_described": "Stellar Asset Contract whose asset does not hash to its ID",
+          "not_described": "no asset the wallet holds hashes to this contract ID",
           "raw": [
             {
               "label": "arg 0",

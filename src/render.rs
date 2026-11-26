@@ -1,6 +1,7 @@
 //! Rendering (§3, §4.4, §5, §6): what a wallet following the draft shows for an invocation.
 use crate::descriptor::{
-    validate_function, Document, Field, Format, FunctionDescriptor, Step, Token,
+    step_type, validate_function, Document, Field, Format, FunctionDescriptor, Step, StepKind,
+    Token,
 };
 use crate::spec::{text, Spec};
 use serde::{Deserialize, Serialize};
@@ -29,6 +30,10 @@ pub struct TokenMeta {
     pub symbol: Option<String>,
     /// "curated" (a list the wallet trusts) or "contract" (read from the token itself).
     pub source: String,
+    /// Decimals of the same token from a second source the wallet also read. §3.1: when the
+    /// two disagree, no scaled amount is shown and the argument check fails.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub second_source_decimals: Option<u32>,
 }
 
 #[derive(Clone, Debug, Default)]
@@ -58,6 +63,9 @@ pub struct Display {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub intent: Option<String>,
     pub contract: String,
+    /// For a described Stellar Asset Contract call: the asset's code and issuer (§5.3).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub asset: Option<String>,
     pub function: String,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub fields: Vec<Line>,
@@ -143,7 +151,7 @@ pub fn scaled(neg: bool, mag: u128, decimals: u32) -> String {
     }
 }
 
-/// RFC 3339 in UTC, or None past year 9999 (RFC 3339 has four-digit years).
+/// RFC 3339 in UTC, or None past 9999-12-31T23:59:59Z (§3.2).
 pub fn rfc3339(secs: u64) -> Option<String> {
     let days = secs / 86_400;
     let rem = secs % 86_400;
@@ -168,6 +176,7 @@ pub fn rfc3339(secs: u64) -> Option<String> {
     ))
 }
 
+/// §3.3: days, hours, minutes and seconds, every zero unit left out.
 pub fn duration(secs: u128) -> String {
     let (d, h, m, s) = (
         secs / 86_400,
@@ -180,7 +189,6 @@ pub fn duration(secs: u128) -> String {
         .filter(|(v, _)| *v > 0)
         .map(|(v, u)| format!("{v}{u}"))
         .collect();
-    // "omitting leading units that are zero": the draft's examples drop inner zero units too ("1h 30m").
     if parts.is_empty() {
         "0s".into()
     } else {
@@ -188,25 +196,17 @@ pub fn duration(secs: u128) -> String {
     }
 }
 
-/// §3.1 symbol rule: printable, no control, bidi or format characters; truncated to 32 bytes.
-pub fn clean_symbol(s: &str) -> Option<String> {
-    let bad = |c: char| {
-        c.is_control()
-            || ('\u{202a}'..='\u{202e}').contains(&c)
-            || ('\u{2066}'..='\u{2069}').contains(&c)
-            || matches!(c, '\u{200b}'..='\u{200f}' | '\u{feff}')
-    };
-    if s.is_empty() || s.chars().any(bad) {
+/// §3.1: a symbol is displayed only when it is non-empty printable ASCII (`None` otherwise,
+/// which is a check failure). Past 32 bytes it is cut, with an ellipsis.
+pub fn shown_symbol(s: &str) -> Option<String> {
+    if s.is_empty() || !s.bytes().all(|b| (0x20..=0x7e).contains(&b)) {
         return None;
     }
     if s.len() <= 32 {
-        return Some(s.to_owned());
+        Some(s.to_owned())
+    } else {
+        Some(format!("{}…", &s[..32]))
     }
-    let mut end = 32;
-    while !s.is_char_boundary(end) {
-        end -= 1;
-    }
-    Some(format!("{}…", &s[..end]))
 }
 
 /// The contract ID a Stellar asset hashes to on a network (§5.3).
@@ -227,6 +227,15 @@ fn asset_code(asset: &Asset) -> String {
     }
 }
 
+/// Code and issuer of an asset, as §5.3 wants them viewable.
+fn asset_label(asset: &Asset) -> String {
+    match asset {
+        Asset::Native => "XLM (native asset)".into(),
+        Asset::CreditAlphanum4(a) => format!("{} (issuer {})", a.asset_code, a.issuer),
+        Asset::CreditAlphanum12(a) => format!("{} (issuer {})", a.asset_code, a.issuer),
+    }
+}
+
 /// Built-in descriptors for Stellar Asset Contracts (§5.3), with their positional inputs.
 pub fn sac_builtin(function: &str) -> Option<(FunctionDescriptor, Vec<(String, ScSpecTypeDef)>)> {
     use ScSpecTypeDef as T;
@@ -237,7 +246,7 @@ pub fn sac_builtin(function: &str) -> Option<(FunctionDescriptor, Vec<(String, S
                 ("to", T::MuxedAddress),
                 ("amount", T::I128),
             ],
-            r#"{"intent":"Send tokens","auth":true,"fields":[{"path":["amount"],"label":"Amount","format":"amount","token":{"self":true}},{"path":["to"],"label":"Recipient"},{"path":["from"],"label":"From"}]}"#,
+            r#"{"intent":"Send tokens","auth":["from"],"fields":[{"path":["amount"],"label":"Amount","format":"amount","token":{"self":true}},{"path":["to"],"label":"Recipient"},{"path":["from"],"label":"From"}]}"#,
         ),
         "approve" => (
             vec![
@@ -246,11 +255,15 @@ pub fn sac_builtin(function: &str) -> Option<(FunctionDescriptor, Vec<(String, S
                 ("amount", T::I128),
                 ("live_until_ledger", T::U32),
             ],
-            r#"{"intent":"Approve token spending","auth":true,"fields":[{"path":["spender"],"label":"Spender"},{"path":["amount"],"label":"Allowance","format":"amount","token":{"self":true}},{"path":["live_until_ledger"],"label":"Expires (ledger)"},{"path":["from"],"label":"Owner"}]}"#,
+            r#"{"intent":"Approve token spending","auth":["from"],"fields":[{"path":["spender"],"label":"Spender"},{"path":["amount"],"label":"Allowance","format":"amount","token":{"self":true}},{"path":["live_until_ledger"],"label":"Expires (ledger)"},{"path":["from"],"label":"Owner"}]}"#,
         ),
         "burn" => (
             vec![("from", T::Address), ("amount", T::I128)],
-            r#"{"intent":"Burn tokens","auth":true,"fields":[{"path":["amount"],"label":"Amount","format":"amount","token":{"self":true}},{"path":["from"],"label":"From"}]}"#,
+            r#"{"intent":"Burn tokens","auth":["from"],"fields":[{"path":["amount"],"label":"Amount","format":"amount","token":{"self":true}},{"path":["from"],"label":"From"}]}"#,
+        ),
+        "trust" => (
+            vec![("addr", T::Address)],
+            r#"{"intent":"Add trustline","auth":["addr"],"fields":[{"path":["addr"],"label":"Account"}]}"#,
         ),
         _ => return None,
     };
@@ -274,9 +287,14 @@ enum Walk<'a> {
     Beyond,
 }
 
-fn walk<'a>(
-    args: &'a [ScVal],
+/// The value of an `option` member that a struct leaves out (§4.4, CAP-86).
+static VOID: ScVal = ScVal::Void;
+
+/// Follows a path through the argument values (§4.4, second and third rules).
+fn follow<'a>(
+    spec: Option<&Spec>,
     inputs: &[(String, ScSpecTypeDef)],
+    args: &'a [ScVal],
     path: &[Step],
 ) -> Result<Walk<'a>, String> {
     let Some(Step::Name(first)) = path.first() else {
@@ -286,32 +304,48 @@ fn walk<'a>(
         .iter()
         .position(|(n, _)| n == first)
         .ok_or("no such input")?;
+    let mut t = inputs[pos].1.clone();
     let mut v = &args[pos];
     for step in &path[1..] {
-        v = match (step, v) {
-            (Step::Index(i), ScVal::Vec(Some(vec))) => {
+        let (next, how) = step_type(spec, &t, step)?;
+        v = match how {
+            StepKind::VecElement(i) => {
+                let ScVal::Vec(Some(vec)) = v else {
+                    return Err(format!("expected SCV_VEC, found {}", kind(v)));
+                };
                 let len = vec.len() as i64;
-                let idx = if *i < 0 { len + i } else { *i };
+                let idx = if i < 0 { len + i } else { i };
                 if idx >= len || idx < 0 {
-                    // The draft says "an index beyond its length"; a negative index before the
-                    // start is treated the same way here (see the case notes).
+                    // "An index beyond its length": a negative index before the start is read
+                    // the same way here (see the README).
                     return Ok(Walk::Beyond);
                 }
                 &vec[idx as usize]
             }
-            (Step::Name(n), ScVal::Map(Some(map))) => {
-                &map.iter()
-                    .find(|e| matches!(&e.key, ScVal::Symbol(s) if text(s.0.as_slice()) == *n))
-                    .ok_or(format!("no map entry \"{n}\""))?
-                    .val
+            StepKind::Positional { arity, position } => {
+                let ScVal::Vec(Some(vec)) = v else {
+                    return Err(format!("expected SCV_VEC, found {}", kind(v)));
+                };
+                if vec.len() != arity {
+                    return Err(format!("a tuple of {arity} holds {} elements", vec.len()));
+                }
+                &vec[position]
             }
-            (Step::Index(_), other) => {
-                return Err(format!("expected SCV_VEC, found {}", kind(other)))
-            }
-            (Step::Name(_), other) => {
-                return Err(format!("expected SCV_MAP, found {}", kind(other)))
+            StepKind::Member { name, optional } => {
+                let ScVal::Map(Some(map)) = v else {
+                    return Err(format!("expected SCV_MAP, found {}", kind(v)));
+                };
+                let entry = map
+                    .iter()
+                    .find(|e| matches!(&e.key, ScVal::Symbol(s) if text(s.0.as_slice()) == name));
+                match entry {
+                    Some(e) => &e.val,
+                    None if optional => &VOID,
+                    None => return Err(format!("no map entry \"{name}\"")),
+                }
             }
         };
+        t = next;
     }
     Ok(Walk::Found(v))
 }
@@ -330,32 +364,56 @@ fn kind(v: &ScVal) -> &'static str {
         ScVal::Bool(_) => "SCV_BOOL",
         ScVal::Timepoint(_) => "SCV_TIMEPOINT",
         ScVal::Duration(_) => "SCV_DURATION",
+        ScVal::Void => "SCV_VOID",
         _ => "another SCVal",
     }
 }
 
-fn end_ok(t: &ScSpecTypeDef, v: &ScVal) -> bool {
+/// The table of §4.4: whether a value has the form its spec type requires. `None` for a spec
+/// type the table does not list, which is not checked.
+fn end_ok(t: &ScSpecTypeDef, v: &ScVal) -> Option<bool> {
     use ScSpecTypeDef as T;
-    matches!(
-        (t, v),
-        (T::U32, ScVal::U32(_))
-            | (T::I32, ScVal::I32(_))
-            | (T::U64, ScVal::U64(_))
-            | (T::I64, ScVal::I64(_))
-            | (T::U128, ScVal::U128(_))
-            | (T::I128, ScVal::I128(_))
-            | (T::Timepoint, ScVal::Timepoint(_))
-            | (T::Duration, ScVal::Duration(_))
-            | (T::Bool, ScVal::Bool(_))
-    )
+    Some(match t {
+        T::U32 => matches!(v, ScVal::U32(_)),
+        T::I32 => matches!(v, ScVal::I32(_)),
+        T::U64 => matches!(v, ScVal::U64(_)),
+        T::I64 => matches!(v, ScVal::I64(_)),
+        T::U128 => matches!(v, ScVal::U128(_)),
+        T::I128 => matches!(v, ScVal::I128(_)),
+        T::Timepoint => matches!(v, ScVal::Timepoint(_)),
+        T::Duration => matches!(v, ScVal::Duration(_)),
+        T::Bool => matches!(v, ScVal::Bool(_)),
+        T::Address => matches!(
+            v,
+            ScVal::Address(ScAddress::Account(_) | ScAddress::Contract(_))
+        ),
+        T::MuxedAddress => matches!(
+            v,
+            ScVal::Address(
+                ScAddress::Account(_)
+                    | ScAddress::Contract(_)
+                    | ScAddress::MuxedAccount(_)
+                    | ScAddress::MuxedContract(_)
+            )
+        ),
+        _ => return None,
+    })
 }
 
-/// §4.4. Returns, per field, the value it shows (None when omitted).
+/// What §4.4 found in the arguments: per field, the value it shows (None when omitted), and the
+/// address at the `auth` path when the descriptor has one.
+struct Checked<'a> {
+    values: Vec<Option<&'a ScVal>>,
+    auth_address: Option<String>,
+}
+
+/// §4.4, rules 1 to 4.
 fn argument_check<'a>(
     fd: &FunctionDescriptor,
+    spec: Option<&Spec>,
     inputs: &[(String, ScSpecTypeDef)],
     args: &'a [ScVal],
-) -> Result<Vec<Option<&'a ScVal>>, String> {
+) -> Result<Checked<'a>, String> {
     if args.len() != inputs.len() {
         return Err(format!(
             "{} arguments for {} inputs",
@@ -363,24 +421,24 @@ fn argument_check<'a>(
             inputs.len()
         ));
     }
-    let mut out = Vec::new();
+    let mut values = Vec::new();
     for f in &fd.fields {
-        let v = match walk(args, inputs, &f.path)? {
+        let v = match follow(spec, inputs, args, &f.path)? {
             Walk::Beyond => {
-                out.push(None);
+                values.push(None);
                 continue;
             }
             Walk::Found(v) => v,
         };
-        if !matches!(f.format, Format::Raw) && !end_ok(&f.end_type, v) {
+        if end_ok(&f.end_type, v) == Some(false) {
             return Err(format!(
-                "field \"{}\" holds {}, not the spec type",
+                "field \"{}\" holds {}, not the form its spec type requires",
                 f.label,
                 kind(v)
             ));
         }
         if let Format::Amount(Token::Path(p)) = &f.format {
-            match walk(args, inputs, p)? {
+            match follow(spec, inputs, args, p)? {
                 Walk::Found(ScVal::Address(ScAddress::Contract(_))) => {}
                 Walk::Found(other) => {
                     return Err(format!(
@@ -397,79 +455,129 @@ fn argument_check<'a>(
                 }
             }
         }
-        out.push(Some(v));
+        values.push(Some(v));
     }
-    Ok(out)
+    let auth_address = match &fd.auth {
+        None => None,
+        Some(path) => match follow(spec, inputs, args, path)? {
+            Walk::Found(ScVal::Address(a @ (ScAddress::Account(_) | ScAddress::Contract(_)))) => {
+                Some(addr(a))
+            }
+            Walk::Found(other) => {
+                return Err(format!(
+                    "the auth path ends at {}, not an account or contract address",
+                    kind(other)
+                ))
+            }
+            Walk::Beyond => return Err("the auth path steps past the end of a vector".into()),
+        },
+    };
+    Ok(Checked {
+        values,
+        auth_address,
+    })
+}
+
+/// Decimals and symbol of a token, as far as the wallet could resolve them.
+struct Meta {
+    decimals: Option<u32>,
+    symbol: Option<String>,
+    unverified: bool,
+}
+
+/// What applies to a call: its descriptor, its inputs, the spec behind them (none for a
+/// Stellar Asset Contract) and, for such a contract, the asset to show.
+struct Applies<'a> {
+    fd: FunctionDescriptor,
+    inputs: Vec<(String, ScSpecTypeDef)>,
+    spec: Option<&'a Spec>,
+    asset: Option<String>,
+}
+
+/// Where a call is rendered from.
+#[derive(Clone, Copy)]
+pub enum Role<'a> {
+    /// The host function invocation (§5.1).
+    Invocation,
+    /// A node of an authorization entry (§5.2) whose authorizer is this address.
+    AuthNode { authorizer: &'a str },
 }
 
 impl Context {
-    fn token_meta(&self, token: &str) -> (Option<u32>, Option<String>, Option<&'static str>) {
+    /// §3.1 and §5.3. `Err` is one of the two metadata conditions that fail the argument check.
+    fn token_meta(&self, token: &str) -> Result<Meta, String> {
         if let Some(Resolution::StellarAsset { asset: Some(a) }) = self.contracts.get(token) {
             if asset_contract_id(&self.network_id, a) == token {
-                return (Some(7), Some(asset_code(a)), None);
+                return Ok(Meta {
+                    decimals: Some(7),
+                    symbol: Some(asset_code(a)),
+                    unverified: false,
+                });
             }
         }
-        match self.tokens.get(token) {
-            Some(m) => {
-                let unverified = (m.source == "contract").then_some("unverified");
-                (
-                    m.decimals.filter(|d| *d <= 38),
-                    m.symbol.as_deref().and_then(clean_symbol),
-                    unverified,
-                )
+        let Some(m) = self.tokens.get(token) else {
+            return Ok(Meta {
+                decimals: None,
+                symbol: None,
+                unverified: false,
+            });
+        };
+        if let (Some(first), Some(second)) = (m.decimals, m.second_source_decimals) {
+            if first != second {
+                return Err(format!(
+                    "two sources give {first} and {second} decimals for {token}"
+                ));
             }
-            None => (None, None, None),
         }
+        let symbol = match m.symbol.as_deref() {
+            None => None,
+            Some(s) => Some(shown_symbol(s).ok_or(format!(
+                "the symbol of {token} is empty or not printable ASCII"
+            ))?),
+        };
+        Ok(Meta {
+            decimals: m.decimals.filter(|d| *d <= 38),
+            symbol,
+            unverified: m.source == "contract",
+        })
     }
 
+    /// Formats one field. `Err` is a check failure defined in §3: metadata that cannot be
+    /// shown, a timestamp with no RFC 3339 form, an `enum` value with no entry.
     fn format_field(
         &self,
         f: &Field,
         v: &ScVal,
-        args: &[ScVal],
-        inputs: &[(String, ScSpecTypeDef)],
-        contract: &str,
+        token_id: Option<String>,
         notes: &mut Vec<String>,
-    ) -> String {
-        match &f.format {
+    ) -> Result<String, String> {
+        Ok(match &f.format {
             Format::Raw => raw_value(v),
-            Format::Amount(token) => {
-                let token_id = match token {
-                    Token::SelfToken => contract.to_owned(),
-                    Token::Path(p) => match walk(args, inputs, p) {
-                        Ok(Walk::Found(ScVal::Address(a))) => addr(a),
-                        _ => unreachable!("checked in §4.4"),
-                    },
-                };
+            Format::Amount(_) => {
+                let token_id = token_id.expect("an amount field has a token");
                 let (neg, mag) = int_of(v).expect("checked in §4.4");
-                let (decimals, symbol, flag) = self.token_meta(&token_id);
-                let Some(decimals) = decimals else {
+                let meta = self.token_meta(&token_id)?;
+                let Some(decimals) = meta.decimals else {
                     notes.push(format!("{}: decimals of {token_id} unresolved", f.label));
-                    return format!("{}{} (raw units)", if neg { "-" } else { "" }, mag);
+                    return Ok(format!("{}{} (raw units)", if neg { "-" } else { "" }, mag));
                 };
-                let unit = symbol.unwrap_or_else(|| token_id.clone());
+                let unit = meta.symbol.unwrap_or_else(|| token_id.clone());
                 let mut s = format!("{} {unit}", scaled(neg, mag, decimals));
-                if let Some(flag) = flag {
-                    s.push_str(&format!(" ({flag})"));
+                if meta.unverified {
+                    s.push_str(" (unverified)");
                 }
                 s
             }
             Format::Timestamp => {
-                let (_, secs) = int_of(v).unwrap();
-                match u64::try_from(secs).ok().and_then(rfc3339) {
-                    Some(t) => t,
-                    None => {
-                        notes.push(format!(
-                            "{}: {secs} has no RFC 3339 form (year past 9999)",
-                            f.label
-                        ));
-                        format!("{secs} (not a date)")
-                    }
-                }
+                let (_, secs) = int_of(v).expect("checked in §4.4");
+                u64::try_from(secs).ok().and_then(rfc3339).ok_or(format!(
+                    "\"{}\": {secs} has no RFC 3339 form (past 9999-12-31T23:59:59Z)",
+                    f.label
+                ))?
             }
-            Format::Duration => duration(int_of(v).unwrap().1),
+            Format::Duration => duration(int_of(v).expect("checked in §4.4").1),
             Format::Percent(d) => {
-                let (neg, mag) = int_of(v).unwrap();
+                let (neg, mag) = int_of(v).expect("checked in §4.4");
                 // value / 10^d * 100 = value / 10^(d-2)
                 if *d >= 2 {
                     format!("{}%", scaled(neg, mag, d - 2))
@@ -482,31 +590,34 @@ impl Context {
                 _ => fl.clone(),
             },
             Format::Enum(values) => {
-                let (neg, mag) = int_of(v).unwrap();
+                let (neg, mag) = int_of(v).expect("checked in §4.4");
                 let n = if neg { -(mag as i128) } else { mag as i128 };
-                values.get(&n).cloned().unwrap_or_else(|| n.to_string())
+                values
+                    .get(&n.to_string())
+                    .cloned()
+                    .ok_or(format!("\"{}\": the value {n} has no entry", f.label))?
             }
-        }
+        })
     }
 
     /// Picks the descriptor and inputs that apply to a call, or says why none does.
-    fn descriptor_for(
-        &self,
-        contract: &str,
-        function: &str,
-    ) -> Result<(FunctionDescriptor, Vec<(String, ScSpecTypeDef)>), String> {
+    fn descriptor_for(&self, contract: &str, function: &str) -> Result<Applies<'_>, String> {
         match self.contracts.get(contract) {
             None => Err("contract not resolved".into()),
             Some(Resolution::StellarAsset { asset }) => {
-                let verified = asset
+                let asset = asset
                     .as_ref()
-                    .is_some_and(|a| asset_contract_id(&self.network_id, a) == contract);
-                if !verified {
-                    return Err("Stellar Asset Contract whose asset does not hash to its ID".into());
-                }
-                sac_builtin(function).ok_or(format!(
+                    .filter(|a| asset_contract_id(&self.network_id, a) == contract)
+                    .ok_or("no asset the wallet holds hashes to this contract ID")?;
+                let (fd, inputs) = sac_builtin(function).ok_or(format!(
                     "Stellar Asset Contract function \"{function}\" has no built-in rendering"
-                ))
+                ))?;
+                Ok(Applies {
+                    fd,
+                    inputs,
+                    spec: None,
+                    asset: Some(asset_label(asset)),
+                })
             }
             Some(Resolution::Wasm { hash, spec }) => {
                 let spec = spec.as_ref().map_err(|e| format!("spec unreadable: {e}"))?;
@@ -521,9 +632,14 @@ impl Context {
                     .ok_or(format!("no descriptor for function \"{function}\""))?;
                 let f = spec.functions_named(function);
                 let inputs = f.first().map(|f| Spec::inputs(f)).unwrap_or_default();
-                let valid = validate_function(function, fd, Some(spec), &inputs)
+                let fd = validate_function(function, fd, Some(spec), &inputs)
                     .map_err(|e| format!("descriptor invalid: {e}"))?;
-                Ok((valid, inputs))
+                Ok(Applies {
+                    fd,
+                    inputs,
+                    spec: Some(spec),
+                    asset: None,
+                })
             }
         }
     }
@@ -551,57 +667,83 @@ impl Context {
             .collect()
     }
 
-    /// Renders one call. `auth_node` applies §5.2: an `auth: true` assertion is required for
-    /// Wasm contracts, and the raw view carries no spec labels.
-    pub fn render_call(&self, call: &InvokeContractArgs, auth_node: bool) -> Display {
+    /// The raw view of a call (§6). Spec names label the arguments of the host function
+    /// invocation only, never those of an authorization node.
+    fn raw_call(&self, call: &InvokeContractArgs, auth_node: bool, why: String) -> Display {
         let contract = addr(&call.contract_address);
         let function = text(call.function_name.0.as_slice());
-        let args: Vec<ScVal> = call.args.to_vec();
         let names = if auth_node {
             None
         } else {
             self.spec_names(&contract, &function)
         };
-        let raw = self.raw_lines(&args, names);
-        let mut d = Display {
+        Display {
             described: false,
             intent: None,
-            contract: contract.clone(),
-            function: function.clone(),
+            raw: self.raw_lines(&call.args, names),
+            contract,
+            asset: None,
+            function,
             fields: vec![],
             omitted: 0,
-            raw,
-            not_described: None,
+            not_described: Some(why),
             notes: vec![],
-        };
-        let (fd, inputs) = match self.descriptor_for(&contract, &function) {
-            Ok(x) => x,
-            Err(why) => {
-                d.not_described = Some(why);
-                return d;
-            }
-        };
-        if auth_node && !fd.auth {
-            d.not_described = Some("descriptor does not set auth: true".into());
-            return d;
         }
-        let values = match argument_check(&fd, &inputs, &args) {
-            Ok(v) => v,
-            Err(why) => {
-                d.not_described = Some(format!("argument check failed: {why}"));
-                return d;
+    }
+
+    /// Renders one call under §5.1 or, for an authorization node, §5.2.
+    pub fn render_call(&self, call: &InvokeContractArgs, role: Role) -> Display {
+        let auth_node = matches!(role, Role::AuthNode { .. });
+        match self.described(call, role) {
+            Ok(d) => d,
+            Err(why) => self.raw_call(call, auth_node, why),
+        }
+    }
+
+    fn described(&self, call: &InvokeContractArgs, role: Role) -> Result<Display, String> {
+        let contract = addr(&call.contract_address);
+        let function = text(call.function_name.0.as_slice());
+        let args: Vec<ScVal> = call.args.to_vec();
+        let Applies {
+            fd,
+            inputs,
+            spec,
+            asset,
+        } = self.descriptor_for(&contract, &function)?;
+        if let Role::AuthNode { .. } = role {
+            if fd.auth.is_none() {
+                return Err("the descriptor sets no auth path".into());
             }
-        };
+        }
+        let checked = argument_check(&fd, spec, &inputs, &args)
+            .map_err(|why| format!("argument check failed: {why}"))?;
+        if let Role::AuthNode { authorizer } = role {
+            if checked.auth_address.as_deref() != Some(authorizer) {
+                return Err(format!(
+                    "the address at the auth path ({}) is not the entry's authorizer",
+                    checked.auth_address.as_deref().unwrap_or("none")
+                ));
+            }
+        }
         let mut notes = Vec::new();
-        let shown = values.iter().filter(|v| v.is_some()).count();
-        for (f, v) in fd.fields.iter().zip(&values) {
-            if let Some(v) = v {
-                let value = self.format_field(f, v, &args, &inputs, &contract, &mut notes);
-                d.fields.push(Line {
-                    label: f.label.clone(),
-                    value,
-                });
-            }
+        let mut fields = Vec::new();
+        for (f, v) in fd.fields.iter().zip(&checked.values) {
+            let Some(v) = v else { continue };
+            let token_id = match &f.format {
+                Format::Amount(Token::SelfToken) => Some(contract.clone()),
+                Format::Amount(Token::Path(p)) => match follow(spec, &inputs, &args, p) {
+                    Ok(Walk::Found(ScVal::Address(a))) => Some(addr(a)),
+                    _ => unreachable!("checked in §4.4"),
+                },
+                _ => None,
+            };
+            let value = self
+                .format_field(f, v, token_id, &mut notes)
+                .map_err(|why| format!("argument check failed: {why}"))?;
+            fields.push(Line {
+                label: f.label.clone(),
+                value,
+            });
         }
         // §5.1's omission count, as read here: a parameter is listed when some field's path
         // starts at it (a token path alone does not list it), and each field omitted under
@@ -618,11 +760,26 @@ impl Context {
             .iter()
             .filter(|(n, _)| !listed_inputs.contains(n.as_str()))
             .count();
-        d.omitted = unlisted + (values.len() - shown);
-        d.described = true;
-        d.intent = Some(fd.intent);
-        d.notes = notes;
-        d
+        let names = match role {
+            // A described node carries exactly the function's arguments (§2), so their names
+            // are the spec's; a Stellar Asset Contract has the display names of §5.3.
+            Role::AuthNode { .. } => Some(inputs.iter().map(|(n, _)| n.clone()).collect()),
+            Role::Invocation => self
+                .spec_names(&contract, &function)
+                .or_else(|| Some(inputs.iter().map(|(n, _)| n.clone()).collect())),
+        };
+        Ok(Display {
+            described: true,
+            intent: Some(fd.intent),
+            raw: self.raw_lines(&args, names),
+            contract,
+            asset,
+            function,
+            omitted: unlisted + (checked.values.len() - fields.len()),
+            fields,
+            not_described: None,
+            notes,
+        })
     }
 }
 
@@ -634,6 +791,10 @@ pub struct Credentials {
     pub address: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub signature_expiration_ledger: Option<u32>,
+    /// What the wallet adds about these credentials (for the legacy type: the signature does
+    /// not cover the address).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub note: Option<String>,
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize, PartialEq)]
@@ -652,27 +813,42 @@ pub struct AuthDisplay {
     pub tree: Node,
 }
 
+/// How the wallet comes to see an authorization entry (§5.2).
+#[derive(Clone, Copy)]
+pub enum Seen<'a> {
+    /// Inside a transaction: the operation's call, whether the operation sets a source account
+    /// of its own, and the account that authorizes `SOROBAN_CREDENTIALS_SOURCE_ACCOUNT` entries.
+    InTransaction {
+        op_call: &'a InvokeContractArgs,
+        op_has_source: bool,
+        source: &'a str,
+    },
+    /// Alone, as the preimage handed to SEP-43 `signAuthEntry`.
+    Alone,
+}
+
+const LEGACY_NOTE: &str = "the signature does not cover this address";
+
 impl Context {
-    fn render_node(&self, inv: &SorobanAuthorizedInvocation, legacy: bool) -> Node {
+    /// A tree in which no node is described, all for the same reason.
+    fn raw_tree(&self, inv: &SorobanAuthorizedInvocation, why: &str) -> Node {
+        self.node(inv, &mut |ctx, call| {
+            ctx.raw_call(call, true, why.to_owned())
+        })
+    }
+
+    fn node(
+        &self,
+        inv: &SorobanAuthorizedInvocation,
+        call_display: &mut dyn FnMut(&Context, &InvokeContractArgs) -> Display,
+    ) -> Node {
         let display = match &inv.function {
-            SorobanAuthorizedFunction::ContractFn(call) if !legacy => self.render_call(call, true),
-            SorobanAuthorizedFunction::ContractFn(call) => {
-                let mut d = self.render_call(call, true);
-                d = Display {
-                    described: false,
-                    intent: None,
-                    fields: vec![],
-                    omitted: 0,
-                    not_described: Some("legacy SOROBAN_CREDENTIALS_ADDRESS: out of scope".into()),
-                    notes: vec![],
-                    ..d
-                };
-                d
-            }
+            SorobanAuthorizedFunction::ContractFn(call) => call_display(self, call),
             other => Display {
                 described: false,
                 intent: None,
                 contract: String::new(),
+                asset: None,
                 function: "create contract".into(),
                 fields: vec![],
                 omitted: 0,
@@ -684,67 +860,132 @@ impl Context {
                 notes: vec![],
             },
         };
+        let mut sub_invocations = Vec::new();
+        for s in inv.sub_invocations.iter() {
+            sub_invocations.push(self.node(s, call_display));
+        }
         Node {
             display,
-            sub_invocations: inv
-                .sub_invocations
-                .iter()
-                .map(|s| self.render_node(s, legacy))
-                .collect(),
+            sub_invocations,
         }
     }
 
-    /// §5.2 for one entry. `op_call` and `op_has_source` describe the enclosing operation, when known.
-    pub fn render_auth(
-        &self,
-        entry: &SorobanAuthorizationEntry,
-        op_call: Option<&InvokeContractArgs>,
-        op_has_source: bool,
-    ) -> AuthDisplay {
-        let (credentials, legacy) = match &entry.credentials {
-            SorobanCredentials::SourceAccount => (
+    /// §5.2 for one entry.
+    pub fn render_auth(&self, entry: &SorobanAuthorizationEntry, seen: Seen) -> AuthDisplay {
+        let address_credentials =
+            |kind: &str, a: &ScAddress, expiration: u32, note: Option<&str>| Credentials {
+                kind: kind.into(),
+                address: Some(addr(a)),
+                signature_expiration_ledger: Some(expiration),
+                note: note.map(str::to_owned),
+            };
+        // The entry's authorizer, or why the entry has none here. `legacy` marks the entries
+        // whose nodes are described only when the root node is.
+        let (credentials, authorizer, legacy): (Credentials, Result<String, &str>, bool) = match (
+            &entry.credentials,
+            seen,
+        ) {
+            (SorobanCredentials::SourceAccount, Seen::InTransaction { source, .. }) => (
+                Credentials {
+                    kind: "source_account".into(),
+                    address: Some(source.to_owned()),
+                    signature_expiration_ledger: None,
+                    note: None,
+                },
+                Ok(source.to_owned()),
+                false,
+            ),
+            (SorobanCredentials::SourceAccount, Seen::Alone) => (
                 Credentials {
                     kind: "source_account".into(),
                     address: None,
                     signature_expiration_ledger: None,
+                    note: None,
                 },
+                Err("source-account credentials outside a transaction name no account"),
                 false,
             ),
-            SorobanCredentials::Address(c) => (
-                Credentials {
-                    kind: "address (legacy)".into(),
-                    address: Some(addr(&c.address)),
-                    signature_expiration_ledger: Some(c.signature_expiration_ledger),
-                },
+            (SorobanCredentials::Address(c), Seen::InTransaction { .. }) => (
+                address_credentials(
+                    "address (legacy)",
+                    &c.address,
+                    c.signature_expiration_ledger,
+                    Some(LEGACY_NOTE),
+                ),
+                Ok(addr(&c.address)),
                 true,
             ),
-            SorobanCredentials::AddressV2(c) => (
-                Credentials {
-                    kind: "address_v2".into(),
-                    address: Some(addr(&c.address)),
-                    signature_expiration_ledger: Some(c.signature_expiration_ledger),
-                },
+            (SorobanCredentials::Address(c), Seen::Alone) => (
+                address_credentials(
+                    "address (legacy)",
+                    &c.address,
+                    c.signature_expiration_ledger,
+                    Some(LEGACY_NOTE),
+                ),
+                Err(
+                    "legacy preimage (ENVELOPE_TYPE_SOROBAN_AUTHORIZATION): it contains no address",
+                ),
                 false,
             ),
-            SorobanCredentials::AddressWithDelegates(c) => (
-                Credentials {
-                    kind: "address_with_delegates".into(),
-                    address: Some(addr(&c.address_credentials.address)),
-                    signature_expiration_ledger: Some(
-                        c.address_credentials.signature_expiration_ledger,
-                    ),
-                },
+            (SorobanCredentials::AddressV2(c), _) => (
+                address_credentials(
+                    "address_v2",
+                    &c.address,
+                    c.signature_expiration_ledger,
+                    None,
+                ),
+                Ok(addr(&c.address)),
+                false,
+            ),
+            (SorobanCredentials::AddressWithDelegates(c), _) => (
+                address_credentials(
+                    "address_with_delegates",
+                    &c.address_credentials.address,
+                    c.address_credentials.signature_expiration_ledger,
+                    None,
+                ),
+                Ok(addr(&c.address_credentials.address)),
                 false,
             ),
         };
-        let omittable = matches!(entry.credentials, SorobanCredentials::SourceAccount)
-            && !op_has_source
-            && entry.root_invocation.sub_invocations.is_empty()
-            && matches!((&entry.root_invocation.function, op_call), (SorobanAuthorizedFunction::ContractFn(a), Some(b)) if a == b);
+        let omittable = match seen {
+            Seen::InTransaction {
+                op_call,
+                op_has_source,
+                ..
+            } => {
+                matches!(entry.credentials, SorobanCredentials::SourceAccount)
+                    && !op_has_source
+                    && entry.root_invocation.sub_invocations.is_empty()
+                    && matches!(&entry.root_invocation.function, SorobanAuthorizedFunction::ContractFn(a) if a == op_call)
+            }
+            Seen::Alone => false,
+        };
+        let tree = match authorizer {
+            Err(why) => self.raw_tree(&entry.root_invocation, why),
+            Ok(authorizer) => {
+                let tree = self.node(&entry.root_invocation, &mut |ctx, call| {
+                    ctx.render_call(
+                        call,
+                        Role::AuthNode {
+                            authorizer: &authorizer,
+                        },
+                    )
+                });
+                if legacy && !tree.display.described {
+                    self.raw_tree(
+                        &entry.root_invocation,
+                        "legacy credentials and the entry's root node is not described",
+                    )
+                } else {
+                    tree
+                }
+            }
+        };
         AuthDisplay {
             credentials,
             omittable,
-            tree: self.render_node(&entry.root_invocation, legacy),
+            tree,
         }
     }
 }

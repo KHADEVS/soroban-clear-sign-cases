@@ -1,26 +1,45 @@
 {
   "id": "tuple-struct-by-index",
-  "title": "Tuple-struct members by position: refused by §4.3",
+  "title": "Tuple-struct members reached by position",
   "draft_sections": [
     "2.1",
-    "4.3"
+    "4.3",
+    "4.4"
   ],
   "transaction": "real/mint-batch.json",
   "descriptors": [
     "descriptors/crafted/mint-batch-by-index.json"
   ],
   "notes": [
-    "The same call, with integer steps into the tuple struct. §2.1 and §4.3 allow integer steps only into vec and tuple types, so the descriptor is invalid. Together with tuple-struct-by-member-name, there is no way to reach a tuple-struct member.",
-    "A possible rule: a struct whose members are named exactly \"0\" to \"n-1\" is encoded as SCV_VEC, and paths step into it by position."
+    "The same call, with integer steps into the tuple struct: the first recipient and amount are shown. The token is the contract itself, whose metadata the wallet could not resolve here, so the amount is left in raw units.",
+    "The entry uses legacy credentials and the descriptor sets no auth path, so its nodes are raw."
   ],
   "expected": {
     "operations": [
       {
         "invocation": {
           "contract": "CBOOCGZSVRSZFRE4U2NWR2B4RXYVJWRCBTGOUD2JPI2TDJPWMTJX7FZP",
-          "described": false,
+          "described": true,
+          "fields": [
+            {
+              "label": "Recipient 1",
+              "value": "GBIWWLPWI7FFHLXUHDABHORO24XXCCOJBR4YIZOBLJVQM3SXPCVPJZZW"
+            },
+            {
+              "label": "Amount 1",
+              "value": "4916280656 (raw units)"
+            },
+            {
+              "label": "Caller",
+              "value": "GBWKGT3QU7QOBEXATJFBNWXWSESGXYNIMJ326K36KOTP6DFF7KAIXIQY"
+            }
+          ],
           "function": "mint_batch",
-          "not_described": "descriptor invalid: field 0: cannot step Index(0) into udt:MintBatchOperation",
+          "intent": "Mint tokens",
+          "notes": [
+            "Amount 1: decimals of CBOOCGZSVRSZFRE4U2NWR2B4RXYVJWRCBTGOUD2JPI2TDJPWMTJX7FZP unresolved"
+          ],
+          "omitted": 1,
           "raw": [
             {
               "label": "operations",
@@ -41,6 +60,7 @@
             "credentials": {
               "address": "GBWKGT3QU7QOBEXATJFBNWXWSESGXYNIMJ326K36KOTP6DFF7KAIXIQY",
               "kind": "address (legacy)",
+              "note": "the signature does not cover this address",
               "signature_expiration_ledger": 65442889
             },
             "tree": {
@@ -48,7 +68,7 @@
                 "contract": "CBOOCGZSVRSZFRE4U2NWR2B4RXYVJWRCBTGOUD2JPI2TDJPWMTJX7FZP",
                 "described": false,
                 "function": "mint_batch",
-                "not_described": "legacy SOROBAN_CREDENTIALS_ADDRESS: out of scope",
+                "not_described": "legacy credentials and the entry's root node is not described",
                 "raw": [
                   {
                     "label": "arg 0",

@@ -6,7 +6,7 @@
   "functions": {
     "transfer": {
       "intent": "Send tokens",
-      "auth": true,
+      "auth": ["from"],
       "fields": [
         {
           "path": ["amount"],
@@ -20,7 +20,7 @@
     },
     "approve": {
       "intent": "Approve token spending",
-      "auth": true,
+      "auth": ["from"],
       "fields": [
         { "path": ["spender"], "label": "Spender" },
         {
@@ -35,14 +35,15 @@
     },
     "burn": {
       "intent": "Burn tokens",
-      "auth": true,
+      "auth": ["from"],
       "fields": [
         {
           "path": ["amount"],
           "label": "Amount",
           "format": "amount",
           "token": { "self": true }
-        }
+        },
+        { "path": ["from"], "label": "From" }
       ]
     }
   }

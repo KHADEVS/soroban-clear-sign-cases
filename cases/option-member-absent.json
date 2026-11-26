@@ -1,0 +1,76 @@
+{
+  "id": "option-member-absent",
+  "title": "A struct that leaves out an empty optional member",
+  "draft_sections": [
+    "4.4"
+  ],
+  "invocation": {
+    "contract_address": "CCS3W36VEUN3LAACTFU7KW4CDVQA3E5DUZLAVGDJDM4GVF56AB3ACNFY",
+    "function_name": "place",
+    "args": [
+      {
+        "address": "GAXK4ABJ673Y2PJ2HFOHSA2Z3BQ532KLWAWYCGKAVFDUBBKXUTJE555M"
+      },
+      {
+        "map": [
+          {
+            "key": {
+              "symbol": "amount"
+            },
+            "val": {
+              "i128": "5000"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "contracts": {
+    "CCS3W36VEUN3LAACTFU7KW4CDVQA3E5DUZLAVGDJDM4GVF56AB3ACNFY": {
+      "kind": "wasm",
+      "wasm_hash": "d62ff211c493454e963e312faad61d03b069436fcc9412c8675015066365bee9"
+    }
+  },
+  "descriptors": [
+    "descriptors/crafted/orders.json"
+  ],
+  "notes": [
+    "Order has members amount: i128 and expires: option<u64>, and the map holds amount only. CAP-86 lets a struct omit an empty optional member, so §4.4 reads it as void and the call stays described. A missing member of another type would fail the check."
+  ],
+  "expected": {
+    "operations": [
+      {
+        "invocation": {
+          "contract": "CCS3W36VEUN3LAACTFU7KW4CDVQA3E5DUZLAVGDJDM4GVF56AB3ACNFY",
+          "described": true,
+          "fields": [
+            {
+              "label": "Amount",
+              "value": "5000"
+            },
+            {
+              "label": "Expires",
+              "value": "\"void\""
+            },
+            {
+              "label": "Account",
+              "value": "GAXK4ABJ673Y2PJ2HFOHSA2Z3BQ532KLWAWYCGKAVFDUBBKXUTJE555M"
+            }
+          ],
+          "function": "place",
+          "intent": "Place order",
+          "raw": [
+            {
+              "label": "user",
+              "value": "GAXK4ABJ673Y2PJ2HFOHSA2Z3BQ532KLWAWYCGKAVFDUBBKXUTJE555M"
+            },
+            {
+              "label": "order",
+              "value": "{\"map\":[{\"key\":{\"symbol\":\"amount\"},\"val\":{\"i128\":\"5000\"}}]}"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

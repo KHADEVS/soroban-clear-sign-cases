@@ -1,0 +1,6 @@
+[not described: argument check failed: "Time": 1795442400000 has no RFC 3339 form (past 9999-12-31T23:59:59Z)]
+Contract           CDHV7JP3JJ2VKZO7ANQOF2OHSOZYSPL5N2JLIHWZ5AOG66PE7Y2QE4M5
+Function           submit_price
+updater            GAXK4ABJ673Y2PJ2HFOHSA2Z3BQ532KLWAWYCGKAVFDUBBKXUTJE555M
+price              123456789
+package_timestamp  1795442400000

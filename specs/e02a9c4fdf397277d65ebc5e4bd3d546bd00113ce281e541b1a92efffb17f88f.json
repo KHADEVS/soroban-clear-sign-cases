@@ -1,0 +1,30 @@
+{
+  "crafted": "spec written for these cases (oracle); no such Wasm exists",
+  "entries": [
+    {
+      "function_v0": {
+        "doc": "",
+        "inputs": [
+          {
+            "doc": "",
+            "name": "updater",
+            "type": "address"
+          },
+          {
+            "doc": "",
+            "name": "price",
+            "type": "i128"
+          },
+          {
+            "doc": "",
+            "name": "package_timestamp",
+            "type": "u64"
+          }
+        ],
+        "name": "submit_price",
+        "outputs": []
+      }
+    }
+  ],
+  "wasm_hash": "e02a9c4fdf397277d65ebc5e4bd3d546bd00113ce281e541b1a92efffb17f88f"
+}

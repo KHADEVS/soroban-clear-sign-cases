@@ -1,8 +1,10 @@
 //! A case: inputs (a real transaction or a crafted invocation, the contracts it touches, token
 //! metadata, descriptors) and what a wallet following the draft shows for them.
-use crate::chain::{operations, parse_asset, ContractRecord};
+use crate::chain::{operations, parse_asset, source_account, ContractRecord};
 use crate::descriptor::parse_document;
-use crate::render::{network_id, AuthDisplay, Context, Display, Resolution, TokenMeta, MAINNET};
+use crate::render::{
+    network_id, AuthDisplay, Context, Display, Resolution, Role, Seen, TokenMeta, MAINNET,
+};
 use crate::spec::Spec;
 use base64::Engine;
 use serde::{Deserialize, Serialize};
@@ -121,6 +123,7 @@ impl Case {
                         decimals: v["decimals"].as_u64().map(|d| d as u32),
                         symbol: v["symbol"].as_str().map(str::to_owned),
                         source: "contract".into(),
+                        second_source_decimals: None,
                     },
                 );
             }
@@ -154,32 +157,32 @@ impl Case {
                 let HostFunction::InvokeContract(call) = &ihf.host_function else {
                     continue;
                 };
-                let invocation = serde_json::to_value(ctx.render_call(call, false)).unwrap();
+                let invocation =
+                    serde_json::to_value(ctx.render_call(call, Role::Invocation)).unwrap();
+                let source = source_account(&env, &op);
+                let seen = Seen::InTransaction {
+                    op_call: call,
+                    op_has_source: op.source_account.is_some(),
+                    source: &source,
+                };
                 let auth = ihf
                     .auth
                     .iter()
-                    .map(|a| {
-                        serde_json::to_value(ctx.render_auth(
-                            a,
-                            Some(call),
-                            op.source_account.is_some(),
-                        ))
-                        .unwrap()
-                    })
+                    .map(|a| serde_json::to_value(ctx.render_auth(a, seen)).unwrap())
                     .collect();
                 ops.push(OperationOutcome { invocation, auth });
             }
         }
         if let Some(call) = &self.invocation {
             ops.push(OperationOutcome {
-                invocation: serde_json::to_value(ctx.render_call(call, false)).unwrap(),
+                invocation: serde_json::to_value(ctx.render_call(call, Role::Invocation)).unwrap(),
                 auth: vec![],
             });
         }
         let standalone_auth = self
             .auth
             .iter()
-            .map(|a| serde_json::to_value(ctx.render_auth(a, None, false)).unwrap())
+            .map(|a| serde_json::to_value(ctx.render_auth(a, Seen::Alone)).unwrap())
             .collect();
         Ok(Outcome {
             documents_ignored,
@@ -214,7 +217,7 @@ pub fn to_text(o: &Outcome) -> String {
 }
 
 fn auth_text(a: &AuthDisplay, j: usize, out: &mut String) {
-    let who = match (
+    let mut who = match (
         &a.credentials.address,
         a.credentials.signature_expiration_ledger,
     ) {
@@ -222,8 +225,12 @@ fn auth_text(a: &AuthDisplay, j: usize, out: &mut String) {
             "{} {addr}, signature expires at ledger {exp}",
             a.credentials.kind
         ),
-        _ => "the operation's source account".to_owned(),
+        (Some(addr), None) => format!("the source account {addr} authorizes"),
+        _ => "source-account credentials".to_owned(),
     };
+    if let Some(note) = &a.credentials.note {
+        who.push_str(&format!(" ({note})"));
+    }
     out.push_str(&format!(
         "\nAuthorization entry {}: {who}{}\n",
         j + 1,
@@ -253,6 +260,9 @@ fn display_text(d: &Display, indent: &str, out: &mut String) {
         )),
     }
     line(out, "Contract", &d.contract);
+    if let Some(asset) = &d.asset {
+        line(out, "Asset", asset);
+    }
     line(out, "Function", &d.function);
     if d.described {
         for l in &d.fields {

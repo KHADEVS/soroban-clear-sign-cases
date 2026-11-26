@@ -1,10 +1,9 @@
 {
   "id": "tuple-struct-by-member-name",
-  "title": "Tuple-struct members named \"0\", \"1\": valid per §4.3, then every call fails §4.4",
+  "title": "A string step into a tuple struct is refused by §4.3",
   "draft_sections": [
     "2.1",
-    "4.3",
-    "4.4"
+    "4.3"
   ],
   "transaction": "real/mint-batch.json",
   "descriptors": [
@@ -12,7 +11,7 @@
   ],
   "notes": [
     "Mainnet transaction 423202b5…abbe: mint_batch(operations: Vec<MintBatchOperation>, …), where MintBatchOperation is a tuple struct (address, i128). soroban-sdk names its members \"0\" and \"1\" in the spec (soroban-sdk-macros, derive_struct_tuple.rs) but encodes the value as SCV_VEC.",
-    "A string step passes §4.3 (the spec has a member named \"0\"), but §4.4 then requires an SCV_MAP, finds an SCV_VEC, and renders the whole call raw, on every call. The informative JSON Schema rejects \"0\" anyway (names must start with a letter or _)."
+    "§2.1 now defines a tuple struct (members named exactly \"0\" to \"n-1\") and lets only an integer step into it, so this descriptor is invalid and the call is raw. Before, it passed §4.3 and failed §4.4 on every call."
   ],
   "expected": {
     "operations": [
@@ -21,7 +20,7 @@
           "contract": "CBOOCGZSVRSZFRE4U2NWR2B4RXYVJWRCBTGOUD2JPI2TDJPWMTJX7FZP",
           "described": false,
           "function": "mint_batch",
-          "not_described": "argument check failed: expected SCV_MAP, found SCV_VEC",
+          "not_described": "descriptor invalid: field 0: struct \"MintBatchOperation\" is a tuple struct: a string does not step into it",
           "raw": [
             {
               "label": "operations",
@@ -42,6 +41,7 @@
             "credentials": {
               "address": "GBWKGT3QU7QOBEXATJFBNWXWSESGXYNIMJ326K36KOTP6DFF7KAIXIQY",
               "kind": "address (legacy)",
+              "note": "the signature does not cover this address",
               "signature_expiration_ledger": 65442889
             },
             "tree": {
@@ -49,7 +49,7 @@
                 "contract": "CBOOCGZSVRSZFRE4U2NWR2B4RXYVJWRCBTGOUD2JPI2TDJPWMTJX7FZP",
                 "described": false,
                 "function": "mint_batch",
-                "not_described": "legacy SOROBAN_CREDENTIALS_ADDRESS: out of scope",
+                "not_described": "legacy credentials and the entry's root node is not described",
                 "raw": [
                   {
                     "label": "arg 0",

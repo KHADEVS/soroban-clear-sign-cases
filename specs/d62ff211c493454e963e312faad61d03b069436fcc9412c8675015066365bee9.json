@@ -1,0 +1,94 @@
+{
+  "crafted": "spec written for these cases (orders); no such Wasm exists",
+  "entries": [
+    {
+      "udt_struct_v0": {
+        "doc": "",
+        "fields": [
+          {
+            "doc": "",
+            "name": "amount",
+            "type": "i128"
+          },
+          {
+            "doc": "",
+            "name": "expires",
+            "type": {
+              "option": {
+                "value_type": "u64"
+              }
+            }
+          }
+        ],
+        "lib": "",
+        "name": "Order"
+      }
+    },
+    {
+      "udt_struct_v0": {
+        "doc": "",
+        "fields": [
+          {
+            "doc": "",
+            "name": "0",
+            "type": "address"
+          },
+          {
+            "doc": "",
+            "name": "1",
+            "type": "i128"
+          }
+        ],
+        "lib": "",
+        "name": "Pair"
+      }
+    },
+    {
+      "function_v0": {
+        "doc": "",
+        "inputs": [
+          {
+            "doc": "",
+            "name": "user",
+            "type": "address"
+          },
+          {
+            "doc": "",
+            "name": "order",
+            "type": {
+              "udt": {
+                "name": "Order"
+              }
+            }
+          }
+        ],
+        "name": "place",
+        "outputs": []
+      }
+    },
+    {
+      "function_v0": {
+        "doc": "",
+        "inputs": [
+          {
+            "doc": "",
+            "name": "user",
+            "type": "address"
+          },
+          {
+            "doc": "",
+            "name": "pair",
+            "type": {
+              "udt": {
+                "name": "Pair"
+              }
+            }
+          }
+        ],
+        "name": "pay",
+        "outputs": []
+      }
+    }
+  ],
+  "wasm_hash": "d62ff211c493454e963e312faad61d03b069436fcc9412c8675015066365bee9"
+}

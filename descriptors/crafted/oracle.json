@@ -1,0 +1,32 @@
+{
+  "functions": {
+    "submit_price": {
+      "fields": [
+        {
+          "label": "Price",
+          "path": [
+            "price"
+          ]
+        },
+        {
+          "format": "timestamp",
+          "label": "Time",
+          "path": [
+            "package_timestamp"
+          ]
+        },
+        {
+          "label": "Updater",
+          "path": [
+            "updater"
+          ]
+        }
+      ],
+      "intent": "Submit price"
+    }
+  },
+  "version": 1,
+  "wasm_hashes": [
+    "e02a9c4fdf397277d65ebc5e4bd3d546bd00113ce281e541b1a92efffb17f88f"
+  ]
+}

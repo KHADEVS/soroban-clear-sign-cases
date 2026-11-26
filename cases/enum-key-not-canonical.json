@@ -1,0 +1,107 @@
+{
+  "id": "enum-key-not-canonical",
+  "title": "An enum key written \"05\": a key for 5, or for nothing?",
+  "draft_sections": [
+    "3.6",
+    "4.3",
+    "4.4"
+  ],
+  "transaction": "real/blend-submit.json",
+  "descriptors": [
+    "descriptors/crafted/blend-submit-padded-key.json"
+  ],
+  "notes": [
+    "The first request of this transaction has type 5. The descriptor lists it under the key \"05\". §4.3 asks for keys that are decimal integer strings, which \"05\" is, and §3.6 looks a value up by its decimal string form, which is \"5\". Read to the letter, as here, the key matches nothing and the call is raw.",
+    "A wallet that parses the keys as integers finds \"Repay\" instead, and with both \"5\" and \"05\" present it has to pick one. The text does not say whether such a key is valid."
+  ],
+  "expected": {
+    "operations": [
+      {
+        "invocation": {
+          "contract": "CACSQWCMKG45TUHCQ3LXHOB7YEEJH4W376ZHQPXH2IZ3TE4NJHFZMCY7",
+          "described": false,
+          "function": "submit",
+          "not_described": "argument check failed: \"Action 1\": the value 5 has no entry",
+          "raw": [
+            {
+              "label": "from",
+              "value": "GBOT34TBVIIOXU3YIWU4ZA7H44EIXTUCHMNB6J5QMRKSU3M4R3HCDPLR"
+            },
+            {
+              "label": "spender",
+              "value": "GBOT34TBVIIOXU3YIWU4ZA7H44EIXTUCHMNB6J5QMRKSU3M4R3HCDPLR"
+            },
+            {
+              "label": "to",
+              "value": "GBOT34TBVIIOXU3YIWU4ZA7H44EIXTUCHMNB6J5QMRKSU3M4R3HCDPLR"
+            },
+            {
+              "label": "requests",
+              "value": "{\"vec\":[{\"map\":[{\"key\":{\"symbol\":\"address\"},\"val\":{\"address\":\"CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA\"}},{\"key\":{\"symbol\":\"amount\"},\"val\":{\"i128\":\"50030001282\"}},{\"key\":{\"symbol\":\"request_type\"},\"val\":{\"u32\":5}}]},{\"map\":[{\"key\":{\"symbol\":\"address\"},\"val\":{\"address\":\"CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75\"}},{\"key\":{\"symbol\":\"amount\"},\"val\":{\"i128\":\"30359887324\"}},{\"key\":{\"symbol\":\"request_type\"},\"val\":{\"u32\":3}}]}]}"
+            }
+          ]
+        },
+        "auth": [
+          {
+            "credentials": {
+              "address": "GBOT34TBVIIOXU3YIWU4ZA7H44EIXTUCHMNB6J5QMRKSU3M4R3HCDPLR",
+              "kind": "address (legacy)",
+              "note": "the signature does not cover this address",
+              "signature_expiration_ledger": 65467968
+            },
+            "tree": {
+              "display": {
+                "contract": "CACSQWCMKG45TUHCQ3LXHOB7YEEJH4W376ZHQPXH2IZ3TE4NJHFZMCY7",
+                "described": false,
+                "function": "submit",
+                "not_described": "legacy credentials and the entry's root node is not described",
+                "raw": [
+                  {
+                    "label": "arg 0",
+                    "value": "GBOT34TBVIIOXU3YIWU4ZA7H44EIXTUCHMNB6J5QMRKSU3M4R3HCDPLR"
+                  },
+                  {
+                    "label": "arg 1",
+                    "value": "GBOT34TBVIIOXU3YIWU4ZA7H44EIXTUCHMNB6J5QMRKSU3M4R3HCDPLR"
+                  },
+                  {
+                    "label": "arg 2",
+                    "value": "GBOT34TBVIIOXU3YIWU4ZA7H44EIXTUCHMNB6J5QMRKSU3M4R3HCDPLR"
+                  },
+                  {
+                    "label": "arg 3",
+                    "value": "{\"vec\":[{\"map\":[{\"key\":{\"symbol\":\"address\"},\"val\":{\"address\":\"CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA\"}},{\"key\":{\"symbol\":\"amount\"},\"val\":{\"i128\":\"50030001282\"}},{\"key\":{\"symbol\":\"request_type\"},\"val\":{\"u32\":5}}]},{\"map\":[{\"key\":{\"symbol\":\"address\"},\"val\":{\"address\":\"CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75\"}},{\"key\":{\"symbol\":\"amount\"},\"val\":{\"i128\":\"30359887324\"}},{\"key\":{\"symbol\":\"request_type\"},\"val\":{\"u32\":3}}]}]}"
+                  }
+                ]
+              },
+              "sub_invocations": [
+                {
+                  "display": {
+                    "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+                    "described": false,
+                    "function": "transfer",
+                    "not_described": "legacy credentials and the entry's root node is not described",
+                    "raw": [
+                      {
+                        "label": "arg 0",
+                        "value": "GBOT34TBVIIOXU3YIWU4ZA7H44EIXTUCHMNB6J5QMRKSU3M4R3HCDPLR"
+                      },
+                      {
+                        "label": "arg 1",
+                        "value": "CACSQWCMKG45TUHCQ3LXHOB7YEEJH4W376ZHQPXH2IZ3TE4NJHFZMCY7"
+                      },
+                      {
+                        "label": "arg 2",
+                        "value": "50030001282"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

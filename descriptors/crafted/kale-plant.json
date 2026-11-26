@@ -1,7 +1,9 @@
 {
   "functions": {
     "plant": {
-      "auth": true,
+      "auth": [
+        "farmer"
+      ],
       "fields": [
         {
           "label": "Amount",

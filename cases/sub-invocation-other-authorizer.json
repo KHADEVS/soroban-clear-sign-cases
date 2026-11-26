@@ -1,0 +1,153 @@
+{
+  "id": "sub-invocation-other-authorizer",
+  "title": "A sub-invocation that spends from another address is raw",
+  "draft_sections": [
+    "2",
+    "5.2",
+    "5.3"
+  ],
+  "auth": [
+    {
+      "credentials": {
+        "address_v2": {
+          "address": "GAXK4ABJ673Y2PJ2HFOHSA2Z3BQ532KLWAWYCGKAVFDUBBKXUTJE555M",
+          "nonce": "1",
+          "signature_expiration_ledger": 65600000,
+          "signature": "void"
+        }
+      },
+      "root_invocation": {
+        "function": {
+          "contract_fn": {
+            "contract_address": "CDKRZLRIN6HP6HPENWJBPQQ7M4JIBDIGYLDLJUZW4HZMCWTLY4TLEB5F",
+            "function_name": "transfer",
+            "args": [
+              {
+                "address": "GAXK4ABJ673Y2PJ2HFOHSA2Z3BQ532KLWAWYCGKAVFDUBBKXUTJE555M"
+              },
+              {
+                "address": "GBHIYTQKRY23I5QT3EO54YNC657BMUAQN5T2YKMOLHAVY5UURATCS2XH"
+              },
+              {
+                "i128": "10000000"
+              }
+            ]
+          }
+        },
+        "sub_invocations": [
+          {
+            "function": {
+              "contract_fn": {
+                "contract_address": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+                "function_name": "transfer",
+                "args": [
+                  {
+                    "address": "GAAZKUNFOCDK4INWMWHCMT467A744IOG63UNKYCXUWIQ37QTACDVI3A5"
+                  },
+                  {
+                    "address": "GBHIYTQKRY23I5QT3EO54YNC657BMUAQN5T2YKMOLHAVY5UURATCS2XH"
+                  },
+                  {
+                    "i128": "10000000"
+                  }
+                ]
+              }
+            },
+            "sub_invocations": []
+          }
+        ]
+      }
+    }
+  ],
+  "contracts": {
+    "CDKRZLRIN6HP6HPENWJBPQQ7M4JIBDIGYLDLJUZW4HZMCWTLY4TLEB5F": {
+      "kind": "wasm",
+      "wasm_hash": "1eb6829e25a4b88bf515eb344de595405c19938ea88034669bc5ac8869c03a3e"
+    }
+  },
+  "tokens": {
+    "CDKRZLRIN6HP6HPENWJBPQQ7M4JIBDIGYLDLJUZW4HZMCWTLY4TLEB5F": {
+      "decimals": 7,
+      "symbol": "TEST",
+      "source": "curated"
+    }
+  },
+  "descriptors": [
+    "descriptors/crafted/token.json"
+  ],
+  "notes": [
+    "An ADDRESS_V2 entry for the user. Its root, a token transfer from the user, is described. The XLM transfer below it names another account as from: the address at the auth path is not the entry's authorizer, so that node is raw and is not shown as \"Send tokens\" from someone else."
+  ],
+  "expected": {
+    "operations": [],
+    "standalone_auth": [
+      {
+        "credentials": {
+          "address": "GAXK4ABJ673Y2PJ2HFOHSA2Z3BQ532KLWAWYCGKAVFDUBBKXUTJE555M",
+          "kind": "address_v2",
+          "signature_expiration_ledger": 65600000
+        },
+        "tree": {
+          "display": {
+            "contract": "CDKRZLRIN6HP6HPENWJBPQQ7M4JIBDIGYLDLJUZW4HZMCWTLY4TLEB5F",
+            "described": true,
+            "fields": [
+              {
+                "label": "Amount",
+                "value": "1 TEST"
+              },
+              {
+                "label": "Recipient",
+                "value": "GBHIYTQKRY23I5QT3EO54YNC657BMUAQN5T2YKMOLHAVY5UURATCS2XH"
+              },
+              {
+                "label": "From",
+                "value": "GAXK4ABJ673Y2PJ2HFOHSA2Z3BQ532KLWAWYCGKAVFDUBBKXUTJE555M"
+              }
+            ],
+            "function": "transfer",
+            "intent": "Send tokens",
+            "raw": [
+              {
+                "label": "from",
+                "value": "GAXK4ABJ673Y2PJ2HFOHSA2Z3BQ532KLWAWYCGKAVFDUBBKXUTJE555M"
+              },
+              {
+                "label": "to",
+                "value": "GBHIYTQKRY23I5QT3EO54YNC657BMUAQN5T2YKMOLHAVY5UURATCS2XH"
+              },
+              {
+                "label": "amount",
+                "value": "10000000"
+              }
+            ]
+          },
+          "sub_invocations": [
+            {
+              "display": {
+                "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+                "described": false,
+                "function": "transfer",
+                "not_described": "the address at the auth path (GAAZKUNFOCDK4INWMWHCMT467A744IOG63UNKYCXUWIQ37QTACDVI3A5) is not the entry's authorizer",
+                "raw": [
+                  {
+                    "label": "arg 0",
+                    "value": "GAAZKUNFOCDK4INWMWHCMT467A744IOG63UNKYCXUWIQ37QTACDVI3A5"
+                  },
+                  {
+                    "label": "arg 1",
+                    "value": "GBHIYTQKRY23I5QT3EO54YNC657BMUAQN5T2YKMOLHAVY5UURATCS2XH"
+                  },
+                  {
+                    "label": "arg 2",
+                    "value": "10000000"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

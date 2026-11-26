@@ -1,0 +1,63 @@
+{
+  "id": "tuple-struct-wrong-length",
+  "title": "A tuple struct value with one element too many: the whole call is raw",
+  "draft_sections": [
+    "4.4"
+  ],
+  "invocation": {
+    "contract_address": "CCS3W36VEUN3LAACTFU7KW4CDVQA3E5DUZLAVGDJDM4GVF56AB3ACNFY",
+    "function_name": "pay",
+    "args": [
+      {
+        "address": "GAXK4ABJ673Y2PJ2HFOHSA2Z3BQ532KLWAWYCGKAVFDUBBKXUTJE555M"
+      },
+      {
+        "vec": [
+          {
+            "address": "GBHIYTQKRY23I5QT3EO54YNC657BMUAQN5T2YKMOLHAVY5UURATCS2XH"
+          },
+          {
+            "i128": "5000"
+          },
+          {
+            "i128": "9999"
+          }
+        ]
+      }
+    ]
+  },
+  "contracts": {
+    "CCS3W36VEUN3LAACTFU7KW4CDVQA3E5DUZLAVGDJDM4GVF56AB3ACNFY": {
+      "kind": "wasm",
+      "wasm_hash": "d62ff211c493454e963e312faad61d03b069436fcc9412c8675015066365bee9"
+    }
+  },
+  "descriptors": [
+    "descriptors/crafted/orders.json"
+  ],
+  "notes": [
+    "Pair is a tuple struct (address, i128); the value carries three elements. §4.4 requires exactly the declared number, so nothing is described even though positions 0 and 1 hold values of the right types."
+  ],
+  "expected": {
+    "operations": [
+      {
+        "invocation": {
+          "contract": "CCS3W36VEUN3LAACTFU7KW4CDVQA3E5DUZLAVGDJDM4GVF56AB3ACNFY",
+          "described": false,
+          "function": "pay",
+          "not_described": "argument check failed: a tuple of 2 holds 3 elements",
+          "raw": [
+            {
+              "label": "user",
+              "value": "GAXK4ABJ673Y2PJ2HFOHSA2Z3BQ532KLWAWYCGKAVFDUBBKXUTJE555M"
+            },
+            {
+              "label": "pair",
+              "value": "{\"vec\":[{\"address\":\"GBHIYTQKRY23I5QT3EO54YNC657BMUAQN5T2YKMOLHAVY5UURATCS2XH\"},{\"i128\":\"5000\"},{\"i128\":\"9999\"}]}"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

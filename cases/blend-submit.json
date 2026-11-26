@@ -15,8 +15,8 @@
   ],
   "notes": [
     "Mainnet transaction b8fe358b…27d3 on a pool with Blend's submit interface: repay 5003.0001282 XLM, withdraw 3035.9887324 USDC of collateral. Request is a named struct, so paths like [\"requests\", 0, \"amount\"] work.",
-    "The enum values are Blend's RequestType (blend-contracts-v2, pool/src/pool/actions.rs: 0 Supply … 5 Repay). The draft's §3.6 example maps \"2\" to \"Supply\"; in Blend, 2 is SupplyCollateral and 0 is Supply.",
-    "The descriptor lists three request positions; the call has two, so the third one is omitted under §4.4 and counted in the omission line. auth is left false: we did not review the source, so the authorization node stays raw (it also uses legacy credentials)."
+    "The enum values are Blend's RequestType (blend-contracts-v2, pool/src/pool/actions.rs: 0 Supply … 5 Repay).",
+    "The descriptor lists three request positions; the call has two, so the third one is omitted under §4.4 and counted in the omission line. auth is not set: we did not review the source. The entry uses legacy credentials and its root node is therefore not described, so every node of it is raw."
   ],
   "expected": {
     "operations": [
@@ -81,6 +81,7 @@
             "credentials": {
               "address": "GBOT34TBVIIOXU3YIWU4ZA7H44EIXTUCHMNB6J5QMRKSU3M4R3HCDPLR",
               "kind": "address (legacy)",
+              "note": "the signature does not cover this address",
               "signature_expiration_ledger": 65467968
             },
             "tree": {
@@ -88,7 +89,7 @@
                 "contract": "CACSQWCMKG45TUHCQ3LXHOB7YEEJH4W376ZHQPXH2IZ3TE4NJHFZMCY7",
                 "described": false,
                 "function": "submit",
-                "not_described": "legacy SOROBAN_CREDENTIALS_ADDRESS: out of scope",
+                "not_described": "legacy credentials and the entry's root node is not described",
                 "raw": [
                   {
                     "label": "arg 0",
@@ -114,7 +115,7 @@
                     "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
                     "described": false,
                     "function": "transfer",
-                    "not_described": "legacy SOROBAN_CREDENTIALS_ADDRESS: out of scope",
+                    "not_described": "legacy credentials and the entry's root node is not described",
                     "raw": [
                       {
                         "label": "arg 0",

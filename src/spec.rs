@@ -59,6 +59,19 @@ impl Spec {
     }
 }
 
+/// The arity of a tuple struct: a struct whose `n` members are named exactly "0" to "n-1", in
+/// that order (§2.1). `None` for any other struct.
+pub fn tuple_struct_arity(st: &ScSpecUdtStructV0) -> Option<usize> {
+    let n = st.fields.len();
+    (n > 0
+        && st
+            .fields
+            .iter()
+            .enumerate()
+            .all(|(i, f)| text(f.name.as_slice()) == i.to_string()))
+    .then_some(n)
+}
+
 /// Short name of a spec type, in the SEP-51 snake_case form the draft uses.
 pub fn type_name(t: &ScSpecTypeDef) -> String {
     match t {

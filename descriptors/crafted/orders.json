@@ -1,0 +1,64 @@
+{
+  "functions": {
+    "pay": {
+      "auth": [
+        "user"
+      ],
+      "fields": [
+        {
+          "label": "Recipient",
+          "path": [
+            "pair",
+            0
+          ]
+        },
+        {
+          "label": "Amount",
+          "path": [
+            "pair",
+            1
+          ]
+        },
+        {
+          "label": "Account",
+          "path": [
+            "user"
+          ]
+        }
+      ],
+      "intent": "Pay"
+    },
+    "place": {
+      "auth": [
+        "user"
+      ],
+      "fields": [
+        {
+          "label": "Amount",
+          "path": [
+            "order",
+            "amount"
+          ]
+        },
+        {
+          "label": "Expires",
+          "path": [
+            "order",
+            "expires"
+          ]
+        },
+        {
+          "label": "Account",
+          "path": [
+            "user"
+          ]
+        }
+      ],
+      "intent": "Place order"
+    }
+  },
+  "version": 1,
+  "wasm_hashes": [
+    "d62ff211c493454e963e312faad61d03b069436fcc9412c8675015066365bee9"
+  ]
+}

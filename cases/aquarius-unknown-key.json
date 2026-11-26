@@ -51,6 +51,7 @@
         "auth": [
           {
             "credentials": {
+              "address": "GDM22NKY7E67YQ25HDWZFQCNN3XUITQDXAWC5RAIUTCEJUQMJRNW5DHK",
               "kind": "source_account"
             },
             "tree": {
@@ -89,6 +90,7 @@
               "sub_invocations": [
                 {
                   "display": {
+                    "asset": "XLM (native asset)",
                     "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
                     "described": true,
                     "fields": [
@@ -109,15 +111,15 @@
                     "intent": "Send tokens",
                     "raw": [
                       {
-                        "label": "arg 0",
+                        "label": "from",
                         "value": "GDM22NKY7E67YQ25HDWZFQCNN3XUITQDXAWC5RAIUTCEJUQMJRNW5DHK"
                       },
                       {
-                        "label": "arg 1",
+                        "label": "to",
                         "value": "CCPGFQUTSEHDIQODRE3GJDNE64A35HZ32L7LPDN7GXOCIYNBJSMS6V6B"
                       },
                       {
-                        "label": "arg 2",
+                        "label": "amount",
                         "value": "10000000"
                       }
                     ]

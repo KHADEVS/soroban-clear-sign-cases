@@ -1,0 +1,69 @@
+{
+  "id": "decimals-disagree",
+  "title": "Two sources give different decimals for a token: the whole call is raw",
+  "draft_sections": [
+    "3.1",
+    "4.4"
+  ],
+  "invocation": {
+    "contract_address": "CAV5EVOTLGP2QVJHQPOP24ZTFSC54QTZJX6CKHBJOMNF74RTUS2EW33O",
+    "function_name": "transfer",
+    "args": [
+      {
+        "address": "GAXK4ABJ673Y2PJ2HFOHSA2Z3BQ532KLWAWYCGKAVFDUBBKXUTJE555M"
+      },
+      {
+        "address": "GBHIYTQKRY23I5QT3EO54YNC657BMUAQN5T2YKMOLHAVY5UURATCS2XH"
+      },
+      {
+        "i128": "250000000"
+      }
+    ]
+  },
+  "contracts": {
+    "CAV5EVOTLGP2QVJHQPOP24ZTFSC54QTZJX6CKHBJOMNF74RTUS2EW33O": {
+      "kind": "wasm",
+      "wasm_hash": "1eb6829e25a4b88bf515eb344de595405c19938ea88034669bc5ac8869c03a3e"
+    }
+  },
+  "tokens": {
+    "CAV5EVOTLGP2QVJHQPOP24ZTFSC54QTZJX6CKHBJOMNF74RTUS2EW33O": {
+      "decimals": 7,
+      "symbol": "TEST",
+      "source": "curated",
+      "second_source_decimals": 6
+    }
+  },
+  "descriptors": [
+    "descriptors/crafted/token.json"
+  ],
+  "notes": [
+    "A curated list says 7 decimals and the token's own decimals() says 6. §3.1 forbids a scaled amount from either and makes it a check failure: 25 TEST or 250 TEST is never shown."
+  ],
+  "expected": {
+    "operations": [
+      {
+        "invocation": {
+          "contract": "CAV5EVOTLGP2QVJHQPOP24ZTFSC54QTZJX6CKHBJOMNF74RTUS2EW33O",
+          "described": false,
+          "function": "transfer",
+          "not_described": "argument check failed: two sources give 7 and 6 decimals for CAV5EVOTLGP2QVJHQPOP24ZTFSC54QTZJX6CKHBJOMNF74RTUS2EW33O",
+          "raw": [
+            {
+              "label": "from",
+              "value": "GAXK4ABJ673Y2PJ2HFOHSA2Z3BQ532KLWAWYCGKAVFDUBBKXUTJE555M"
+            },
+            {
+              "label": "to",
+              "value": "GBHIYTQKRY23I5QT3EO54YNC657BMUAQN5T2YKMOLHAVY5UURATCS2XH"
+            },
+            {
+              "label": "amount",
+              "value": "250000000"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

@@ -11,7 +11,7 @@
   ],
   "notes": [
     "The draft's descriptor with \"label\" given twice in one field. §4.3 makes the whole document invalid, so swap_chained is shown raw with the §6 marker.",
-    "The SAC transfer below it is still described: §5.3 needs no descriptor."
+    "The SAC transfer below it is still described: §5.3 needs no descriptor, and with source-account credentials every node is evaluated on its own."
   ],
   "expected": {
     "documents_ignored": [
@@ -54,6 +54,7 @@
         "auth": [
           {
             "credentials": {
+              "address": "GDM22NKY7E67YQ25HDWZFQCNN3XUITQDXAWC5RAIUTCEJUQMJRNW5DHK",
               "kind": "source_account"
             },
             "tree": {
@@ -92,6 +93,7 @@
               "sub_invocations": [
                 {
                   "display": {
+                    "asset": "XLM (native asset)",
                     "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
                     "described": true,
                     "fields": [
@@ -112,15 +114,15 @@
                     "intent": "Send tokens",
                     "raw": [
                       {
-                        "label": "arg 0",
+                        "label": "from",
                         "value": "GDM22NKY7E67YQ25HDWZFQCNN3XUITQDXAWC5RAIUTCEJUQMJRNW5DHK"
                       },
                       {
-                        "label": "arg 1",
+                        "label": "to",
                         "value": "CCPGFQUTSEHDIQODRE3GJDNE64A35HZ32L7LPDN7GXOCIYNBJSMS6V6B"
                       },
                       {
-                        "label": "arg 2",
+                        "label": "amount",
                         "value": "10000000"
                       }
                     ]

@@ -30,6 +30,7 @@
     "operations": [
       {
         "invocation": {
+          "asset": "XLM (native asset)",
           "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
           "described": true,
           "fields": [
@@ -54,19 +55,19 @@
           "intent": "Approve token spending",
           "raw": [
             {
-              "label": "arg 0",
+              "label": "from",
               "value": "GAXK4ABJ673Y2PJ2HFOHSA2Z3BQ532KLWAWYCGKAVFDUBBKXUTJE555M"
             },
             {
-              "label": "arg 1",
+              "label": "spender",
               "value": "CDXEA577T7C5WMOQ6H5BO35IGHN356R63PTP4BMJCMRT2VKOYJTUGRLP"
             },
             {
-              "label": "arg 2",
+              "label": "amount",
               "value": "0"
             },
             {
-              "label": "arg 3",
+              "label": "live_until_ledger",
               "value": "0"
             }
           ]
