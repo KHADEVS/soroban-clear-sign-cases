@@ -1,6 +1,6 @@
 {
   "id": "enum-key-not-canonical",
-  "title": "An enum key written \"05\": a key for 5, or for nothing?",
+  "title": "An enum key written \"05\" makes the descriptor invalid",
   "draft_sections": [
     "3.6",
     "4.3",
@@ -11,8 +11,8 @@
     "descriptors/crafted/blend-submit-padded-key.json"
   ],
   "notes": [
-    "The first request of this transaction has type 5. The descriptor lists it under the key \"05\". §4.3 asks for keys that are decimal integer strings, which \"05\" is, and §3.6 looks a value up by its decimal string form, which is \"5\". Read to the letter, as here, the key matches nothing and the call is raw.",
-    "A wallet that parses the keys as integers finds \"Repay\" instead, and with both \"5\" and \"05\" present it has to pick one. The text does not say whether such a key is valid."
+    "The first request of this transaction has type 5. The descriptor lists it under the key \"05\". §3.6 asks for the shortest decimal form of the integer, \"5\", and §4.3 makes that a condition of a valid descriptor, so this one is rejected and the call is shown raw.",
+    "Until the draft of 2026-12-01 a key only had to be a decimal integer string. A wallet comparing strings then found nothing for 5 and showed the call raw, while one parsing the keys as integers showed \"Repay\" and had to pick one when both \"5\" and \"05\" were present."
   ],
   "expected": {
     "operations": [
@@ -21,7 +21,7 @@
           "contract": "CACSQWCMKG45TUHCQ3LXHOB7YEEJH4W376ZHQPXH2IZ3TE4NJHFZMCY7",
           "described": false,
           "function": "submit",
-          "not_described": "argument check failed: \"Action 1\": the value 5 has no entry",
+          "not_described": "descriptor invalid: field 0: values key \"05\" is not the shortest decimal form of an integer",
           "raw": [
             {
               "label": "from",

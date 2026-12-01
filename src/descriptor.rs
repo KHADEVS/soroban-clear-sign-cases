@@ -172,6 +172,16 @@ fn phrase_ok(s: &str) -> bool {
     !s.is_empty() && printable_ascii(s)
 }
 
+/// The key rule for `enum` values (§3.6): the shortest decimal form of an integer, digits with
+/// no leading zero after an optional `-`, so `"05"`, `"+5"` and `"-0"` are not keys.
+fn enum_key_ok(k: &str) -> bool {
+    let digits = k.strip_prefix('-').unwrap_or(k);
+    k == "0"
+        || (!digits.is_empty()
+            && !digits.starts_with('0')
+            && digits.bytes().all(|b| b.is_ascii_digit()))
+}
+
 fn path_of(v: &Value, what: &str) -> Result<Vec<Step>, String> {
     let arr = v.as_array().ok_or(format!("{what} is not an array"))?;
     if arr.is_empty() {
@@ -477,10 +487,9 @@ pub fn validate_function(
                         }
                         let mut out = BTreeMap::new();
                         for (k, v) in vals {
-                            let digits = k.strip_prefix('-').unwrap_or(k);
-                            if digits.is_empty() || !digits.bytes().all(|b| b.is_ascii_digit()) {
+                            if !enum_key_ok(k) {
                                 return Err(format!(
-                                    "{what}: values key \"{k}\" is not a decimal integer"
+                                    "{what}: values key \"{k}\" is not the shortest decimal form of an integer"
                                 ));
                             }
                             let phrase = v.as_str().filter(|s| phrase_ok(s)).ok_or(format!(
@@ -508,4 +517,29 @@ pub fn validate_function(
         auth,
         fields,
     })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::enum_key_ok;
+
+    #[test]
+    fn enum_keys_are_the_shortest_decimal_form() {
+        for k in [
+            "0",
+            "5",
+            "10",
+            "-5",
+            "-10",
+            "4294967295",
+            "-9223372036854775808",
+        ] {
+            assert!(enum_key_ok(k), "{k} should be a key");
+        }
+        for k in [
+            "", "-", "05", "00", "-0", "-05", "+5", " 5", "5 ", "1e3", "0x5", "５",
+        ] {
+            assert!(!enum_key_ok(k), "{k:?} should not be a key");
+        }
+    }
 }

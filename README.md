@@ -2,7 +2,7 @@
 
 Test cases for the draft SEP *Contract Display Descriptors* ([draft](https://github.com/overcat/stellar-protocol/blob/sep-contract-display-descriptors/ecosystem/sep_contractdisplaydescriptors.md), discussed in [stellar-protocol #2026](https://github.com/orgs/stellar/discussions/2026)): real Mainnet invocations and crafted ones, run through a small Rust implementation of the draft's rules, so that a wallet, a hardware signer or an explorer can check that it shows the same thing. A survey of what is actually signed on Mainnet comes with them.
 
-The implementation follows the draft as it read on 2026-11-26 (branch `sep-contract-display-descriptors` at 2113bc6). It is a reading of the draft, not a reference anyone has agreed on: where the text leaves a choice, the choice made here is listed below. Corrections are welcome. The tag `draft-0.0.1-2026-11-18` keeps the cases as they were for the first version of the draft.
+The implementation follows the draft as it read on 2026-12-01 (branch `sep-contract-display-descriptors` at b9142bc). It is a reading of the draft, not a reference anyone has agreed on: where the text leaves a choice, the choice made here is listed below. Corrections are welcome. The tag `draft-0.0.1-2026-11-18` keeps the cases as they were for the first version of the draft.
 
 ## What a case holds
 
@@ -35,7 +35,7 @@ Each case also has a `.txt` file with the same outcome laid out like the draft's
 | `kale-plant-address-v2` | The same entry with `ADDRESS_V2` credentials |
 | `blend-submit` | A lending `submit` with a vector of request structs: struct paths, `enum` |
 | `enum-unlisted-value` | An `enum` value with no entry makes the whole call raw |
-| `enum-key-not-canonical` | An `enum` key written `"05"` |
+| `enum-key-not-canonical` | An `enum` key written `"05"` makes the descriptor invalid |
 | `tuple-struct-by-index` | A real call taking tuple structs, reached by position |
 | `tuple-struct-by-member-name` | The same call with a string step: refused |
 | `tuple-struct-wrong-length` | A tuple struct value with one element too many |
@@ -57,7 +57,7 @@ Each case also has a `.txt` file with the same outcome laid out like the draft's
 4. **The `auth` path catches the two wrong shapes we could build.** In `auth-args-differ` (stellar/freighter#2196 reconstructed) the node carries a token contract where the declared `from` is, and it is raw: nothing is labelled "From". In `sub-invocation-other-authorizer` a transfer below the root spends from another account, and it is raw too. The check cannot see a wrong assertion when the first argument happens to be the authorizer.
 5. **What cannot be shown as described is shown raw, whole.** A symbol with a right-to-left override (`hostile-symbol`), two decimals for one token (`decimals-disagree`), a timestamp in milliseconds (`timestamp-in-milliseconds`), an `enum` value the curator did not list (`enum-unlisted-value`), a tuple struct of the wrong length (`tuple-struct-wrong-length`): each fails §4.4, and no intent is displayed.
 6. **Tuple structs are reached by position.** `tuple-struct-by-index` shows the first recipient and amount of a real `mint_batch(Vec<MintBatchOperation>)`; the same path with a string step is refused at validation (`tuple-struct-by-member-name`).
-7. **An `enum` key that is not the decimal form of its integer is undecided.** §4.3 asks for keys that are "decimal integer strings" and §3.6 looks a value up by "the decimal string form of an integer". With the key `"05"`, a wallet that compares strings finds nothing for the value 5 and shows the call raw (`enum-key-not-canonical`, the reading taken here); a wallet that parses keys as integers shows the phrase, and has to choose when both `"5"` and `"05"` are present. One sentence would settle it, for example: a key MUST be the shortest decimal form of its integer.
+7. **An `enum` key must be the shortest decimal form of its integer.** Until 2026-12-01, §4.3 asked only for "decimal integer strings" while §3.6 looked a value up by "the decimal string form of an integer". With the key `"05"`, a wallet comparing strings found nothing for the value 5 and showed the call raw, while one parsing keys as integers showed the phrase and had to choose when both `"5"` and `"05"` were present. The draft now settles it ([overcat/stellar-protocol#1](https://github.com/overcat/stellar-protocol/pull/1)): `"05"`, `"+5"` and `"-0"` are not keys, and `enum-key-not-canonical` checks that such a descriptor is rejected.
 8. **Built-in SAC functions against what is signed (the §5.3 TODO).** Stellar Asset Contract functions seen in the survey, by distinct signers: `burn` 2,397, `transfer` 73, `approve` 3, `mint` 1 (an issuer). No `trust`, `transfer_from`, `burn_from`, `clawback`, `set_admin` or `set_authorized` in 120 ledgers out of about 120,000, which only says they are much rarer than `burn`. `sac-trust` and `sac-approve-zero` show the two built-in renderings the survey did not meet.
 9. **The most common swap shape cannot use `amount`.** Pool functions that take token indices, `swap(user, in_idx, out_idx, in_amount, out_min)`, were signed by 18, 7, 6, 3 and 2 distinct accounts on five pools, against 11 and 3 for `swap_chained` on its two contracts. Their tokens live in contract state, the case the draft lists under Limitations.
 
@@ -69,8 +69,6 @@ Each case also has a `.txt` file with the same outcome laid out like the draft's
 
 - **An entry signed alone (§5.2).** The entries under a case's `auth` are read as what `signAuthEntry` hands a wallet: the preimage with the address for `ADDRESS_V2` credentials, the legacy preimage for `SOROBAN_CREDENTIALS_ADDRESS`. Entries inside a `transaction` are read with their credentials.
 - **Omission count (§5.1).** A parameter counts as listed when some field's path starts at it; a token path alone does not list it. Each field omitted under §4.4 adds one.
-- **Negative indices (§4.4).** "An index beyond its length" is read as covering a negative index before the start of a vector too: the field is omitted.
-- **Enum keys (§3.6).** A key is accepted when it is an optional `-` followed by digits, and a value is looked up by its decimal string, so `"05"` matches nothing.
 - **Two sources (§3.1).** A token's metadata can carry `second_source_decimals`, the decimals a second source gave; when they differ the check fails.
 - **Asset line (§5.3).** The asset's code and issuer are shown for every described SAC call, not only for `trust`, where the draft requires the code.
 - **Raw values (§3.0).** Values other than addresses, integers, booleans and symbols are shown in their XDR-JSON form.

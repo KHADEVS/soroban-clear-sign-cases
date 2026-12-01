@@ -316,8 +316,8 @@ fn follow<'a>(
                 let len = vec.len() as i64;
                 let idx = if i < 0 { len + i } else { i };
                 if idx >= len || idx < 0 {
-                    // "An index beyond its length": a negative index before the start is read
-                    // the same way here (see the README).
+                    // §4.4: an index outside the vector, past its end or, for a negative
+                    // value, before its start.
                     return Ok(Walk::Beyond);
                 }
                 &vec[idx as usize]

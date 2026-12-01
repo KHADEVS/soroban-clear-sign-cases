@@ -796,7 +796,7 @@ fn main() {
     notes(&mut c, &["An ADDRESS_V2 entry for the user. Its root, a token transfer from the user, is described. The XLM transfer below it names another account as from: the address at the auth path is not the entry's authorizer, so that node is raw and is not shown as \"Send tokens\" from someone else."]);
     save(&c);
 
-    // 23. An enum key that is not the decimal form of its integer.
+    // 23. An enum key that is not the shortest decimal form of its integer.
     let padded = json!({ "0": "Supply", "1": "Withdraw", "2": "Supply collateral", "3": "Withdraw collateral", "4": "Borrow", "05": "Repay" });
     let blend_padded = descriptor(
         "blend-submit-padded-key.json",
@@ -808,14 +808,14 @@ fn main() {
     );
     let mut c = base(
         "enum-key-not-canonical",
-        "An enum key written \"05\": a key for 5, or for nothing?",
+        "An enum key written \"05\" makes the descriptor invalid",
         &["3.6", "4.3", "4.4"],
     );
     c.transaction = Some("real/blend-submit.json".into());
     c.descriptors = vec![blend_padded];
     notes(&mut c, &[
-        "The first request of this transaction has type 5. The descriptor lists it under the key \"05\". §4.3 asks for keys that are decimal integer strings, which \"05\" is, and §3.6 looks a value up by its decimal string form, which is \"5\". Read to the letter, as here, the key matches nothing and the call is raw.",
-        "A wallet that parses the keys as integers finds \"Repay\" instead, and with both \"5\" and \"05\" present it has to pick one. The text does not say whether such a key is valid.",
+        "The first request of this transaction has type 5. The descriptor lists it under the key \"05\". §3.6 asks for the shortest decimal form of the integer, \"5\", and §4.3 makes that a condition of a valid descriptor, so this one is rejected and the call is shown raw.",
+        "Until the draft of 2026-12-01 a key only had to be a decimal integer string. A wallet comparing strings then found nothing for 5 and showed the call raw, while one parsing the keys as integers showed \"Repay\" and had to pick one when both \"5\" and \"05\" were present.",
     ]);
     save(&c);
 }
