@@ -1,0 +1,1833 @@
+{
+  "contracts_not_resolved": 0,
+  "contracts_with_sep41_transfer_events": 70,
+  "contracts_with_transfer_events_in_sample": 1973,
+  "contracts_without_instance": 2934,
+  "event_contracts_not_resolved": 0,
+  "event_window": [
+    65669308,
+    65788767
+  ],
+  "event_window_dates": [
+    "2026-11-25 18:50:01Z",
+    "2026-12-02 16:45:51Z"
+  ],
+  "horizon": "https://horizon.stellar.org",
+  "issuer_events_whole_window": {
+    "clawback": {
+      "by_origin": [
+        {
+          "contracts": 13,
+          "events": 61477,
+          "examples": [
+            {
+              "contract": "CAB7JUTQ7KWPVC5C6YA5EKNHCP5QIYENO5LYA67E2GGPC5HUACKI6BXY",
+              "transaction": "7a08333b1a5f40320b143304fe0e9816f1394159b0568e068979d5d82d7229a4"
+            },
+            {
+              "contract": "CARCKZ66U4AI2545NS4RAF47QVEXG3PRRCDA52H4Q3FDRAGSMP4BRU3W",
+              "transaction": "c8bd5105152343ab94199d2dcb7b2c223a4e8298e2c2c0e2ed0d155982e417b8"
+            },
+            {
+              "contract": "CAB7JUTQ7KWPVC5C6YA5EKNHCP5QIYENO5LYA67E2GGPC5HUACKI6BXY",
+              "transaction": "8435551c4abfd813914d4848a47e3746d69fa3aa61ccec6b0346818c10578a76"
+            }
+          ],
+          "origin": "classic Clawback",
+          "signers": 0,
+          "transactions": 3386
+        },
+        {
+          "contracts": 4,
+          "events": 72285,
+          "examples": [
+            {
+              "contract": "CAB7JUTQ7KWPVC5C6YA5EKNHCP5QIYENO5LYA67E2GGPC5HUACKI6BXY",
+              "transaction": "7a08333b1a5f40320b143304fe0e9816f1394159b0568e068979d5d82d7229a4"
+            },
+            {
+              "contract": "CDSOP5Y4ZOWA7UNV76KB7QM6IZHX6UAMGYQ5THT35AEWRXF5QTKERG4R",
+              "transaction": "c8bd5105152343ab94199d2dcb7b2c223a4e8298e2c2c0e2ed0d155982e417b8"
+            },
+            {
+              "contract": "CAB7JUTQ7KWPVC5C6YA5EKNHCP5QIYENO5LYA67E2GGPC5HUACKI6BXY",
+              "transaction": "8435551c4abfd813914d4848a47e3746d69fa3aa61ccec6b0346818c10578a76"
+            }
+          ],
+          "origin": "classic ClawbackClaimableBalance",
+          "signers": 0,
+          "transactions": 3706
+        }
+      ],
+      "events": 133762,
+      "transactions": 3749
+    },
+    "set_admin": {
+      "by_origin": [
+        {
+          "contracts": 4,
+          "events": 4,
+          "examples": [
+            {
+              "contract": "CDYL4VN6ZCBOTAOZV4IV2ZMNADY4RKKRCIIVSLS56SWU4Y5Q6RY6Q23P",
+              "transaction": "afa71b2a5c761720a22a1e04ebcfae953246b8bae4c5c28eae327981bdcd64af"
+            },
+            {
+              "contract": "CA5YATCTJV33DC3RU6WKJB6QA3R7FYRDKWJNX23ZC75GAIK25WJRTEGI",
+              "transaction": "c1fce65b19a06f7ebadc5cf84a5fa4e189f879fb77991b9a3b91cbe5eb1bfee6"
+            },
+            {
+              "contract": "CBJO56XK7VOFL75HIXTHPJRGQQLI76FKYCEI3JSZ6DMRXGBDLZ77G3RM",
+              "transaction": "b737dcbf7bbbc4ffbb9e76f9e9f72d63e1d4d8ac4a6669f6ad53a132f8491bac"
+            }
+          ],
+          "origin": "contract call, root call, auth source_account",
+          "signers": 4,
+          "transactions": 4
+        },
+        {
+          "contracts": 1,
+          "events": 1,
+          "examples": [
+            {
+              "contract": "CAQUAPB65UWMBBXGLANN7PCJ5XI6W2RKNMP6EAD3BIWD2RYEU6G755NZ",
+              "transaction": "9491577f4c7f3403c576d234a0c7027a9b016946df10c6f07f0ce1d2f21e064c"
+            }
+          ],
+          "origin": "not a Stellar Asset Contract (a Wasm contract's own event)",
+          "signers": 0,
+          "transactions": 1
+        }
+      ],
+      "events": 5,
+      "transactions": 5
+    },
+    "set_authorized": {
+      "by_origin": [
+        {
+          "contracts": 51,
+          "events": 512,
+          "examples": [
+            {
+              "contract": "CCDSDPD7FXB74PFB2SYCHGQRWLXQRYRTQSPCVSRJ7FAOLOUGWEYAXQ7A",
+              "transaction": "751f063defcdc7c175699e190b58763fa3ce5874f66f5bf2142c696e5d11c655"
+            },
+            {
+              "contract": "CBIWZ7I6242YUPOIIQXYI55735VPANM5F6CJEHHIAZ6Y4WFYX4TZJXXV",
+              "transaction": "44d570a8bf3c1b5175f4a1586d58f239cb7c447631e73558e44f1093d0c65e7d"
+            },
+            {
+              "contract": "CCDSDPD7FXB74PFB2SYCHGQRWLXQRYRTQSPCVSRJ7FAOLOUGWEYAXQ7A",
+              "transaction": "aeac996e9c077512e135eb67e026624e7d8fb1c70f5443c735a6800a66973581"
+            }
+          ],
+          "origin": "classic AllowTrust",
+          "signers": 0,
+          "transactions": 271
+        },
+        {
+          "contracts": 1250,
+          "events": 138295,
+          "examples": [
+            {
+              "contract": "CDSYZK5D5SNF5E6COT4K4KVTLRID2OF7CQUWFL6QCICHZNOECDQEK22U",
+              "transaction": "87d459451afc70519379e78f6d834c2100d5a648ac4525d093440a3c3097fa2d"
+            },
+            {
+              "contract": "CDSYZK5D5SNF5E6COT4K4KVTLRID2OF7CQUWFL6QCICHZNOECDQEK22U",
+              "transaction": "6d3d1e00813ff3c1c886c8b95e8a90647d67cb0d5070c8f50a560be52ed0ab5c"
+            },
+            {
+              "contract": "CDSYZK5D5SNF5E6COT4K4KVTLRID2OF7CQUWFL6QCICHZNOECDQEK22U",
+              "transaction": "f0a3db517665ed60fb04b4481299af7e0b4f94a80a7972d7a56f608b4f9066db"
+            }
+          ],
+          "origin": "classic SetTrustLineFlags",
+          "signers": 0,
+          "transactions": 7934
+        },
+        {
+          "contracts": 1,
+          "events": 10,
+          "examples": [
+            {
+              "contract": "CDK2LDSYUKPEFN3HNE7K7ETUT3VIOBHSOXAK5CTO4A4RKKZQUCAIWCJA",
+              "transaction": "75e61765e1d6f1a7b9b58a78f4c370bfe65f7e78cae455d5c0024402d747e414"
+            },
+            {
+              "contract": "CDK2LDSYUKPEFN3HNE7K7ETUT3VIOBHSOXAK5CTO4A4RKKZQUCAIWCJA",
+              "transaction": "7feffec604c2485263e1059eec88f93e1afdc34fd526a82a875bb5be6728357f"
+            },
+            {
+              "contract": "CDK2LDSYUKPEFN3HNE7K7ETUT3VIOBHSOXAK5CTO4A4RKKZQUCAIWCJA",
+              "transaction": "a9f391442a5532f80b6f286d38e56b8bfc2456a68a8e629891df0ea1e53fa500"
+            }
+          ],
+          "origin": "contract call, made by a contract under CD7L…W562.onboard_user (not in the signed tree)",
+          "signers": 0,
+          "transactions": 10
+        }
+      ],
+      "events": 138817,
+      "transactions": 8215
+    }
+  },
+  "ledger_range": [
+    65662049,
+    65781949
+  ],
+  "ledgers_sampled": 1200,
+  "parameter_types": [
+    {
+      "distinct_signers": 9505,
+      "functions": 209,
+      "type": "address"
+    },
+    {
+      "distinct_signers": 8416,
+      "functions": 69,
+      "type": "i128"
+    },
+    {
+      "distinct_signers": 3060,
+      "functions": 32,
+      "type": "u64"
+    },
+    {
+      "distinct_signers": 3049,
+      "functions": 22,
+      "type": "bytes_n<32>"
+    },
+    {
+      "distinct_signers": 1501,
+      "functions": 3,
+      "type": "vec<u32>"
+    },
+    {
+      "distinct_signers": 1070,
+      "functions": 13,
+      "type": "vec<i128>"
+    },
+    {
+      "distinct_signers": 1034,
+      "functions": 21,
+      "type": "vec<address>"
+    },
+    {
+      "distinct_signers": 342,
+      "functions": 30,
+      "type": "u32"
+    },
+    {
+      "distinct_signers": 320,
+      "functions": 18,
+      "type": "bool"
+    },
+    {
+      "distinct_signers": 286,
+      "functions": 8,
+      "type": "udt:OracleHints"
+    },
+    {
+      "distinct_signers": 283,
+      "functions": 3,
+      "type": "u256"
+    },
+    {
+      "distinct_signers": 272,
+      "functions": 2,
+      "type": "udt:ExactInputSingleParams"
+    },
+    {
+      "distinct_signers": 184,
+      "functions": 49,
+      "type": "u128"
+    },
+    {
+      "distinct_signers": 181,
+      "functions": 15,
+      "type": "string"
+    },
+    {
+      "distinct_signers": 141,
+      "functions": 5,
+      "type": "vec<u64>"
+    },
+    {
+      "distinct_signers": 140,
+      "functions": 1,
+      "type": "vec<bytes>"
+    },
+    {
+      "distinct_signers": 48,
+      "functions": 19,
+      "type": "bytes"
+    },
+    {
+      "distinct_signers": 46,
+      "functions": 4,
+      "type": "vec<tuple<vec<address>,bytes_n<32>,address>>"
+    },
+    {
+      "distinct_signers": 43,
+      "functions": 4,
+      "type": "vec<udt:Request>"
+    },
+    {
+      "distinct_signers": 32,
+      "functions": 6,
+      "type": "bytes_n<64>"
+    },
+    {
+      "distinct_signers": 20,
+      "functions": 2,
+      "type": "vec<udt:Ed25519Signature>"
+    },
+    {
+      "distinct_signers": 17,
+      "functions": 15,
+      "type": "i32"
+    },
+    {
+      "distinct_signers": 17,
+      "functions": 17,
+      "type": "vec<u128>"
+    },
+    {
+      "distinct_signers": 10,
+      "functions": 2,
+      "type": "vec<tuple<symbol,address,vec<address>,address,address>>"
+    },
+    {
+      "distinct_signers": 9,
+      "functions": 1,
+      "type": "vec<vec<tuple<vec<tuple<vec<address>,bytes_n<32>,address>>,u32>>>"
+    },
+    {
+      "distinct_signers": 8,
+      "functions": 9,
+      "type": "vec<string>"
+    },
+    {
+      "distinct_signers": 8,
+      "functions": 3,
+      "type": "vec<udt:Route>"
+    },
+    {
+      "distinct_signers": 6,
+      "functions": 5,
+      "type": "symbol"
+    },
+    {
+      "distinct_signers": 6,
+      "functions": 3,
+      "type": "vec<udt:Call>"
+    },
+    {
+      "distinct_signers": 6,
+      "functions": 1,
+      "type": "vec<udt:ExecuteRedemptionOperation>"
+    },
+    {
+      "distinct_signers": 5,
+      "functions": 3,
+      "type": "vec<tuple<address,symbol,vec<val>>>"
+    },
+    {
+      "distinct_signers": 5,
+      "functions": 2,
+      "type": "vec<udt:Hop>"
+    },
+    {
+      "distinct_signers": 4,
+      "functions": 2,
+      "type": "option<udt:Partner>"
+    },
+    {
+      "distinct_signers": 4,
+      "functions": 4,
+      "type": "udt:PriceUpdate"
+    },
+    {
+      "distinct_signers": 4,
+      "functions": 4,
+      "type": "val"
+    },
+    {
+      "distinct_signers": 3,
+      "functions": 2,
+      "type": "udt:Signer"
+    },
+    {
+      "distinct_signers": 3,
+      "functions": 2,
+      "type": "vec<tuple<address,symbol,vec<val>,bool>>"
+    },
+    {
+      "distinct_signers": 2,
+      "functions": 1,
+      "type": "bytes_n<65>"
+    },
+    {
+      "distinct_signers": 2,
+      "functions": 7,
+      "type": "option<i128>"
+    },
+    {
+      "distinct_signers": 2,
+      "functions": 8,
+      "type": "option<u32>"
+    },
+    {
+      "distinct_signers": 2,
+      "functions": 2,
+      "type": "option<udt:Approval>"
+    },
+    {
+      "distinct_signers": 2,
+      "functions": 7,
+      "type": "udt:Asset"
+    },
+    {
+      "distinct_signers": 2,
+      "functions": 2,
+      "type": "udt:BackstopTier"
+    },
+    {
+      "distinct_signers": 2,
+      "functions": 1,
+      "type": "udt:CollectParams"
+    },
+    {
+      "distinct_signers": 2,
+      "functions": 1,
+      "type": "udt:DecreaseLiquidityParams"
+    },
+    {
+      "distinct_signers": 2,
+      "functions": 1,
+      "type": "udt:ExecutionParams"
+    },
+    {
+      "distinct_signers": 2,
+      "functions": 2,
+      "type": "udt:TradeDirection"
+    },
+    {
+      "distinct_signers": 2,
+      "functions": 2,
+      "type": "vec<tuple<tuple<udt:AmmProtocol,val,val>,address,symbol,vec<val>>>"
+    },
+    {
+      "distinct_signers": 2,
+      "functions": 1,
+      "type": "vec<udt:Asset>"
+    },
+    {
+      "distinct_signers": 2,
+      "functions": 2,
+      "type": "vec<val>"
+    },
+    {
+      "distinct_signers": 1,
+      "functions": 1,
+      "type": "bytes_n<20>"
+    },
+    {
+      "distinct_signers": 1,
+      "functions": 1,
+      "type": "bytes_n<3309>"
+    },
+    {
+      "distinct_signers": 1,
+      "functions": 1,
+      "type": "option<bytes>"
+    },
+    {
+      "distinct_signers": 1,
+      "functions": 1,
+      "type": "option<udt:Token>"
+    },
+    {
+      "distinct_signers": 1,
+      "functions": 3,
+      "type": "option<vec<option<i128>>>"
+    },
+    {
+      "distinct_signers": 1,
+      "functions": 3,
+      "type": "udt:Action"
+    },
+    {
+      "distinct_signers": 1,
+      "functions": 1,
+      "type": "udt:Caps"
+    },
+    {
+      "distinct_signers": 1,
+      "functions": 1,
+      "type": "udt:Corridor"
+    },
+    {
+      "distinct_signers": 1,
+      "functions": 1,
+      "type": "udt:ExactInputParams"
+    },
+    {
+      "distinct_signers": 1,
+      "functions": 1,
+      "type": "udt:FlashLoan"
+    },
+    {
+      "distinct_signers": 1,
+      "functions": 1,
+      "type": "udt:MessagingFee"
+    },
+    {
+      "distinct_signers": 1,
+      "functions": 1,
+      "type": "udt:OrderKind"
+    },
+    {
+      "distinct_signers": 1,
+      "functions": 1,
+      "type": "udt:Origin"
+    },
+    {
+      "distinct_signers": 1,
+      "functions": 1,
+      "type": "udt:Proof"
+    },
+    {
+      "distinct_signers": 1,
+      "functions": 1,
+      "type": "udt:Route"
+    },
+    {
+      "distinct_signers": 1,
+      "functions": 1,
+      "type": "udt:SendParam"
+    },
+    {
+      "distinct_signers": 1,
+      "functions": 1,
+      "type": "udt:Token"
+    },
+    {
+      "distinct_signers": 1,
+      "functions": 1,
+      "type": "udt:UpdatePriceExt"
+    },
+    {
+      "distinct_signers": 1,
+      "functions": 9,
+      "type": "vec<bytes_n<32>>"
+    },
+    {
+      "distinct_signers": 1,
+      "functions": 1,
+      "type": "vec<bytes_n<64>>"
+    },
+    {
+      "distinct_signers": 1,
+      "functions": 1,
+      "type": "vec<bytes_n<65>>"
+    },
+    {
+      "distinct_signers": 1,
+      "functions": 1,
+      "type": "vec<bytes_n<8>>"
+    },
+    {
+      "distinct_signers": 1,
+      "functions": 1,
+      "type": "vec<tuple<address,u128>>"
+    },
+    {
+      "distinct_signers": 1,
+      "functions": 2,
+      "type": "vec<tuple<address,u32>>"
+    },
+    {
+      "distinct_signers": 1,
+      "functions": 1,
+      "type": "vec<tuple<u32,u32,u32,u32>>"
+    },
+    {
+      "distinct_signers": 1,
+      "functions": 1,
+      "type": "vec<udt:Approval>"
+    },
+    {
+      "distinct_signers": 1,
+      "functions": 1,
+      "type": "vec<udt:CbImportRecord>"
+    },
+    {
+      "distinct_signers": 1,
+      "functions": 1,
+      "type": "vec<udt:InvokerContractAuthEntry>"
+    },
+    {
+      "distinct_signers": 1,
+      "functions": 2,
+      "type": "vec<udt:Leg>"
+    },
+    {
+      "distinct_signers": 1,
+      "functions": 1,
+      "type": "vec<udt:OrderUpdate>"
+    },
+    {
+      "distinct_signers": 1,
+      "functions": 1,
+      "type": "vec<udt:PriceDefinition>"
+    },
+    {
+      "distinct_signers": 1,
+      "functions": 2,
+      "type": "vec<udt:RouteLeg>"
+    },
+    {
+      "distinct_signers": 1,
+      "functions": 1,
+      "type": "vec<udt:RouteOut>"
+    },
+    {
+      "distinct_signers": 1,
+      "functions": 1,
+      "type": "vec<udt:SwapStep>"
+    },
+    {
+      "distinct_signers": 1,
+      "functions": 1,
+      "type": "vec<udt:TradeStep>"
+    },
+    {
+      "distinct_signers": 1,
+      "functions": 1,
+      "type": "vec<udt:UpdateItem>"
+    },
+    {
+      "distinct_signers": 1,
+      "functions": 1,
+      "type": "vec<udt:UpdatePrice>"
+    },
+    {
+      "distinct_signers": 1,
+      "functions": 3,
+      "type": "vec<vec<address>>"
+    },
+    {
+      "distinct_signers": 1,
+      "functions": 1,
+      "type": "vec<vec<bytes_n<32>>>"
+    }
+  ],
+  "raw_parameter_names": [
+    {
+      "distinct_signers": 3008,
+      "functions": 4,
+      "name": "nonce",
+      "type": "u64"
+    },
+    {
+      "distinct_signers": 3001,
+      "functions": 2,
+      "name": "hash",
+      "type": "bytes_n<32>"
+    },
+    {
+      "distinct_signers": 188,
+      "functions": 1,
+      "name": "index",
+      "type": "u32"
+    },
+    {
+      "distinct_signers": 175,
+      "functions": 6,
+      "name": "idempotency_key",
+      "type": "string"
+    },
+    {
+      "distinct_signers": 108,
+      "functions": 18,
+      "name": "in_idx",
+      "type": "u32"
+    },
+    {
+      "distinct_signers": 108,
+      "functions": 18,
+      "name": "out_idx",
+      "type": "u32"
+    },
+    {
+      "distinct_signers": 29,
+      "functions": 5,
+      "name": "signature",
+      "type": "bytes_n<64>"
+    },
+    {
+      "distinct_signers": 28,
+      "functions": 3,
+      "name": "fee_fraction",
+      "type": "u32"
+    },
+    {
+      "distinct_signers": 28,
+      "functions": 4,
+      "name": "expires_at",
+      "type": "u64"
+    },
+    {
+      "distinct_signers": 25,
+      "functions": 5,
+      "name": "salt",
+      "type": "bytes_n<32>"
+    },
+    {
+      "distinct_signers": 24,
+      "functions": 3,
+      "name": "public_key",
+      "type": "bytes_n<32>"
+    },
+    {
+      "distinct_signers": 20,
+      "functions": 2,
+      "name": "raw_report",
+      "type": "bytes"
+    },
+    {
+      "distinct_signers": 20,
+      "functions": 2,
+      "name": "report_context",
+      "type": "bytes"
+    },
+    {
+      "distinct_signers": 11,
+      "functions": 3,
+      "name": "message",
+      "type": "bytes"
+    },
+    {
+      "distinct_signers": 9,
+      "functions": 1,
+      "name": "attestation",
+      "type": "bytes"
+    },
+    {
+      "distinct_signers": 9,
+      "functions": 1,
+      "name": "destination_caller",
+      "type": "bytes_n<32>"
+    },
+    {
+      "distinct_signers": 9,
+      "functions": 1,
+      "name": "mint_recipient",
+      "type": "bytes_n<32>"
+    },
+    {
+      "distinct_signers": 9,
+      "functions": 1,
+      "name": "destination_domain",
+      "type": "u32"
+    },
+    {
+      "distinct_signers": 9,
+      "functions": 1,
+      "name": "min_finality_threshold",
+      "type": "u32"
+    },
+    {
+      "distinct_signers": 8,
+      "functions": 6,
+      "name": "payload",
+      "type": "bytes"
+    },
+    {
+      "distinct_signers": 7,
+      "functions": 7,
+      "name": "timestamp",
+      "type": "u64"
+    },
+    {
+      "distinct_signers": 6,
+      "functions": 3,
+      "name": "id",
+      "type": "u64"
+    },
+    {
+      "distinct_signers": 5,
+      "functions": 2,
+      "name": "deadline",
+      "type": "u64"
+    },
+    {
+      "distinct_signers": 3,
+      "functions": 1,
+      "name": "swap_xdr",
+      "type": "bytes"
+    },
+    {
+      "distinct_signers": 3,
+      "functions": 3,
+      "name": "new_wasm_hash",
+      "type": "bytes_n<32>"
+    },
+    {
+      "distinct_signers": 3,
+      "functions": 4,
+      "name": "pool_index",
+      "type": "bytes_n<32>"
+    },
+    {
+      "distinct_signers": 3,
+      "functions": 2,
+      "name": "pubkey",
+      "type": "bytes_n<32>"
+    },
+    {
+      "distinct_signers": 3,
+      "functions": 1,
+      "name": "sig",
+      "type": "bytes_n<64>"
+    },
+    {
+      "distinct_signers": 3,
+      "functions": 2,
+      "name": "role",
+      "type": "symbol"
+    },
+    {
+      "distinct_signers": 3,
+      "functions": 2,
+      "name": "token_id",
+      "type": "u32"
+    },
+    {
+      "distinct_signers": 3,
+      "functions": 1,
+      "name": "package_timestamp",
+      "type": "u64"
+    },
+    {
+      "distinct_signers": 2,
+      "functions": 2,
+      "name": "order_id",
+      "type": "bytes"
+    },
+    {
+      "distinct_signers": 2,
+      "functions": 2,
+      "name": "price",
+      "type": "bytes"
+    },
+    {
+      "distinct_signers": 2,
+      "functions": 1,
+      "name": "signature",
+      "type": "bytes_n<65>"
+    },
+    {
+      "distinct_signers": 2,
+      "functions": 1,
+      "name": "deadline_ledger",
+      "type": "u32"
+    },
+    {
+      "distinct_signers": 2,
+      "functions": 2,
+      "name": "id",
+      "type": "u32"
+    },
+    {
+      "distinct_signers": 2,
+      "functions": 2,
+      "name": "task_id",
+      "type": "u64"
+    },
+    {
+      "distinct_signers": 1,
+      "functions": 1,
+      "name": "cross_identifier",
+      "type": "bytes"
+    },
+    {
+      "distinct_signers": 1,
+      "functions": 1,
+      "name": "destination_address",
+      "type": "bytes"
+    },
+    {
+      "distinct_signers": 1,
+      "functions": 1,
+      "name": "extra_data",
+      "type": "bytes"
+    }
+  ],
+  "rpc": "https://mainnet.sorobanrpc.com",
+  "sac_functions_in_sample": [
+    {
+      "account_signers": 523,
+      "assets": 27,
+      "contract_signers": 2,
+      "distinct_signers": 525,
+      "examples": [
+        "38a5594c92edb8c52e5842f0019c4cea033b42cdc0f53a78f749fec5a3253172",
+        "23fe46ce6b1345e78e7f6dd68854f5cab2a69ae24cc04d2168c7488da5eec7bf",
+        "c01ada64510d59852944c43122c7f1029384cea2a80856b8a3d23538b49b35aa"
+      ],
+      "function": "transfer",
+      "places": {
+        "auth root address_v2(C)": 2,
+        "auth root address_v2(G)": 3,
+        "auth root source_account": 218,
+        "auth sub address(G)": 143,
+        "auth sub address_v2(G)": 41,
+        "auth sub source_account": 568,
+        "root call": 212
+      }
+    },
+    {
+      "account_signers": 10,
+      "assets": 8,
+      "contract_signers": 0,
+      "distinct_signers": 10,
+      "examples": [
+        "05a783fabbfe0be6f885ebaef4dffb8beae3c17a190724f0f2134ac852896cd2",
+        "a5fd34232e5531247e34d230acb1273026568d3c145ca04b20a7e553654b0d88",
+        "1ab533dc17a1668448614c249ebb58e08f23345103d74f6b607be0274d3a37c2"
+      ],
+      "function": "approve",
+      "places": {
+        "auth root source_account": 7,
+        "auth sub source_account": 558,
+        "root call": 7
+      }
+    },
+    {
+      "account_signers": 2802,
+      "assets": 3,
+      "contract_signers": 0,
+      "distinct_signers": 2802,
+      "examples": [
+        "365d87fcb7bf6a4c7b91574a24926d3a8f9b68400d02c49986618b0b90a79341",
+        "3542870bc31c5c306c21b8c4f2f00c46a51bdc0fa1aeb9ea7bcaee3d2c3f1c7c",
+        "4c07e36dca5718cedb62815a2642d091d2708f2b79ef9993c18894f6b00bfeef"
+      ],
+      "function": "burn",
+      "places": {
+        "auth sub address(G)": 52951,
+        "auth sub address_v2(G)": 1,
+        "auth sub source_account": 1
+      }
+    },
+    {
+      "account_signers": 1,
+      "assets": 1,
+      "contract_signers": 0,
+      "distinct_signers": 1,
+      "examples": [
+        "4942949d3c31b12ad68db2713452e51ec526adfc17d1e5779d7f9e7c98d8789c"
+      ],
+      "function": "trust",
+      "places": {
+        "auth sub source_account": 1
+      }
+    },
+    {
+      "account_signers": 0,
+      "assets": 0,
+      "contract_signers": 0,
+      "distinct_signers": 0,
+      "examples": [],
+      "function": "transfer_from",
+      "places": {}
+    },
+    {
+      "account_signers": 0,
+      "assets": 0,
+      "contract_signers": 0,
+      "distinct_signers": 0,
+      "examples": [],
+      "function": "burn_from",
+      "places": {}
+    },
+    {
+      "account_signers": 1,
+      "assets": 2,
+      "contract_signers": 0,
+      "distinct_signers": 1,
+      "examples": [
+        "44a7940e77dd23951d33e7de2f485971eba63381581ef00e94a592fe534010b6",
+        "9863ab625140c683e029780fbd64648431db63d829678a9fa5488c89f9dd0884",
+        "a6cef6db5374291c650bb760ed798bfa68f60e2236095becf99126f946714e00"
+      ],
+      "function": "mint",
+      "places": {
+        "auth sub address_v2(G)": 7
+      }
+    },
+    {
+      "account_signers": 0,
+      "assets": 0,
+      "contract_signers": 0,
+      "distinct_signers": 0,
+      "examples": [],
+      "function": "clawback",
+      "places": {}
+    },
+    {
+      "account_signers": 0,
+      "assets": 0,
+      "contract_signers": 0,
+      "distinct_signers": 0,
+      "examples": [],
+      "function": "set_admin",
+      "places": {}
+    },
+    {
+      "account_signers": 0,
+      "assets": 0,
+      "contract_signers": 0,
+      "distinct_signers": 0,
+      "examples": [],
+      "function": "set_authorized",
+      "places": {}
+    }
+  ],
+  "same_code_assets": [
+    {
+      "capped": false,
+      "code": "BTC",
+      "deployed": [
+        {
+          "called_in_sample": false,
+          "contract": "CDQKBG4ZEU66GA74A46OFPHRBMYLFZJVR7H35U777OE2Q2COURN6XGSM",
+          "home_domain": "stellar.wisdomtree.com",
+          "issuer": "GC33QUM35DONISNWLDPALVMIKGPT3MNDU3NJVNKR7K4NG3RWTKKBUQZA",
+          "trustlines": 31424
+        },
+        {
+          "called_in_sample": true,
+          "contract": "CAO7DDJNGMOYQPRYDY5JVZ5YEK4UQBSMGLAEWRCUOTRMDSBMGWSAATDZ",
+          "home_domain": "ultracapital.xyz",
+          "issuer": "GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM",
+          "trustlines": 19829
+        },
+        {
+          "called_in_sample": false,
+          "contract": "CATJTQ2RWJ5VETWM7R3D43EZ55RUCOJTWV6FO4ACOKYLIRU52K3OBF6S",
+          "home_domain": "dead.apay.io",
+          "issuer": "GAUTUYY2THLF7SGITDFMXJVYH3LHDSMGEAKSBU267M2K7A3W543CKUEF",
+          "trustlines": 16988
+        },
+        {
+          "called_in_sample": false,
+          "contract": "CAIRIR3ITE2KNBWHRIAOBBZ2AHIKU5BVTKFTW5IYCOAENR4L5T2THGN6",
+          "home_domain": "stellarport.io",
+          "issuer": "GBVOL67TMUQBGL4TZYNMY3ZQ5WGQYFPFD5VJRWXR72VA33VFNL225PL5",
+          "trustlines": 16046
+        },
+        {
+          "called_in_sample": false,
+          "contract": "CBFQUEIH6Y2AMDEG5J5GBRHCQRANBOYP7M5K6YFZH4DEYSR2V4POSFQI",
+          "home_domain": "naobtc.com",
+          "issuer": "GATEMHCCKCY67ZUCKTROYN24ZYT5GK4EQZ65JJLDHKHRUZI3EUEKMTCH",
+          "trustlines": 7716
+        },
+        {
+          "called_in_sample": false,
+          "contract": "CBJ6JFEMRMSGMOT2CUH3JIKW7AOOZW3HMFNBQFEVHHCE76PWEXAQAJDB",
+          "home_domain": "interstellar.exchange",
+          "issuer": "GCNSGHUCG5VMGLT5RIYYZSO7VQULQKAJ62QA33DBC5PPBSO57LFWVV6P",
+          "trustlines": 7005
+        },
+        {
+          "called_in_sample": false,
+          "contract": "CAMAJTXJDPFZL3OB72QMTAKVOXPYHAPAPD4Q5GLYW54CGDEYA4KISSQQ",
+          "home_domain": "",
+          "issuer": "GCQVEST7KIWV3KOSNDDUJKEPZLBFWKM7DUS4TCLW2VNVPCBGTDRVTEIT",
+          "trustlines": 2298
+        },
+        {
+          "called_in_sample": false,
+          "contract": "CALPBUODB7HXQOLPAU3LIE5WHP2XHWVIDQ23AFQEQ4KBN6JNTQLBDXJ4",
+          "home_domain": "jfkrise.com",
+          "issuer": "GARRC2RFPPZDYAGORMG5LVLFABYOKCDNCFIE6ROTDPPB5YCY7L67JOHN",
+          "trustlines": 1702
+        },
+        {
+          "called_in_sample": false,
+          "contract": "CCYJ7RGTEWRHZOHJZCGDG3F7AITGT3Y44I6EPZUT4UHSUOI24KHPEUVT",
+          "home_domain": "",
+          "issuer": "GDIKDAP2GRRGFNXM4RV5B73XHPKCTFA5IQ66Y7NY6GERPQRWJAYPQOEP",
+          "trustlines": 1044
+        },
+        {
+          "called_in_sample": false,
+          "contract": "CDYERMIIAR2KFOSBLDJRWZYOPHRAFAQKOHQQ6TGNZDXEKBRLJUKIDJXG",
+          "home_domain": "xlmeme.com",
+          "issuer": "GDNXBBMDVUNMSVPPDTA36SINSTB62EWNMPAWAAOP6Z45SHFLJX5WE6IJ",
+          "trustlines": 271
+        },
+        {
+          "called_in_sample": false,
+          "contract": "CBWMCGWDWKFXVPRYFRAOZRR3PQZGI2GJMNPKFF6RY6JAFU7PVBSZVSJQ",
+          "home_domain": "",
+          "issuer": "GDQ43X4TBG2SVYCR7TVDAF7LMRHHHWQ3GBDLOWWI7NYEPA3BRKN3CUS3",
+          "trustlines": 86
+        },
+        {
+          "called_in_sample": false,
+          "contract": "CDSGIGSJOM2QLTRTWXW5GC46PHAFTKT635YB3QYY2T3VLXMHWPMUBXMJ",
+          "home_domain": "binance.ceo",
+          "issuer": "GAEASV6CZ7HSZR6ANTJV3DJZ5IR3YWGELM5CBN7P7Z2VF4KWC6Z5YBII",
+          "trustlines": 14
+        },
+        {
+          "called_in_sample": false,
+          "contract": "CBSKI7SY2AP6IIN7IBROZP2CJES67ARMHQYZWT7A7PKH67KGDK2DIRMA",
+          "home_domain": "www.sodax.com",
+          "issuer": "GDYUTHY75A7WUZJQDPOP66FB32BOYGZRXHWTWO4Q6LQTANT5X3V5HNFA",
+          "trustlines": 11
+        },
+        {
+          "called_in_sample": false,
+          "contract": "CBJ2LDOXZS3ECDP7F6WCFAHGA3IDERMAZEGAZDPNJXY3IVUGCSYGAXQK",
+          "home_domain": "xrl.one",
+          "issuer": "GALFUHLXRBCDPEP5MRH2E65OXCV4MQVQDG6VUONCDO46LOM7CBQDCB7H",
+          "trustlines": 1
+        }
+      ],
+      "deployed_sacs": 14,
+      "incomplete": false,
+      "issued_assets": 775,
+      "other_sacs": 13,
+      "others_called_in_sample": 1,
+      "sacs_called_in_sample": 1
+    },
+    {
+      "capped": false,
+      "code": "XRP",
+      "deployed": [
+        {
+          "called_in_sample": true,
+          "contract": "CAAV3AE3VKD2P4TY7LWTQMMJHIJ4WOCZ5ANCIJPC3NRSERKVXNHBU2W7",
+          "home_domain": "fchain.io",
+          "issuer": "GBXRPL45NPHCVMFFAYZVUVFFVKSIZ362ZXFP7I2ETNQ3QKZMFLPRDTD5",
+          "trustlines": 57633
+        },
+        {
+          "called_in_sample": false,
+          "contract": "CBSEMU4NLPURIO37O5KNATEIHGY2BTF27PBJH46H5ESRB7MREGWNMYKJ",
+          "home_domain": "interstellar.exchange",
+          "issuer": "GCNSGHUCG5VMGLT5RIYYZSO7VQULQKAJ62QA33DBC5PPBSO57LFWVV6P",
+          "trustlines": 19818
+        },
+        {
+          "called_in_sample": false,
+          "contract": "CBPMFYWP4FFV7PQUYHXJZBXS75EHR6FXYSYEZWH2UM7AUYSKI2Z3PTCG",
+          "home_domain": "stellarport.io",
+          "issuer": "GBVOL67TMUQBGL4TZYNMY3ZQ5WGQYFPFD5VJRWXR72VA33VFNL225PL5",
+          "trustlines": 12214
+        },
+        {
+          "called_in_sample": false,
+          "contract": "CASV7JOT7C57U3LGC4WKFG3CS2OE4NO5WOIWIGFOG76XRR3FX4L6A56U",
+          "home_domain": "xrpguardian.com",
+          "issuer": "GDSUA5DXE6VA4U5NQ5MYXF2H732YPQXQFT3OU4FE4BTWLIEHWL5POXRP",
+          "trustlines": 1005
+        },
+        {
+          "called_in_sample": false,
+          "contract": "CDP6FQTOEDMGGAMUTLVJGYFVT5TW4SWVRFUIHXTSNFF4THJSNTTNXAQT",
+          "home_domain": "xlmeme.com",
+          "issuer": "GCZY6HHD62CETNCQ7FHLNLDCYA5SXAJRJSFAUPNFOSFXQYLPZTBNCTRT",
+          "trustlines": 560
+        },
+        {
+          "called_in_sample": false,
+          "contract": "CDBXZY6JTU2X5XUSJJLBTOZ525IVE2IBXLC7RKDO45C6UVGJP6GC2RVB",
+          "home_domain": "xlmeme.com",
+          "issuer": "GABZJDCKL57GEQNEK4TEV3AHBPUFS266MMLDNFU3K2IVIWZS4DPZTMMV",
+          "trustlines": 552
+        },
+        {
+          "called_in_sample": false,
+          "contract": "CAFTKBNGCOIDZAEY7YUICTUMGL4IKQFVLDC777XPJL55DIKK55WUZJYE",
+          "home_domain": "",
+          "issuer": "GCDV7U6THFNQBRQ332NAS3I3QQB2FPC6FT4YVBKIKL3Z6CQ6DOHMZQMG",
+          "trustlines": 361
+        },
+        {
+          "called_in_sample": false,
+          "contract": "CBNBRAW4MFEZMKKOKJVW4IEQXQJDL3UGURTAPHB32YPWGY3HVKYVVHUC",
+          "home_domain": "xlmeme.com",
+          "issuer": "GD746XJNFLT7BKM45VT2UJ22KEYERF4KEPYRSPBJQYSAENWYL54BBB57",
+          "trustlines": 223
+        },
+        {
+          "called_in_sample": false,
+          "contract": "CCG7UECFN2ULKXZKFTQJW33AMXYBIKAAAEZI64UTYTCKZIPT3FHEZ5EF",
+          "home_domain": "alphabetfinal.com",
+          "issuer": "GCFRABOUXYJUDTB5P7FLELYOAM6WPEEAR5W4QY23KRU6YSSHYAQRXXLM",
+          "trustlines": 84
+        },
+        {
+          "called_in_sample": false,
+          "contract": "CDL3HMATJII5EQURTHGZG5RAYMZP7Z7OWBLSOZO73FB5OXK6FVNMJYC6",
+          "home_domain": "xrpl2.xmint.io",
+          "issuer": "GCHNUIEZ2TM6RQDQ7NMGCP262B457O5PCKCJ73FHW7MWWZQLROJ62PZO",
+          "trustlines": 81
+        },
+        {
+          "called_in_sample": false,
+          "contract": "CAZ7X75ZXOOGBFKRGRKBGDY3ZCUU5AZHELX2ODMQM75VHVB63RDR4RMD",
+          "home_domain": "tokens.stellartokens.fun",
+          "issuer": "GDWKLC656CKXAYLSNBAR4B4GCTXA5BHOK45KR45GURV3PLCAHKAPOKDF",
+          "trustlines": 19
+        },
+        {
+          "called_in_sample": false,
+          "contract": "CCGTL3WJT4OLEPFUMZ4JKSJIONZQUZ4GRV3BKOQWBHZZOBM3B7T7FG2T",
+          "home_domain": "stellarlaunch.zone",
+          "issuer": "GAARPXLXC3VIQUID5TGY247LSCLWX24L2HYRWVLIIL6HX6RHLXCADVK5",
+          "trustlines": 1
+        },
+        {
+          "called_in_sample": false,
+          "contract": "CDTFWRWSQTOR2U6GCCGQFIXALROG5QLEQN3FR2PQGF4JX6AB277KVIA5",
+          "home_domain": "www.sodax.com",
+          "issuer": "GDYUTHY75A7WUZJQDPOP66FB32BOYGZRXHWTWO4Q6LQTANT5X3V5HNFA",
+          "trustlines": 1
+        }
+      ],
+      "deployed_sacs": 13,
+      "incomplete": false,
+      "issued_assets": 1167,
+      "other_sacs": 12,
+      "others_called_in_sample": 0,
+      "sacs_called_in_sample": 1
+    },
+    {
+      "capped": false,
+      "code": "ETH",
+      "deployed": [
+        {
+          "called_in_sample": false,
+          "contract": "CCZPGEJGSZVF7X5IVNR3KCEFNBJBZSOMH2MV5TXBWE7UXQSTZWDHJC7Y",
+          "home_domain": "stellar.wisdomtree.com",
+          "issuer": "GDJLBEEVGEPB42TCSEF4VYHSLQZJGZ6EUMXNOANI4G2XMTJCDBHF6P4Z",
+          "trustlines": 30792
+        },
+        {
+          "called_in_sample": true,
+          "contract": "CBH4M45TQBLDPXOK6L7VYKMEJWFITBOL64BN3WDAIIDT4LNUTWTTOCKF",
+          "home_domain": "ultracapital.xyz",
+          "issuer": "GBFXOHVAS43OIWNIO7XLRJAHT3BICFEIKOJLZVXNT572MISM4CMGSOCC",
+          "trustlines": 16262
+        },
+        {
+          "called_in_sample": false,
+          "contract": "CDZNTXPXR2I7VFDBYBADK2DE2SSGQ3DTXT5MJDCTYUMNVFK3CWG5NVC7",
+          "home_domain": "stellarport.io",
+          "issuer": "GBVOL67TMUQBGL4TZYNMY3ZQ5WGQYFPFD5VJRWXR72VA33VFNL225PL5",
+          "trustlines": 15733
+        },
+        {
+          "called_in_sample": false,
+          "contract": "CDWQGSBSC2ZPUVW7MG2JCYGRJZLAC5WXGDTXKALLF45VFKDZHQHQXNZG",
+          "home_domain": "dead.apay.io",
+          "issuer": "GBDEVU63Y6NTHJQQZIKVTC23NWLQVP3WJ2RI2OTSJTNYOIGICST6DUXR",
+          "trustlines": 10758
+        },
+        {
+          "called_in_sample": false,
+          "contract": "CDWPCST5WTLPMOICA4DG36TRGWWV2RACU4G6T7Q7W5BA3KVY2FGEOHYZ",
+          "home_domain": "ethereum.org.im",
+          "issuer": "GAKWZ7YPH6IYBLHLKDAFQJ37JSW6X56SY5VUGB6E5IK6M567OILC666O",
+          "trustlines": 17
+        },
+        {
+          "called_in_sample": false,
+          "contract": "CCC6TZWLAHZT2NRVEEOZRPVLUKWVJVKZ3TM347DCCO2QBWNAA5MHROSJ",
+          "home_domain": "www.sodax.com",
+          "issuer": "GDYUTHY75A7WUZJQDPOP66FB32BOYGZRXHWTWO4Q6LQTANT5X3V5HNFA",
+          "trustlines": 9
+        },
+        {
+          "called_in_sample": false,
+          "contract": "CA4PJPAP3YJ3BX3VHRTP2STCK5V7U3TTVW7PUKXB4YG7FXJAWZWNWSGG",
+          "home_domain": "binance.ceo",
+          "issuer": "GAEASV6CZ7HSZR6ANTJV3DJZ5IR3YWGELM5CBN7P7Z2VF4KWC6Z5YBII",
+          "trustlines": 7
+        }
+      ],
+      "deployed_sacs": 7,
+      "incomplete": false,
+      "issued_assets": 675,
+      "other_sacs": 6,
+      "others_called_in_sample": 1,
+      "sacs_called_in_sample": 1
+    },
+    {
+      "capped": false,
+      "code": "USDC",
+      "deployed": [
+        {
+          "called_in_sample": true,
+          "contract": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+          "home_domain": "circle.com",
+          "issuer": "GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+          "trustlines": 2607687
+        },
+        {
+          "called_in_sample": false,
+          "contract": "CDTSZ2VWVPLNCTHVFK7Y2KKOYDH32NAZ5KMPZIMP3BJ2WBAVPH6SWECE",
+          "home_domain": "mirrasets.com",
+          "issuer": "GCBYVQH3RZ4JDVFMNWETE3J6U3AW6NNGTIWNVJHNQIIEGQR4K7PLUSDC",
+          "trustlines": 124
+        },
+        {
+          "called_in_sample": false,
+          "contract": "CD4PFKTXD4I74B6BMC5W5OUIONLO2XSQ3CBULNLEK7FF4DGQ5UA6WUQG",
+          "home_domain": "usdctoken.pages.dev",
+          "issuer": "GBA5NQTBJRIBS3B32WCKP5IZLDRPKI2G2FUJQ564VRZ2A4GB54ZNRPVP",
+          "trustlines": 31
+        },
+        {
+          "called_in_sample": false,
+          "contract": "CB3PFGUNKK7DQN45SWUIN6LNVD7A4ZKDATALYG6KUOEYVK34S7AICN6U",
+          "home_domain": "",
+          "issuer": "GAHKEAKBDDC467S3PFXPROVU6SBPQXDEWLUUTCPIIGD5MIO3KRRWS5HV",
+          "trustlines": 1
+        },
+        {
+          "called_in_sample": false,
+          "contract": "CBILHVZNONBETC6HCU2VPV2ZP3ROEYZ6UIL2KZIHABXMPX7PKP7FFDL5",
+          "home_domain": "",
+          "issuer": "GCKDJZ72K3D5RG3OTWGKVG57AXFJRRGG6CWVHV4XFY4IS252DEMEPGVS",
+          "trustlines": 1
+        },
+        {
+          "called_in_sample": false,
+          "contract": "CBJMFC4EKQRQ6ZDNGZR4OA4GZO6EKSDMYBG6DBKSALPRQAK47HUOKV3V",
+          "home_domain": "centre.io",
+          "issuer": "GDBJM6JLXLYALQEWGN2L46B3U5MFFEF32OXEKVWLGRNKTZXLZHHJI2BN",
+          "trustlines": 1
+        },
+        {
+          "called_in_sample": false,
+          "contract": "CCWYREBFSJS4SMWQTHK2ZQDF6JPHAYT6SHLTMQT5BG3MCRDLRJTRAM2O",
+          "home_domain": "cremetx.store",
+          "issuer": "GDC7X2KA2YOC6MDK4RDSOLF5XLMLHKXS2PHATVOUWC2UWQH7C3FBDRZN",
+          "trustlines": 1
+        }
+      ],
+      "deployed_sacs": 7,
+      "incomplete": false,
+      "issued_assets": 558,
+      "other_sacs": 6,
+      "others_called_in_sample": 0,
+      "sacs_called_in_sample": 1
+    },
+    {
+      "capped": false,
+      "code": "PYUSD",
+      "deployed": [
+        {
+          "called_in_sample": true,
+          "contract": "CCCRWH6Q3FNP3I2I57BDLM5AFAT7O6OF6GKQOC6SSJNDAVRZ57SPHGU2",
+          "home_domain": "token-metadata.paxos.com",
+          "issuer": "GDQE7IXJ4HUHV6RQHIUPRJSEZE4DRS5WY577O2FY6YQ5LVWZ7JZTU2V5",
+          "trustlines": 11696
+        },
+        {
+          "called_in_sample": false,
+          "contract": "CC43KU3JWTBN7LY2RIK36LTYVNLFXSIYQ6RYVZJJOHZFK25ZMXASRWYF",
+          "home_domain": "",
+          "issuer": "GAXNIT545DIIDBMLF55F2NOUQY5MEKSD3UWOIUY67CMDQZTRC4UWPUSD",
+          "trustlines": 686
+        },
+        {
+          "called_in_sample": false,
+          "contract": "CALVPANPQX4NWGNNLHYH6CB2TGE6ZGLWEDJUY7NT73HWGAVQTWX4WBRZ",
+          "home_domain": "paypal.com",
+          "issuer": "GAZZUOGK4X27KHSYQX2B3NFOPNO7K6NFPX5ND3S6KLP2ZSPMPA4CG5PY",
+          "trustlines": 118
+        },
+        {
+          "called_in_sample": false,
+          "contract": "CAJZ36VD26EHWA5WSO7QFVVCK2H6NWWN7CJSZVOQP2NIMTC6W77NEJZQ",
+          "home_domain": "stellar-tokens.org",
+          "issuer": "GAHXL2PXFYUT7S2HO5QPJQ4DEAA7H4D3WVQGKCJEIA3TVW3ERNPQPFCF",
+          "trustlines": 10
+        }
+      ],
+      "deployed_sacs": 4,
+      "incomplete": false,
+      "issued_assets": 106,
+      "other_sacs": 3,
+      "others_called_in_sample": 0,
+      "sacs_called_in_sample": 1
+    },
+    {
+      "capped": false,
+      "code": "XAU",
+      "deployed": [
+        {
+          "called_in_sample": true,
+          "contract": "CC5UXAGZOU27OQBKBYTQMES3NVO6EV6FCMWSNPPHAPIS6S24ENM3C24A",
+          "home_domain": "xau.cl",
+          "issuer": "GBCB4WO6J4ET55RWK2SVX76LUQ4PQ7TCDHG2YFILQML7D6XR3HACLXAU",
+          "trustlines": 924
+        },
+        {
+          "called_in_sample": false,
+          "contract": "CCWX7MKO6MPE4DHUJ2GFOSZ5RFYC6H2VC4POQ33QWXVBIRUDMMG4MB7C",
+          "home_domain": "metals.bid",
+          "issuer": "GAWRG476YFFKLPDTJOPOLSS5BXPCQ7ONVQKGCEYCCD3NXYUKDTB5METL",
+          "trustlines": 101
+        },
+        {
+          "called_in_sample": false,
+          "contract": "CCNPQ7RQA5SNNJ52JDXRRF5E6BDKWOQG6R335IQ7OKSGMFVHT3VT2SE7",
+          "home_domain": "ledgerscan.xai.trading",
+          "issuer": "GC4OCRZ6K55SLY4MU626XEEERNSYOQU6HQ3RZ5DYCFBMJOUUQNXII5OO",
+          "trustlines": 15
+        },
+        {
+          "called_in_sample": false,
+          "contract": "CAIYEZR66IEOQZ2T7JYMNMJBDU7JZTBGOKXZCWPMKGRLVHPXEWZS4GRT",
+          "home_domain": "tokens.stellartokens.fun",
+          "issuer": "GABCHLXOOSE6MSXXCM2NXHIWXRVLIZHJKMVFMJXHHZHWVVGSQRUBZNMU",
+          "trustlines": 12
+        }
+      ],
+      "deployed_sacs": 4,
+      "incomplete": false,
+      "issued_assets": 134,
+      "other_sacs": 3,
+      "others_called_in_sample": 0,
+      "sacs_called_in_sample": 1
+    },
+    {
+      "capped": false,
+      "code": "XLM",
+      "deployed": [
+        {
+          "called_in_sample": false,
+          "contract": "CBYKW3UUMBMEYQEP7QWENY7N4EM7OB2XKD5JK3MDFA7K5V5XRGOTCAKI",
+          "home_domain": "atmxrpxlm.org",
+          "issuer": "GDRSFI4D6EM6KVOLRYA23MZ6SPMXGO7P5RRMZYSCK4V4AWHSAKGPPNNQ",
+          "trustlines": 177
+        },
+        {
+          "called_in_sample": false,
+          "contract": "CBUYJS75EOGFYEN65YSSDKCYYZXAVSORIG4TP3RGAVM3GOITX7DZLULY",
+          "home_domain": "tokens.stellartokens.fun",
+          "issuer": "GBLTKB3GP3CVWVMRLWZYLQARKEUO5D5GCZPDZRZAT64SGPOFGTH52EP5",
+          "trustlines": 13
+        },
+        {
+          "called_in_sample": false,
+          "contract": "CBZ6BH35UCOCXG46KRPV53CR6OYGKCX6YFNSG62UO4PN4CCOUW6AGGCS",
+          "home_domain": "xrl.one",
+          "issuer": "GAXNSANDZEBQVN42BDGKXZXQH4RWKS4VXLPDTIC27RZANQKBA2GTINIQ",
+          "trustlines": 1
+        }
+      ],
+      "deployed_sacs": 3,
+      "incomplete": false,
+      "issued_assets": 822,
+      "other_sacs": 3,
+      "others_called_in_sample": 0,
+      "sacs_called_in_sample": 0
+    },
+    {
+      "capped": false,
+      "code": "1",
+      "deployed": [
+        {
+          "called_in_sample": true,
+          "contract": "CCPXC47O5NWN62UYPGQYBKUWX5OFX6WXSTSSPMLAOJTGGFCSDSTOVN65",
+          "home_domain": "",
+          "issuer": "GB4P3RCRXAU7PGQITWDZSMT5KX3E7MP6YWLVIXKYKOMSTHHIL3ZN2L2O",
+          "trustlines": 1
+        },
+        {
+          "called_in_sample": false,
+          "contract": "CCEECWCGFOV42FC57J2QMWT36KNUHADLFD3WQOKYFJJHPSNK2RBCBHUS",
+          "home_domain": "xrpl2.org",
+          "issuer": "GBQDCSPGWQN6ZTUOFS2LMXWWUD3UQ6IPPO22ZA7TWBIEUK5XSP5JDY34",
+          "trustlines": 1
+        },
+        {
+          "called_in_sample": false,
+          "contract": "CAYUW2P3PF7FXELSF6JZCKXOMAOXKSSFMU37IQHNIR6IFTOIESXTOB6F",
+          "home_domain": "1.com",
+          "issuer": "GDSMAL6QRTL7YEEIDS7NOYXKONO6BVTD5YZW2BNDVTSZVBGNRSD2SNU3",
+          "trustlines": 1
+        }
+      ],
+      "deployed_sacs": 3,
+      "incomplete": false,
+      "issued_assets": 35,
+      "other_sacs": 2,
+      "others_called_in_sample": 0,
+      "sacs_called_in_sample": 1
+    },
+    {
+      "capped": false,
+      "code": "AQUA",
+      "deployed": [
+        {
+          "called_in_sample": true,
+          "contract": "CAUIKL3IYGMERDRUN6YSCLWVAKIFG5Q4YJHUKM4S4NJZQIA3BAS6OJPK",
+          "home_domain": "aqua.network",
+          "issuer": "GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA",
+          "trustlines": 192312
+        },
+        {
+          "called_in_sample": false,
+          "contract": "CDZPEBMTWE2VEOERIKNIRSQ2LHHTF2FZ43GDYXDADLFV3D5XBF5D6XTS",
+          "home_domain": "qfssys.github.io",
+          "issuer": "GANJ2WWTQXBHN4ICQJEQZCOHQFGNFWUSONZ3ZLIJIEVRYJ57ELO4JDRY",
+          "trustlines": 9
+        },
+        {
+          "called_in_sample": false,
+          "contract": "CBZ44X33OFKTYQSJ424GSDB2KXIQLDYXNYAKQ4BICFI35GACQ3FYC5MX",
+          "home_domain": "xdiamond.xyz",
+          "issuer": "GA6NEOKAES3YTNPO5PEVB6FZDGXJO6ISVH3LGHNKYQKOMBTT2CY3YDV6",
+          "trustlines": 5
+        }
+      ],
+      "deployed_sacs": 3,
+      "incomplete": false,
+      "issued_assets": 103,
+      "other_sacs": 2,
+      "others_called_in_sample": 0,
+      "sacs_called_in_sample": 1
+    },
+    {
+      "capped": false,
+      "code": "EURC",
+      "deployed": [
+        {
+          "called_in_sample": true,
+          "contract": "CDTKPWPLOURQA2SGTKTUQOWRCBZEORB4BWBOMJ3D3ZTQQSGE5F6JBQLV",
+          "home_domain": "circle.com",
+          "issuer": "GDHU6WRG4IEQXM5NZ4BMPKOXHW76MZM4Y2IEMFDVXBSDP6SJY4ITNPP2",
+          "trustlines": 57505
+        },
+        {
+          "called_in_sample": false,
+          "contract": "CBVDRT5474OBUEXF5MJB3UGQ5CG7CKGCAH5M4RV5NBCDJUBZ5OXHJLOU",
+          "home_domain": "mykobo.co",
+          "issuer": "GAQRF3UGHBT6JYQZ7YSUYCIYWAF4T2SAA5237Q5LIQYJOHHFAWDXZ7NM",
+          "trustlines": 12817
+        },
+        {
+          "called_in_sample": false,
+          "contract": "CBEOWRDE3GBMF6XF5LPIST3E4FUSXW4LYTOSQPVBJXGDVNWR6IK3GIYI",
+          "home_domain": "mirrasets.com",
+          "issuer": "GAP2JFYUBSSY65FIFUN3NTUKP6MQQ52QETQEBDM25PFMQE2EEN2EEURC",
+          "trustlines": 409
+        }
+      ],
+      "deployed_sacs": 3,
+      "incomplete": false,
+      "issued_assets": 92,
+      "other_sacs": 2,
+      "others_called_in_sample": 0,
+      "sacs_called_in_sample": 1
+    },
+    {
+      "capped": false,
+      "code": "2",
+      "deployed": [
+        {
+          "called_in_sample": true,
+          "contract": "CCMMYVSP7HNN2MOWQCLPRPJ2T6TB4XP7VUF2BXRNFV6SFY5GTCLQY27P",
+          "home_domain": "",
+          "issuer": "GB4P3RCRXAU7PGQITWDZSMT5KX3E7MP6YWLVIXKYKOMSTHHIL3ZN2L2O",
+          "trustlines": 1
+        },
+        {
+          "called_in_sample": false,
+          "contract": "CB6HRNTHUZWDOUTTMLMTYGFSM3G6454MUDP5RTLTGZXT4ID4RUFWRSLT",
+          "home_domain": "xrpl2.org",
+          "issuer": "GCJPYGMSBSGQ5PG3A7JYBWVZOS64KKF4FR5ZLI2EIQAEKBCXKUD5CEBG",
+          "trustlines": 1
+        }
+      ],
+      "deployed_sacs": 2,
+      "incomplete": false,
+      "issued_assets": 13,
+      "other_sacs": 1,
+      "others_called_in_sample": 0,
+      "sacs_called_in_sample": 1
+    },
+    {
+      "capped": false,
+      "code": "BLNT",
+      "deployed": [
+        {
+          "called_in_sample": true,
+          "contract": "CCBNWP5L7ZSXA3DBWCMFAVKFVRW3ZHWO7B5J557W42O64DDZNPJP7VDS",
+          "home_domain": "blnt.trade",
+          "issuer": "GAP2ACGH3O6TRFAERGM4USJ6XWU3U2BFIK224JPV6NI3CUNEEEGTBTFB",
+          "trustlines": 218
+        },
+        {
+          "called_in_sample": false,
+          "contract": "CBZAURTT3AEFWR6DFMDA5U6RD72HYRXSPHUM3C3JRDW4LNVDQRKTRQLQ",
+          "home_domain": "",
+          "issuer": "GBRDT5KNVHGUNRK432N2HDQLXLA33KAFXSNXLUUFZOZEJF2C76HI4UZC",
+          "trustlines": 1
+        }
+      ],
+      "deployed_sacs": 2,
+      "incomplete": false,
+      "issued_assets": 2,
+      "other_sacs": 1,
+      "others_called_in_sample": 0,
+      "sacs_called_in_sample": 1
+    },
+    {
+      "capped": false,
+      "code": "PHO",
+      "deployed": [
+        {
+          "called_in_sample": true,
+          "contract": "CBZ7M5B3Y4WWBZ5XK5UZCAFOEZ23KSSZXYECYX3IXM6E2JOLQC52DK32",
+          "home_domain": "app.phoenix-hub.io",
+          "issuer": "GAX5TXB5RYJNLBUR477PEXM4X75APK2PGMTN6KEFQSESGWFXEAKFSXJO",
+          "trustlines": 915
+        },
+        {
+          "called_in_sample": false,
+          "contract": "CDTKZNSGEOFQL2U2H4AEHHYPEAJY4NVSHUP5B2TXXJLNLMT34ISXVVKT",
+          "home_domain": "lobstr.co",
+          "issuer": "GAC6USFBPTCYWUOPQYU73Z5WSSFP2IKYZEG6V2HITZRTGBO5LUA22GPM",
+          "trustlines": 74
+        }
+      ],
+      "deployed_sacs": 2,
+      "incomplete": false,
+      "issued_assets": 13,
+      "other_sacs": 1,
+      "others_called_in_sample": 0,
+      "sacs_called_in_sample": 1
+    },
+    {
+      "capped": false,
+      "code": "USDE",
+      "deployed": [
+        {
+          "called_in_sample": true,
+          "contract": "CCNOV6XVI2O5BSTA3232GIRUQULDEBV7IWGKM6QKI6II5OIIQTU24JJN",
+          "home_domain": "",
+          "issuer": "GDJ5BNU5NN6NQ54D7OX6NQTUYNBZ42CAT33QGM5BIQ2QIYADAC5ICH47",
+          "trustlines": 43
+        },
+        {
+          "called_in_sample": false,
+          "contract": "CANCIHPUY6LBPH5JH4MFBBQTFOC64C5QNWAL77YZAIX7J7X2LHXSLFCZ",
+          "home_domain": "",
+          "issuer": "GCASMKFHTQRAAMDGB4IMS3ZXI2FZR7G4XS74MVTBR5D2UADD63ALRN4U",
+          "trustlines": 1
+        }
+      ],
+      "deployed_sacs": 2,
+      "incomplete": false,
+      "issued_assets": 15,
+      "other_sacs": 1,
+      "others_called_in_sample": 0,
+      "sacs_called_in_sample": 1
+    },
+    {
+      "capped": false,
+      "code": "USDT",
+      "deployed": [
+        {
+          "called_in_sample": false,
+          "contract": "CDJW76YYM5OA2P3CXVOQ3D3KMW6DIGLU4CDA4VT5ZY37563HGKVSDQ22",
+          "home_domain": "dead.apay.io",
+          "issuer": "GCQTGZQQ5G4PTM2GL7CDIFKUBIPEC52BROAQIAPW53XBRJVN6ZJVTG6V",
+          "trustlines": 7611
+        },
+        {
+          "called_in_sample": false,
+          "contract": "CAM4MAG7CEXMSYTCHRIT37IBW23RHHKSSB7ND4J4XUWUJLM6TE3FFOTK",
+          "home_domain": "usdtstellar.com",
+          "issuer": "GBFF2HJAJNBWFMYIDXAHZOF2ALSUDWDJMHW7XWXEDUOIFZUXFCBDDDKE",
+          "trustlines": 208
+        }
+      ],
+      "deployed_sacs": 2,
+      "incomplete": false,
+      "issued_assets": 402,
+      "other_sacs": 1,
+      "others_called_in_sample": 0,
+      "sacs_called_in_sample": 0
+    },
+    {
+      "capped": false,
+      "code": "USDT0",
+      "deployed": [
+        {
+          "called_in_sample": true,
+          "contract": "CBSJZEIO5C7KC2SF3MKSNXXJSW5G3VTNBX4ATMKUI3B2MR4JKM4R26YF",
+          "home_domain": "",
+          "issuer": "GATISXX6BZ6NC7IKQBY37CJD4SOZL3CYZJWXEDG6JVIY4WBS6KXJHN6Q",
+          "trustlines": 42188
+        },
+        {
+          "called_in_sample": false,
+          "contract": "CC7KWBTOA4N7QNX6LTAXA7ZLPDR3FV3NYXGBJUFYKQWUALD7UENJBNNO",
+          "home_domain": "",
+          "issuer": "GDBDGR2U3KVHUGJ5SVALIAPT7FBPSYWD25XTF4JPHTPBKFH2SHOOHZFF",
+          "trustlines": 1
+        }
+      ],
+      "deployed_sacs": 2,
+      "incomplete": false,
+      "issued_assets": 9,
+      "other_sacs": 1,
+      "others_called_in_sample": 0,
+      "sacs_called_in_sample": 1
+    },
+    {
+      "capped": false,
+      "code": "XRF",
+      "deployed": [
+        {
+          "called_in_sample": true,
+          "contract": "CBLLEW7HD2RWATVSMLAGWM4G3WCHSHDJ25ALP4DI6LULV5TU35N2CIZA",
+          "home_domain": "reflector.network",
+          "issuer": "GCHI6I3X62ND5XUMWINNNKXS2HPYZWKFQBZZYBSMHJ4MIP2XJXSZTXRF",
+          "trustlines": 1625
+        },
+        {
+          "called_in_sample": false,
+          "contract": "CBBFEFQJU7KQJX5ZRWSPNEH6UB6CEOSOHV2Y2BZXXMY4TIHZLVSBC6SS",
+          "home_domain": "roxon.space",
+          "issuer": "GBX2PWVVBB7TXCPFPNLWJOLNPN6ANUJ7YAT4HCRAMDTPCIDGFSWV2XUV",
+          "trustlines": 2
+        }
+      ],
+      "deployed_sacs": 2,
+      "incomplete": false,
+      "issued_assets": 18,
+      "other_sacs": 1,
+      "others_called_in_sample": 0,
+      "sacs_called_in_sample": 1
+    },
+    {
+      "capped": false,
+      "code": "yUSDC",
+      "deployed": [
+        {
+          "called_in_sample": true,
+          "contract": "CDOFW7HNKLUZRLFZST4EW7V3AV4JI5IHMT6BPXXSY2IEFZ4NE5TWU2P4",
+          "home_domain": "ultracapital.xyz",
+          "issuer": "GDGTVWSM4MGS4T7Z6W4RPWOCHE2I6RDFCIFZGS3DOA63LWQTRNZNTTFF",
+          "trustlines": 34842
+        },
+        {
+          "called_in_sample": false,
+          "contract": "CCL6TYBOCU6FGU26TGEAPSI7YC4JQXHWV7HZIKJH2CDUQI52EQ5IQ67I",
+          "home_domain": "",
+          "issuer": "GBVKWXRJSITLJXO4VMQBHUKDAANOYNDJD4YQ2DUM6UABJ226DQ5LUSDC",
+          "trustlines": 608
+        }
+      ],
+      "deployed_sacs": 2,
+      "incomplete": false,
+      "issued_assets": 89,
+      "other_sacs": 1,
+      "others_called_in_sample": 0,
+      "sacs_called_in_sample": 1
+    }
+  ],
+  "sample_contracts_not_resolved": 0,
+  "sample_dates": [
+    "2026-11-25 08:45:02Z",
+    "2026-12-02 07:17:38Z"
+  ],
+  "sep41_transfer_events_whole_window": 81367,
+  "soroban_invoke_transactions": 123316,
+  "symbols": {
+    "contracts_without_readable_spec": 7,
+    "export_symbol": 101,
+    "longer_than_32_bytes": 6,
+    "longer_than_32_bytes_list": [
+      {
+        "bytes": 56,
+        "contract": "CBHMG4CNJO2CRGADUMIO3UJ45C5MTWGCBFECMR6QE2TDDCDBB3N24WMS",
+        "nft": false,
+        "symbol": "CBHMG4CNJO2CRGADUMIO3UJ45C5MTWGCBFECMR6QE2TDDCDBB3N24WMS"
+      },
+      {
+        "bytes": 56,
+        "contract": "CBIOHQFWKSYTRET3LJV4LTO3ZQWRQMQ7I2SJAZ62IZCQHDST4YO3AZP7",
+        "nft": false,
+        "symbol": "CBIOHQFWKSYTRET3LJV4LTO3ZQWRQMQ7I2SJAZ62IZCQHDST4YO3AZP7"
+      },
+      {
+        "bytes": 56,
+        "contract": "CBNVNCPEW2XXGBEGVMZQXBSODO5V2HMGPT5FFLVLT355SXJMYY53MLMA",
+        "nft": false,
+        "symbol": "CBNVNCPEW2XXGBEGVMZQXBSODO5V2HMGPT5FFLVLT355SXJMYY53MLMA"
+      },
+      {
+        "bytes": 56,
+        "contract": "CBRJTPI3327YPP57KGIZIU4Z6APBUN5F6LJ2Q3MPKCISUQJLAQFFZECZ",
+        "nft": false,
+        "symbol": "CBRJTPI3327YPP57KGIZIU4Z6APBUN5F6LJ2Q3MPKCISUQJLAQFFZECZ"
+      },
+      {
+        "bytes": 56,
+        "contract": "CDOPEENZEYPSIAXZ645L2X3XN2TVLMS3SHC6FIBVPFKMP45TBAHX3UZO",
+        "nft": false,
+        "symbol": "CDOPEENZEYPSIAXZ645L2X3XN2TVLMS3SHC6FIBVPFKMP45TBAHX3UZO"
+      },
+      {
+        "bytes": 56,
+        "contract": "CDW3GDNKLUEPPJLEUVGLJSKGYLB3YYDQBUY7NBHJILGQWNN55AYFHY3F",
+        "nft": false,
+        "symbol": "CDW3GDNKLUEPPJLEUVGLJSKGYLB3YYDQBUY7NBHJILGQWNN55AYFHY3F"
+      }
+    ],
+    "nft_like": 3,
+    "nft_like_list": [
+      {
+        "contract": "CA7XXH7AJLZD7SQDTCHZURQ2TPO5KAWTEFEA7O7QXELGPHOASKSFOSZP",
+        "symbol": "FSNFT"
+      },
+      {
+        "contract": "CARTUL5AWDZYBSN7HUUJZSKCAKCIAKM7M54Z76G6KRYCK4XPR3OHUQZ4",
+        "symbol": "SUSHI-V3-POS"
+      },
+      {
+        "contract": "CBGPDCJIHQ32G42BE7F2CIT3YW6XRN5ED6GQJHCRZSNAYH6TGMCL6X35",
+        "symbol": "AGENT"
+      }
+    ],
+    "not_printable_ascii": [],
+    "printable_ascii": 101,
+    "sac_contracts": 294,
+    "simulation_failed": 0,
+    "wasm_codes_without_readable_spec": 6,
+    "wasm_contracts": 272,
+    "without_spec_answered_symbol": 0
+  },
+  "token_contracts": 2030,
+  "transactions": 343168,
+  "transfer_events_in_sample": 373775,
+  "without_instance_asset_addresses": 2934
+}

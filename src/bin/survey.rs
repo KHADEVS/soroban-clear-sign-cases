@@ -4,7 +4,9 @@
 //! Stellar Asset Contract functions, the parameter types of the most used functions, and a few
 //! value patterns. Writes survey/results.json and survey/SUMMARY.md.
 use serde_json::{json, Value};
-use soroban_clear_sign_cases::chain::{operations, resolve, spec_section, ContractRecord};
+use soroban_clear_sign_cases::chain::{
+    ledger_transactions, operations, resolve, spec_section, ContractRecord,
+};
 use soroban_clear_sign_cases::net::{rpc, RPC};
 use soroban_clear_sign_cases::render::{network_id, MAINNET};
 use soroban_clear_sign_cases::spec::{text, type_name, Spec};
@@ -12,10 +14,9 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::fmt::Write as _;
 use std::fs;
 use stellar_xdr::{
-    FeeBumpTransactionInnerTx, HostFunction, InvokeContractArgs, Limits, MuxedAccount,
-    OperationBody, ReadXdr, ScAddress, ScSpecEntry, ScSpecTypeDef, ScVal,
-    SorobanAuthorizedFunction, SorobanAuthorizedInvocation, SorobanCredentials,
-    TransactionEnvelope,
+    FeeBumpTransactionInnerTx, HostFunction, InvokeContractArgs, MuxedAccount, OperationBody,
+    ScAddress, ScSpecEntry, ScSpecTypeDef, ScVal, SorobanAuthorizedFunction,
+    SorobanAuthorizedInvocation, SorobanCredentials, TransactionEnvelope,
 };
 
 type Key = (String, String);
@@ -147,44 +148,12 @@ fn record(env: &TransactionEnvelope, hash: &str, s: &mut Stats) {
 }
 
 fn sample_ledger(ledger: u32, s: &mut Stats) -> Result<(), String> {
-    let mut params = json!({ "startLedger": ledger, "pagination": { "limit": 200 } });
-    loop {
-        let mut tries = 0;
-        let res = loop {
-            match rpc("getTransactions", params.clone()) {
-                Ok(r) => break r,
-                Err(e) if tries < 4 => {
-                    tries += 1;
-                    eprintln!("  retry {tries}: {e}");
-                    std::thread::sleep(std::time::Duration::from_secs(2 * tries));
-                }
-                Err(e) => return Err(e),
-            }
-        };
-        let txs = res["transactions"].as_array().cloned().unwrap_or_default();
-        let mut done = txs.is_empty();
-        for t in &txs {
-            if t["ledger"].as_u64() != Some(u64::from(ledger)) {
-                done = true;
-                break;
-            }
-            s.txs += 1;
-            if t["status"] != "SUCCESS" {
-                continue;
-            }
-            if let Ok(env) = TransactionEnvelope::from_xdr_base64(
-                t["envelopeXdr"].as_str().unwrap_or_default(),
-                Limits::none(),
-            ) {
-                record(&env, t["txHash"].as_str().unwrap_or_default(), s);
-            }
-        }
-        if done || txs.len() < 200 {
-            return Ok(());
-        }
-        params = json!({ "pagination": { "cursor": res["cursor"], "limit": 200 } });
-        std::thread::sleep(std::time::Duration::from_millis(250));
+    let (total, txs) = ledger_transactions(ledger)?;
+    s.txs += total;
+    for t in &txs {
+        record(&t.env, &t.hash, s);
     }
+    Ok(())
 }
 
 /// A struct UDT whose members are named "0".."n-1": soroban-sdk's tuple struct, encoded as SCV_VEC.

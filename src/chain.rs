@@ -1,5 +1,5 @@
 //! Reading real Mainnet data: transactions from Horizon, contract instances and code from Soroban RPC.
-//! Used by the `fetch` and `survey` tools only; the cases themselves are checked offline.
+//! Used by the `fetch`, `survey` and `todos` tools only; the cases themselves are checked offline.
 use crate::net::{get_json, rpc, HORIZON};
 use crate::render::asset_contract_id;
 use crate::spec::{custom_section, text};
@@ -128,12 +128,150 @@ fn collect_val_addresses(vals: &[ScVal], out: &mut Vec<ScAddress>) {
     }
 }
 
-fn get_entries(keys: &[LedgerKey]) -> Result<Vec<(LedgerKey, LedgerEntryData)>, String> {
+/// A successful transaction as Soroban RPC returns it.
+pub struct LedgerTx {
+    pub hash: String,
+    pub env: TransactionEnvelope,
+    /// Its contract events (`ContractEvent` XDR, base64), all operations together.
+    pub events: Vec<String>,
+}
+
+/// Every transaction of one ledger from Soroban RPC: how many there were, and the successful ones.
+pub fn ledger_transactions(ledger: u32) -> Result<(u64, Vec<LedgerTx>), String> {
+    let mut params = json!({ "startLedger": ledger, "pagination": { "limit": 200 } });
+    let (mut total, mut out) = (0u64, Vec::new());
+    loop {
+        let res = rpc_retry("getTransactions", params.clone())?;
+        let txs = res["transactions"].as_array().cloned().unwrap_or_default();
+        let mut done = txs.is_empty();
+        for t in &txs {
+            if t["ledger"].as_u64() != Some(u64::from(ledger)) {
+                done = true;
+                break;
+            }
+            total += 1;
+            if t["status"] != "SUCCESS" {
+                continue;
+            }
+            if let Ok(env) = TransactionEnvelope::from_xdr_base64(
+                t["envelopeXdr"].as_str().unwrap_or_default(),
+                Limits::none(),
+            ) {
+                let events = t["events"]["contractEventsXdr"]
+                    .as_array()
+                    .into_iter()
+                    .flatten()
+                    .filter_map(|op| op.as_array())
+                    .flatten()
+                    .filter_map(|e| e.as_str().map(str::to_owned))
+                    .collect();
+                out.push(LedgerTx {
+                    hash: t["txHash"].as_str().unwrap_or_default().to_owned(),
+                    env,
+                    events,
+                });
+            }
+        }
+        if done || txs.len() < 200 {
+            return Ok((total, out));
+        }
+        params = json!({ "pagination": { "cursor": res["cursor"], "limit": 200 } });
+        std::thread::sleep(std::time::Duration::from_millis(250));
+    }
+}
+
+/// Pauses before each new try: public endpoints answer 429 under load, sometimes for minutes.
+const RETRY_PAUSES: [u64; 7] = [2, 4, 8, 16, 32, 60, 60];
+
+/// Runs `call` until it succeeds or every pause of `RETRY_PAUSES` is spent (about three minutes).
+/// Errors that the same request would meet again are returned at once.
+fn with_retries<T>(mut call: impl FnMut() -> Result<T, String>) -> Result<T, String> {
+    let mut pauses = RETRY_PAUSES.iter();
+    loop {
+        match call() {
+            Ok(r) => return Ok(r),
+            Err(e)
+                if e.contains("processing limit")
+                    || e.contains("must be within the ledger range") =>
+            {
+                return Err(e)
+            }
+            Err(e) => match pauses.next() {
+                Some(secs) => {
+                    eprintln!("  retry in {secs}s: {e}");
+                    std::thread::sleep(std::time::Duration::from_secs(*secs));
+                }
+                None => return Err(e),
+            },
+        }
+    }
+}
+
+/// An RPC call retried with a growing pause.
+pub fn rpc_retry(method: &str, params: serde_json::Value) -> Result<serde_json::Value, String> {
+    with_retries(|| rpc(method, params.clone()))
+}
+
+/// A Horizon GET retried with a growing pause.
+pub fn get_json_retry(url: &str) -> Result<serde_json::Value, String> {
+    with_retries(|| get_json(url))
+}
+
+/// Simulates a read-only call with no arguments and returns its result value.
+pub fn simulate_call(contract: &ScAddress, function: &str) -> Result<ScVal, String> {
+    use stellar_xdr::{
+        HostFunction, InvokeContractArgs, InvokeHostFunctionOp, Memo, MuxedAccount, Operation,
+        Preconditions, PublicKey, ScSymbol, SequenceNumber, Transaction, TransactionExt,
+        TransactionV1Envelope, VecM,
+    };
+    // Any existing account works as the source of a simulation; this is Circle's USDC issuer.
+    let source: AccountId = "GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN"
+        .parse()
+        .map_err(|_| "bad source account")?;
+    let PublicKey::PublicKeyTypeEd25519(key) = source.0;
+    let op = Operation {
+        source_account: None,
+        body: OperationBody::InvokeHostFunction(InvokeHostFunctionOp {
+            host_function: HostFunction::InvokeContract(InvokeContractArgs {
+                contract_address: contract.clone(),
+                function_name: ScSymbol(function.try_into().map_err(|_| "bad function name")?),
+                args: VecM::default(),
+            }),
+            auth: VecM::default(),
+        }),
+    };
+    let tx = Transaction {
+        source_account: MuxedAccount::Ed25519(key),
+        fee: 100,
+        seq_num: SequenceNumber(1),
+        cond: Preconditions::None,
+        memo: Memo::None,
+        operations: vec![op].try_into().map_err(|_| "operations")?,
+        ext: TransactionExt::V0,
+    };
+    let env = TransactionEnvelope::Tx(TransactionV1Envelope {
+        tx,
+        signatures: VecM::default(),
+    });
+    let res = rpc_retry(
+        "simulateTransaction",
+        json!({ "transaction": env.to_xdr_base64(Limits::none()).unwrap() }),
+    )?;
+    if let Some(err) = res.get("error").and_then(|e| e.as_str()) {
+        return Err(err.chars().take(200).collect());
+    }
+    let xdr = res["results"][0]["xdr"]
+        .as_str()
+        .ok_or("simulation returned no result")?;
+    ScVal::from_xdr_base64(xdr, Limits::none()).map_err(|e| e.to_string())
+}
+
+pub fn get_entries(keys: &[LedgerKey]) -> Result<Vec<(LedgerKey, LedgerEntryData)>, String> {
     let b64: Vec<String> = keys
         .iter()
         .map(|k| k.to_xdr_base64(Limits::none()).unwrap())
         .collect();
-    let res = rpc("getLedgerEntries", json!({ "keys": b64 }))?;
+    let res = rpc_retry("getLedgerEntries", json!({ "keys": b64 }))?;
     let mut out = Vec::new();
     for e in res["entries"].as_array().cloned().unwrap_or_default() {
         let key = LedgerKey::from_xdr_base64(e["key"].as_str().unwrap_or_default(), Limits::none())
@@ -146,7 +284,7 @@ fn get_entries(keys: &[LedgerKey]) -> Result<Vec<(LedgerKey, LedgerEntryData)>, 
     Ok(out)
 }
 
-fn instance_key(contract: &ScAddress) -> LedgerKey {
+pub fn instance_key(contract: &ScAddress) -> LedgerKey {
     LedgerKey::ContractData(LedgerKeyContractData {
         contract: contract.clone(),
         key: ScVal::LedgerKeyContractInstance,
