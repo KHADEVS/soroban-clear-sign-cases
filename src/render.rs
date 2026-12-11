@@ -227,6 +227,16 @@ fn asset_code(asset: &Asset) -> String {
     }
 }
 
+/// The issuer of an asset, which §5.3 wants displayed wherever the code is. The native asset
+/// has none.
+fn asset_issuer(asset: &Asset) -> Option<String> {
+    match asset {
+        Asset::Native => None,
+        Asset::CreditAlphanum4(a) => Some(a.issuer.to_string()),
+        Asset::CreditAlphanum12(a) => Some(a.issuer.to_string()),
+    }
+}
+
 /// Code and issuer of an asset, as §5.3 wants them viewable.
 fn asset_label(asset: &Asset) -> String {
     match asset {
@@ -478,10 +488,12 @@ fn argument_check<'a>(
     })
 }
 
-/// Decimals and symbol of a token, as far as the wallet could resolve them.
+/// Decimals and symbol of a token, as far as the wallet could resolve them, and the issuer
+/// when the token is the Stellar Asset Contract of an issued asset.
 struct Meta {
     decimals: Option<u32>,
     symbol: Option<String>,
+    issuer: Option<String>,
     unverified: bool,
 }
 
@@ -511,6 +523,7 @@ impl Context {
                 return Ok(Meta {
                     decimals: Some(7),
                     symbol: Some(asset_code(a)),
+                    issuer: asset_issuer(a),
                     unverified: false,
                 });
             }
@@ -519,6 +532,7 @@ impl Context {
             return Ok(Meta {
                 decimals: None,
                 symbol: None,
+                issuer: None,
                 unverified: false,
             });
         };
@@ -538,6 +552,7 @@ impl Context {
         Ok(Meta {
             decimals: m.decimals.filter(|d| *d <= 38),
             symbol,
+            issuer: None,
             unverified: m.source == "contract",
         })
     }
@@ -563,6 +578,10 @@ impl Context {
                 };
                 let unit = meta.symbol.unwrap_or_else(|| token_id.clone());
                 let mut s = format!("{} {unit}", scaled(neg, mag, decimals));
+                // §5.3: the code of an issued asset never stands without its issuer.
+                if let Some(issuer) = meta.issuer {
+                    s.push_str(&format!(" ({issuer})"));
+                }
                 if meta.unverified {
                     s.push_str(" (unverified)");
                 }

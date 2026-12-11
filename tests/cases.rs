@@ -27,6 +27,24 @@ fn every_case_still_renders_as_recorded() {
 }
 
 #[test]
+fn an_issued_asset_is_shown_with_its_issuer() {
+    // §5.3: the issuer follows the code wherever the code is displayed, in an amount too.
+    // The native asset has none.
+    let json = fs::read_to_string("cases/aquarius-swap-chained.json").unwrap();
+    let case: Case = serde_json::from_str(&json).unwrap();
+    let text = to_text(&case.run(Path::new(".")).unwrap());
+    let value = |label: &str| {
+        let line = text.lines().find(|l| l.starts_with(label)).unwrap();
+        line[label.len()..].trim().to_owned()
+    };
+    assert_eq!(value("You pay"), "1 XLM");
+    assert_eq!(
+        value("Min. received"),
+        "2.7796236 XRF (GCHI6I3X62ND5XUMWINNNKXS2HPYZWKFQBZZYBSMHJ4MIP2XJXSZTXRF)"
+    );
+}
+
+#[test]
 fn amounts_scale_exactly() {
     assert_eq!(scaled(false, 1_000_000_000, 7), "100");
     assert_eq!(scaled(false, 27_796_236, 7), "2.7796236");
