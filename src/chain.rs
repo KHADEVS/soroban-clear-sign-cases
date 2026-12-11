@@ -219,6 +219,16 @@ pub fn get_json_retry(url: &str) -> Result<serde_json::Value, String> {
 
 /// Simulates a read-only call with no arguments and returns its result value.
 pub fn simulate_call(contract: &ScAddress, function: &str) -> Result<ScVal, String> {
+    let res = simulate_raw(contract, function)?;
+    let xdr = res["results"][0]["xdr"]
+        .as_str()
+        .ok_or("simulation returned no result")?;
+    ScVal::from_xdr_base64(xdr, Limits::none()).map_err(|e| e.to_string())
+}
+
+/// Simulates a read-only call with no arguments and returns the whole answer of the RPC, which
+/// also carries the transaction data it would give the call (footprint, entries to restore).
+pub fn simulate_raw(contract: &ScAddress, function: &str) -> Result<serde_json::Value, String> {
     use stellar_xdr::{
         HostFunction, InvokeContractArgs, InvokeHostFunctionOp, Memo, MuxedAccount, Operation,
         Preconditions, PublicKey, ScSymbol, SequenceNumber, Transaction, TransactionExt,
@@ -260,10 +270,7 @@ pub fn simulate_call(contract: &ScAddress, function: &str) -> Result<ScVal, Stri
     if let Some(err) = res.get("error").and_then(|e| e.as_str()) {
         return Err(err.chars().take(200).collect());
     }
-    let xdr = res["results"][0]["xdr"]
-        .as_str()
-        .ok_or("simulation returned no result")?;
-    ScVal::from_xdr_base64(xdr, Limits::none()).map_err(|e| e.to_string())
+    Ok(res)
 }
 
 pub fn get_entries(keys: &[LedgerKey]) -> Result<Vec<(LedgerKey, LedgerEntryData)>, String> {

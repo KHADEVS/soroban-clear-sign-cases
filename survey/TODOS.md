@@ -52,7 +52,7 @@ Symbols longer than 32 bytes:
 
 ## §5.3: issued assets that reuse a code
 
-Codes of the Stellar Asset Contracts called or authorized in the sample, plus XLM, USDC, EURC, USDT, BTC, ETH, AQUA, yXLM. Trustlines count every authorization state. "Others" are the deployed Stellar Asset Contracts for the same code besides the most held one (for `XLM`, every issued asset, since the real XLM is native). They may be legitimate assets of other issuers; what matters here is that the code alone does not tell them apart. Home domains are as the issuers declare them, not verified. Only codes with at least one other are listed.
+Codes of the Stellar Asset Contracts called or authorized in the sample, plus XLM, USDC, EURC, USDT, BTC, ETH, AQUA, yXLM. Trustlines count every authorization state. A contract counts as deployed when Soroban RPC returns its instance, live or archived (`SAC-STATE.md` tells the two apart). "Others" are the deployed Stellar Asset Contracts for the same code besides the most held one (for `XLM`, every issued asset, since the real XLM is native). They may be legitimate assets of other issuers; what matters here is that the code alone does not tell them apart. Home domains are as the issuers declare them, not verified. Only codes with at least one other are listed.
 
 | Code | Issued assets | Deployed SACs | Other SACs | SACs called in the sample | Most held (issuer, domain, trustlines) |
 | --- | --- | --- | --- | --- | --- |

@@ -8,7 +8,8 @@
 //!    transactions, or a SEP-41 `transfer` event anywhere in the window (three topics; those of a
 //!    Stellar Asset Contract carry a fourth, the asset).
 //! 3. §5.3, the issuer: issued assets that reuse the code of an asset seen (and `XLM`), and how
-//!    many of them have a deployed Stellar Asset Contract.
+//!    many of them have a deployed Stellar Asset Contract (live or archived: `sacstate` tells
+//!    the two apart).
 //! 4. §3, formats: the parameter types of the Wasm functions called in the sample.
 //!
 //! The ledger sample and the tracing of the events take the longest. With `--cache <file>` the
@@ -1200,7 +1201,7 @@ fn run(s: Sample, ev: WindowEvents, window: (u64, u64), quick: bool, net: &[u8; 
             if b["nft"] == true { ", NFT-like" } else { "" }
         );
     }
-    let _ = writeln!(md, "\n## §5.3: issued assets that reuse a code\n\nCodes of the Stellar Asset Contracts called or authorized in the sample, plus {}. Trustlines count every authorization state. \"Others\" are the deployed Stellar Asset Contracts for the same code besides the most held one (for `XLM`, every issued asset, since the real XLM is native). They may be legitimate assets of other issuers; what matters here is that the code alone does not tell them apart. Home domains are as the issuers declare them, not verified. Only codes with at least one other are listed.\n\n| Code | Issued assets | Deployed SACs | Other SACs | SACs called in the sample | Most held (issuer, domain, trustlines) |\n| --- | --- | --- | --- | --- | --- |", WELL_KNOWN.join(", "));
+    let _ = writeln!(md, "\n## §5.3: issued assets that reuse a code\n\nCodes of the Stellar Asset Contracts called or authorized in the sample, plus {}. Trustlines count every authorization state. A contract counts as deployed when Soroban RPC returns its instance, live or archived (`SAC-STATE.md` tells the two apart). \"Others\" are the deployed Stellar Asset Contracts for the same code besides the most held one (for `XLM`, every issued asset, since the real XLM is native). They may be legitimate assets of other issuers; what matters here is that the code alone does not tell them apart. Home domains are as the issuers declare them, not verified. Only codes with at least one other are listed.\n\n| Code | Issued assets | Deployed SACs | Other SACs | SACs called in the sample | Most held (issuer, domain, trustlines) |\n| --- | --- | --- | --- | --- | --- |", WELL_KNOWN.join(", "));
     for r in &copy_rows {
         let top = r["deployed"]
             .as_array()

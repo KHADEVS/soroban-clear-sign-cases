@@ -1,0 +1,1123 @@
+{
+  "absent": 0,
+  "archived": 46,
+  "archived_listed_by_horizon": 0,
+  "archived_simulated_with_restoration": 46,
+  "codes": [
+    {
+      "absent": 0,
+      "archived": 12,
+      "code": "BTC",
+      "contracts": [
+        {
+          "called_in_sample": false,
+          "contract": "CDQKBG4ZEU66GA74A46OFPHRBMYLFZJVR7H35U777OE2Q2COURN6XGSM",
+          "entries_to_restore": 1,
+          "home_domain": "stellar.wisdomtree.com",
+          "horizon_lists_contract": false,
+          "issuer": "GC33QUM35DONISNWLDPALVMIKGPT3MNDU3NJVNKR7K4NG3RWTKKBUQZA",
+          "live_until_ledger": 0,
+          "state": "archived",
+          "symbol_call_simulated": "succeeds",
+          "trustlines": 31424
+        },
+        {
+          "called_in_sample": true,
+          "contract": "CAO7DDJNGMOYQPRYDY5JVZ5YEK4UQBSMGLAEWRCUOTRMDSBMGWSAATDZ",
+          "entries_to_restore": 0,
+          "home_domain": "ultracapital.xyz",
+          "horizon_lists_contract": true,
+          "issuer": "GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM",
+          "live_until_ledger": 66046408,
+          "state": "live",
+          "symbol_call_simulated": "succeeds",
+          "trustlines": 19829
+        },
+        {
+          "called_in_sample": false,
+          "contract": "CATJTQ2RWJ5VETWM7R3D43EZ55RUCOJTWV6FO4ACOKYLIRU52K3OBF6S",
+          "entries_to_restore": 1,
+          "home_domain": "dead.apay.io",
+          "horizon_lists_contract": false,
+          "issuer": "GAUTUYY2THLF7SGITDFMXJVYH3LHDSMGEAKSBU267M2K7A3W543CKUEF",
+          "live_until_ledger": 0,
+          "state": "archived",
+          "symbol_call_simulated": "succeeds",
+          "trustlines": 16988
+        },
+        {
+          "called_in_sample": false,
+          "contract": "CAIRIR3ITE2KNBWHRIAOBBZ2AHIKU5BVTKFTW5IYCOAENR4L5T2THGN6",
+          "entries_to_restore": 1,
+          "home_domain": "stellarport.io",
+          "horizon_lists_contract": false,
+          "issuer": "GBVOL67TMUQBGL4TZYNMY3ZQ5WGQYFPFD5VJRWXR72VA33VFNL225PL5",
+          "live_until_ledger": 0,
+          "state": "archived",
+          "symbol_call_simulated": "succeeds",
+          "trustlines": 16046
+        },
+        {
+          "called_in_sample": false,
+          "contract": "CBFQUEIH6Y2AMDEG5J5GBRHCQRANBOYP7M5K6YFZH4DEYSR2V4POSFQI",
+          "entries_to_restore": 1,
+          "home_domain": "naobtc.com",
+          "horizon_lists_contract": false,
+          "issuer": "GATEMHCCKCY67ZUCKTROYN24ZYT5GK4EQZ65JJLDHKHRUZI3EUEKMTCH",
+          "live_until_ledger": 0,
+          "state": "archived",
+          "symbol_call_simulated": "succeeds",
+          "trustlines": 7716
+        },
+        {
+          "called_in_sample": false,
+          "contract": "CBJ6JFEMRMSGMOT2CUH3JIKW7AOOZW3HMFNBQFEVHHCE76PWEXAQAJDB",
+          "entries_to_restore": 1,
+          "home_domain": "interstellar.exchange",
+          "horizon_lists_contract": false,
+          "issuer": "GCNSGHUCG5VMGLT5RIYYZSO7VQULQKAJ62QA33DBC5PPBSO57LFWVV6P",
+          "live_until_ledger": 0,
+          "state": "archived",
+          "symbol_call_simulated": "succeeds",
+          "trustlines": 7005
+        },
+        {
+          "called_in_sample": false,
+          "contract": "CAMAJTXJDPFZL3OB72QMTAKVOXPYHAPAPD4Q5GLYW54CGDEYA4KISSQQ",
+          "entries_to_restore": 1,
+          "home_domain": "",
+          "horizon_lists_contract": false,
+          "issuer": "GCQVEST7KIWV3KOSNDDUJKEPZLBFWKM7DUS4TCLW2VNVPCBGTDRVTEIT",
+          "live_until_ledger": 0,
+          "state": "archived",
+          "symbol_call_simulated": "succeeds",
+          "trustlines": 2298
+        },
+        {
+          "called_in_sample": false,
+          "contract": "CALPBUODB7HXQOLPAU3LIE5WHP2XHWVIDQ23AFQEQ4KBN6JNTQLBDXJ4",
+          "entries_to_restore": 1,
+          "home_domain": "jfkrise.com",
+          "horizon_lists_contract": false,
+          "issuer": "GARRC2RFPPZDYAGORMG5LVLFABYOKCDNCFIE6ROTDPPB5YCY7L67JOHN",
+          "live_until_ledger": 0,
+          "state": "archived",
+          "symbol_call_simulated": "succeeds",
+          "trustlines": 1702
+        },
+        {
+          "called_in_sample": false,
+          "contract": "CCYJ7RGTEWRHZOHJZCGDG3F7AITGT3Y44I6EPZUT4UHSUOI24KHPEUVT",
+          "entries_to_restore": 1,
+          "home_domain": "",
+          "horizon_lists_contract": false,
+          "issuer": "GDIKDAP2GRRGFNXM4RV5B73XHPKCTFA5IQ66Y7NY6GERPQRWJAYPQOEP",
+          "live_until_ledger": 0,
+          "state": "archived",
+          "symbol_call_simulated": "succeeds",
+          "trustlines": 1044
+        },
+        {
+          "called_in_sample": false,
+          "contract": "CDYERMIIAR2KFOSBLDJRWZYOPHRAFAQKOHQQ6TGNZDXEKBRLJUKIDJXG",
+          "entries_to_restore": 1,
+          "home_domain": "xlmeme.com",
+          "horizon_lists_contract": false,
+          "issuer": "GDNXBBMDVUNMSVPPDTA36SINSTB62EWNMPAWAAOP6Z45SHFLJX5WE6IJ",
+          "live_until_ledger": 0,
+          "state": "archived",
+          "symbol_call_simulated": "succeeds",
+          "trustlines": 271
+        },
+        {
+          "called_in_sample": false,
+          "contract": "CBWMCGWDWKFXVPRYFRAOZRR3PQZGI2GJMNPKFF6RY6JAFU7PVBSZVSJQ",
+          "entries_to_restore": 1,
+          "home_domain": "",
+          "horizon_lists_contract": false,
+          "issuer": "GDQ43X4TBG2SVYCR7TVDAF7LMRHHHWQ3GBDLOWWI7NYEPA3BRKN3CUS3",
+          "live_until_ledger": 0,
+          "state": "archived",
+          "symbol_call_simulated": "succeeds",
+          "trustlines": 86
+        },
+        {
+          "called_in_sample": false,
+          "contract": "CDSGIGSJOM2QLTRTWXW5GC46PHAFTKT635YB3QYY2T3VLXMHWPMUBXMJ",
+          "entries_to_restore": 1,
+          "home_domain": "binance.ceo",
+          "horizon_lists_contract": false,
+          "issuer": "GAEASV6CZ7HSZR6ANTJV3DJZ5IR3YWGELM5CBN7P7Z2VF4KWC6Z5YBII",
+          "live_until_ledger": 0,
+          "state": "archived",
+          "symbol_call_simulated": "succeeds",
+          "trustlines": 14
+        },
+        {
+          "called_in_sample": false,
+          "contract": "CBSKI7SY2AP6IIN7IBROZP2CJES67ARMHQYZWT7A7PKH67KGDK2DIRMA",
+          "entries_to_restore": 0,
+          "home_domain": "www.sodax.com",
+          "horizon_lists_contract": true,
+          "issuer": "GDYUTHY75A7WUZJQDPOP66FB32BOYGZRXHWTWO4Q6LQTANT5X3V5HNFA",
+          "live_until_ledger": 66017669,
+          "state": "live",
+          "symbol_call_simulated": "succeeds",
+          "trustlines": 11
+        },
+        {
+          "called_in_sample": false,
+          "contract": "CBJ2LDOXZS3ECDP7F6WCFAHGA3IDERMAZEGAZDPNJXY3IVUGCSYGAXQK",
+          "entries_to_restore": 1,
+          "home_domain": "xrl.one",
+          "horizon_lists_contract": false,
+          "issuer": "GALFUHLXRBCDPEP5MRH2E65OXCV4MQVQDG6VUONCDO46LOM7CBQDCB7H",
+          "live_until_ledger": 0,
+          "state": "archived",
+          "symbol_call_simulated": "succeeds",
+          "trustlines": 1
+        }
+      ],
+      "counted": 14,
+      "live": 2,
+      "most_held": "archived"
+    },
+    {
+      "absent": 0,
+      "archived": 9,
+      "code": "XRP",
+      "contracts": [
+        {
+          "called_in_sample": true,
+          "contract": "CAAV3AE3VKD2P4TY7LWTQMMJHIJ4WOCZ5ANCIJPC3NRSERKVXNHBU2W7",
+          "entries_to_restore": 0,
+          "home_domain": "fchain.io",
+          "horizon_lists_contract": true,
+          "issuer": "GBXRPL45NPHCVMFFAYZVUVFFVKSIZ362ZXFP7I2ETNQ3QKZMFLPRDTD5",
+          "live_until_ledger": 66053061,
+          "state": "live",
+          "symbol_call_simulated": "succeeds",
+          "trustlines": 57633
+        },
+        {
+          "called_in_sample": false,
+          "contract": "CBSEMU4NLPURIO37O5KNATEIHGY2BTF27PBJH46H5ESRB7MREGWNMYKJ",
+          "entries_to_restore": 1,
+          "home_domain": "interstellar.exchange",
+          "horizon_lists_contract": false,
+          "issuer": "GCNSGHUCG5VMGLT5RIYYZSO7VQULQKAJ62QA33DBC5PPBSO57LFWVV6P",
+          "live_until_ledger": 0,
+          "state": "archived",
+          "symbol_call_simulated": "succeeds",
+          "trustlines": 19818
+        },
+        {
+          "called_in_sample": false,
+          "contract": "CBPMFYWP4FFV7PQUYHXJZBXS75EHR6FXYSYEZWH2UM7AUYSKI2Z3PTCG",
+          "entries_to_restore": 0,
+          "home_domain": "stellarport.io",
+          "horizon_lists_contract": true,
+          "issuer": "GBVOL67TMUQBGL4TZYNMY3ZQ5WGQYFPFD5VJRWXR72VA33VFNL225PL5",
+          "live_until_ledger": 66290080,
+          "state": "live",
+          "symbol_call_simulated": "succeeds",
+          "trustlines": 12214
+        },
+        {
+          "called_in_sample": false,
+          "contract": "CASV7JOT7C57U3LGC4WKFG3CS2OE4NO5WOIWIGFOG76XRR3FX4L6A56U",
+          "entries_to_restore": 1,
+          "home_domain": "xrpguardian.com",
+          "horizon_lists_contract": false,
+          "issuer": "GDSUA5DXE6VA4U5NQ5MYXF2H732YPQXQFT3OU4FE4BTWLIEHWL5POXRP",
+          "live_until_ledger": 0,
+          "state": "archived",
+          "symbol_call_simulated": "succeeds",
+          "trustlines": 1005
+        },
+        {
+          "called_in_sample": false,
+          "contract": "CDP6FQTOEDMGGAMUTLVJGYFVT5TW4SWVRFUIHXTSNFF4THJSNTTNXAQT",
+          "entries_to_restore": 1,
+          "home_domain": "xlmeme.com",
+          "horizon_lists_contract": false,
+          "issuer": "GCZY6HHD62CETNCQ7FHLNLDCYA5SXAJRJSFAUPNFOSFXQYLPZTBNCTRT",
+          "live_until_ledger": 0,
+          "state": "archived",
+          "symbol_call_simulated": "succeeds",
+          "trustlines": 560
+        },
+        {
+          "called_in_sample": false,
+          "contract": "CDBXZY6JTU2X5XUSJJLBTOZ525IVE2IBXLC7RKDO45C6UVGJP6GC2RVB",
+          "entries_to_restore": 1,
+          "home_domain": "xlmeme.com",
+          "horizon_lists_contract": false,
+          "issuer": "GABZJDCKL57GEQNEK4TEV3AHBPUFS266MMLDNFU3K2IVIWZS4DPZTMMV",
+          "live_until_ledger": 0,
+          "state": "archived",
+          "symbol_call_simulated": "succeeds",
+          "trustlines": 552
+        },
+        {
+          "called_in_sample": false,
+          "contract": "CAFTKBNGCOIDZAEY7YUICTUMGL4IKQFVLDC777XPJL55DIKK55WUZJYE",
+          "entries_to_restore": 1,
+          "home_domain": "",
+          "horizon_lists_contract": false,
+          "issuer": "GCDV7U6THFNQBRQ332NAS3I3QQB2FPC6FT4YVBKIKL3Z6CQ6DOHMZQMG",
+          "live_until_ledger": 0,
+          "state": "archived",
+          "symbol_call_simulated": "succeeds",
+          "trustlines": 361
+        },
+        {
+          "called_in_sample": false,
+          "contract": "CBNBRAW4MFEZMKKOKJVW4IEQXQJDL3UGURTAPHB32YPWGY3HVKYVVHUC",
+          "entries_to_restore": 1,
+          "home_domain": "xlmeme.com",
+          "horizon_lists_contract": false,
+          "issuer": "GD746XJNFLT7BKM45VT2UJ22KEYERF4KEPYRSPBJQYSAENWYL54BBB57",
+          "live_until_ledger": 0,
+          "state": "archived",
+          "symbol_call_simulated": "succeeds",
+          "trustlines": 223
+        },
+        {
+          "called_in_sample": false,
+          "contract": "CCG7UECFN2ULKXZKFTQJW33AMXYBIKAAAEZI64UTYTCKZIPT3FHEZ5EF",
+          "entries_to_restore": 0,
+          "home_domain": "alphabetfinal.com",
+          "horizon_lists_contract": true,
+          "issuer": "GCFRABOUXYJUDTB5P7FLELYOAM6WPEEAR5W4QY23KRU6YSSHYAQRXXLM",
+          "live_until_ledger": 65974003,
+          "state": "live",
+          "symbol_call_simulated": "succeeds",
+          "trustlines": 84
+        },
+        {
+          "called_in_sample": false,
+          "contract": "CDL3HMATJII5EQURTHGZG5RAYMZP7Z7OWBLSOZO73FB5OXK6FVNMJYC6",
+          "entries_to_restore": 1,
+          "home_domain": "xrpl2.xmint.io",
+          "horizon_lists_contract": false,
+          "issuer": "GCHNUIEZ2TM6RQDQ7NMGCP262B457O5PCKCJ73FHW7MWWZQLROJ62PZO",
+          "live_until_ledger": 0,
+          "state": "archived",
+          "symbol_call_simulated": "succeeds",
+          "trustlines": 81
+        },
+        {
+          "called_in_sample": false,
+          "contract": "CAZ7X75ZXOOGBFKRGRKBGDY3ZCUU5AZHELX2ODMQM75VHVB63RDR4RMD",
+          "entries_to_restore": 1,
+          "home_domain": "tokens.stellartokens.fun",
+          "horizon_lists_contract": false,
+          "issuer": "GDWKLC656CKXAYLSNBAR4B4GCTXA5BHOK45KR45GURV3PLCAHKAPOKDF",
+          "live_until_ledger": 0,
+          "state": "archived",
+          "symbol_call_simulated": "succeeds",
+          "trustlines": 19
+        },
+        {
+          "called_in_sample": false,
+          "contract": "CCGTL3WJT4OLEPFUMZ4JKSJIONZQUZ4GRV3BKOQWBHZZOBM3B7T7FG2T",
+          "entries_to_restore": 1,
+          "home_domain": "stellarlaunch.zone",
+          "horizon_lists_contract": false,
+          "issuer": "GAARPXLXC3VIQUID5TGY247LSCLWX24L2HYRWVLIIL6HX6RHLXCADVK5",
+          "live_until_ledger": 0,
+          "state": "archived",
+          "symbol_call_simulated": "succeeds",
+          "trustlines": 1
+        },
+        {
+          "called_in_sample": false,
+          "contract": "CDTFWRWSQTOR2U6GCCGQFIXALROG5QLEQN3FR2PQGF4JX6AB277KVIA5",
+          "entries_to_restore": 0,
+          "home_domain": "www.sodax.com",
+          "horizon_lists_contract": true,
+          "issuer": "GDYUTHY75A7WUZJQDPOP66FB32BOYGZRXHWTWO4Q6LQTANT5X3V5HNFA",
+          "live_until_ledger": 66017948,
+          "state": "live",
+          "symbol_call_simulated": "succeeds",
+          "trustlines": 1
+        }
+      ],
+      "counted": 13,
+      "live": 4,
+      "most_held": "live"
+    },
+    {
+      "absent": 0,
+      "archived": 5,
+      "code": "ETH",
+      "contracts": [
+        {
+          "called_in_sample": false,
+          "contract": "CCZPGEJGSZVF7X5IVNR3KCEFNBJBZSOMH2MV5TXBWE7UXQSTZWDHJC7Y",
+          "entries_to_restore": 1,
+          "home_domain": "stellar.wisdomtree.com",
+          "horizon_lists_contract": false,
+          "issuer": "GDJLBEEVGEPB42TCSEF4VYHSLQZJGZ6EUMXNOANI4G2XMTJCDBHF6P4Z",
+          "live_until_ledger": 0,
+          "state": "archived",
+          "symbol_call_simulated": "succeeds",
+          "trustlines": 30792
+        },
+        {
+          "called_in_sample": true,
+          "contract": "CBH4M45TQBLDPXOK6L7VYKMEJWFITBOL64BN3WDAIIDT4LNUTWTTOCKF",
+          "entries_to_restore": 0,
+          "home_domain": "ultracapital.xyz",
+          "horizon_lists_contract": true,
+          "issuer": "GBFXOHVAS43OIWNIO7XLRJAHT3BICFEIKOJLZVXNT572MISM4CMGSOCC",
+          "live_until_ledger": 66059388,
+          "state": "live",
+          "symbol_call_simulated": "succeeds",
+          "trustlines": 16262
+        },
+        {
+          "called_in_sample": false,
+          "contract": "CDZNTXPXR2I7VFDBYBADK2DE2SSGQ3DTXT5MJDCTYUMNVFK3CWG5NVC7",
+          "entries_to_restore": 1,
+          "home_domain": "stellarport.io",
+          "horizon_lists_contract": false,
+          "issuer": "GBVOL67TMUQBGL4TZYNMY3ZQ5WGQYFPFD5VJRWXR72VA33VFNL225PL5",
+          "live_until_ledger": 0,
+          "state": "archived",
+          "symbol_call_simulated": "succeeds",
+          "trustlines": 15733
+        },
+        {
+          "called_in_sample": false,
+          "contract": "CDWQGSBSC2ZPUVW7MG2JCYGRJZLAC5WXGDTXKALLF45VFKDZHQHQXNZG",
+          "entries_to_restore": 1,
+          "home_domain": "dead.apay.io",
+          "horizon_lists_contract": false,
+          "issuer": "GBDEVU63Y6NTHJQQZIKVTC23NWLQVP3WJ2RI2OTSJTNYOIGICST6DUXR",
+          "live_until_ledger": 0,
+          "state": "archived",
+          "symbol_call_simulated": "succeeds",
+          "trustlines": 10758
+        },
+        {
+          "called_in_sample": false,
+          "contract": "CDWPCST5WTLPMOICA4DG36TRGWWV2RACU4G6T7Q7W5BA3KVY2FGEOHYZ",
+          "entries_to_restore": 1,
+          "home_domain": "ethereum.org.im",
+          "horizon_lists_contract": false,
+          "issuer": "GAKWZ7YPH6IYBLHLKDAFQJ37JSW6X56SY5VUGB6E5IK6M567OILC666O",
+          "live_until_ledger": 0,
+          "state": "archived",
+          "symbol_call_simulated": "succeeds",
+          "trustlines": 17
+        },
+        {
+          "called_in_sample": false,
+          "contract": "CCC6TZWLAHZT2NRVEEOZRPVLUKWVJVKZ3TM347DCCO2QBWNAA5MHROSJ",
+          "entries_to_restore": 0,
+          "home_domain": "www.sodax.com",
+          "horizon_lists_contract": true,
+          "issuer": "GDYUTHY75A7WUZJQDPOP66FB32BOYGZRXHWTWO4Q6LQTANT5X3V5HNFA",
+          "live_until_ledger": 66017665,
+          "state": "live",
+          "symbol_call_simulated": "succeeds",
+          "trustlines": 9
+        },
+        {
+          "called_in_sample": false,
+          "contract": "CA4PJPAP3YJ3BX3VHRTP2STCK5V7U3TTVW7PUKXB4YG7FXJAWZWNWSGG",
+          "entries_to_restore": 1,
+          "home_domain": "binance.ceo",
+          "horizon_lists_contract": false,
+          "issuer": "GAEASV6CZ7HSZR6ANTJV3DJZ5IR3YWGELM5CBN7P7Z2VF4KWC6Z5YBII",
+          "live_until_ledger": 0,
+          "state": "archived",
+          "symbol_call_simulated": "succeeds",
+          "trustlines": 7
+        }
+      ],
+      "counted": 7,
+      "live": 2,
+      "most_held": "archived"
+    },
+    {
+      "absent": 0,
+      "archived": 3,
+      "code": "USDC",
+      "contracts": [
+        {
+          "called_in_sample": true,
+          "contract": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+          "entries_to_restore": 0,
+          "home_domain": "circle.com",
+          "horizon_lists_contract": true,
+          "issuer": "GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+          "live_until_ledger": 69045003,
+          "state": "live",
+          "symbol_call_simulated": "succeeds",
+          "trustlines": 2607687
+        },
+        {
+          "called_in_sample": false,
+          "contract": "CDTSZ2VWVPLNCTHVFK7Y2KKOYDH32NAZ5KMPZIMP3BJ2WBAVPH6SWECE",
+          "entries_to_restore": 0,
+          "home_domain": "mirrasets.com",
+          "horizon_lists_contract": true,
+          "issuer": "GCBYVQH3RZ4JDVFMNWETE3J6U3AW6NNGTIWNVJHNQIIEGQR4K7PLUSDC",
+          "live_until_ledger": 66924042,
+          "state": "live",
+          "symbol_call_simulated": "succeeds",
+          "trustlines": 124
+        },
+        {
+          "called_in_sample": false,
+          "contract": "CD4PFKTXD4I74B6BMC5W5OUIONLO2XSQ3CBULNLEK7FF4DGQ5UA6WUQG",
+          "entries_to_restore": 1,
+          "home_domain": "usdctoken.pages.dev",
+          "horizon_lists_contract": false,
+          "issuer": "GBA5NQTBJRIBS3B32WCKP5IZLDRPKI2G2FUJQ564VRZ2A4GB54ZNRPVP",
+          "live_until_ledger": 0,
+          "state": "archived",
+          "symbol_call_simulated": "succeeds",
+          "trustlines": 31
+        },
+        {
+          "called_in_sample": false,
+          "contract": "CB3PFGUNKK7DQN45SWUIN6LNVD7A4ZKDATALYG6KUOEYVK34S7AICN6U",
+          "entries_to_restore": 0,
+          "home_domain": "",
+          "horizon_lists_contract": true,
+          "issuer": "GAHKEAKBDDC467S3PFXPROVU6SBPQXDEWLUUTCPIIGD5MIO3KRRWS5HV",
+          "live_until_ledger": 66434006,
+          "state": "live",
+          "symbol_call_simulated": "succeeds",
+          "trustlines": 1
+        },
+        {
+          "called_in_sample": false,
+          "contract": "CBILHVZNONBETC6HCU2VPV2ZP3ROEYZ6UIL2KZIHABXMPX7PKP7FFDL5",
+          "entries_to_restore": 1,
+          "home_domain": "",
+          "horizon_lists_contract": false,
+          "issuer": "GCKDJZ72K3D5RG3OTWGKVG57AXFJRRGG6CWVHV4XFY4IS252DEMEPGVS",
+          "live_until_ledger": 0,
+          "state": "archived",
+          "symbol_call_simulated": "succeeds",
+          "trustlines": 1
+        },
+        {
+          "called_in_sample": false,
+          "contract": "CBJMFC4EKQRQ6ZDNGZR4OA4GZO6EKSDMYBG6DBKSALPRQAK47HUOKV3V",
+          "entries_to_restore": 1,
+          "home_domain": "centre.io",
+          "horizon_lists_contract": false,
+          "issuer": "GDBJM6JLXLYALQEWGN2L46B3U5MFFEF32OXEKVWLGRNKTZXLZHHJI2BN",
+          "live_until_ledger": 0,
+          "state": "archived",
+          "symbol_call_simulated": "succeeds",
+          "trustlines": 1
+        },
+        {
+          "called_in_sample": false,
+          "contract": "CCWYREBFSJS4SMWQTHK2ZQDF6JPHAYT6SHLTMQT5BG3MCRDLRJTRAM2O",
+          "entries_to_restore": 0,
+          "home_domain": "cremetx.store",
+          "horizon_lists_contract": true,
+          "issuer": "GDC7X2KA2YOC6MDK4RDSOLF5XLMLHKXS2PHATVOUWC2UWQH7C3FBDRZN",
+          "live_until_ledger": 67538720,
+          "state": "live",
+          "symbol_call_simulated": "succeeds",
+          "trustlines": 1
+        }
+      ],
+      "counted": 7,
+      "live": 4,
+      "most_held": "live"
+    },
+    {
+      "absent": 0,
+      "archived": 2,
+      "code": "PYUSD",
+      "contracts": [
+        {
+          "called_in_sample": true,
+          "contract": "CCCRWH6Q3FNP3I2I57BDLM5AFAT7O6OF6GKQOC6SSJNDAVRZ57SPHGU2",
+          "entries_to_restore": 0,
+          "home_domain": "token-metadata.paxos.com",
+          "horizon_lists_contract": true,
+          "issuer": "GDQE7IXJ4HUHV6RQHIUPRJSEZE4DRS5WY577O2FY6YQ5LVWZ7JZTU2V5",
+          "live_until_ledger": 68504845,
+          "state": "live",
+          "symbol_call_simulated": "succeeds",
+          "trustlines": 11696
+        },
+        {
+          "called_in_sample": false,
+          "contract": "CC43KU3JWTBN7LY2RIK36LTYVNLFXSIYQ6RYVZJJOHZFK25ZMXASRWYF",
+          "entries_to_restore": 1,
+          "home_domain": "",
+          "horizon_lists_contract": false,
+          "issuer": "GAXNIT545DIIDBMLF55F2NOUQY5MEKSD3UWOIUY67CMDQZTRC4UWPUSD",
+          "live_until_ledger": 0,
+          "state": "archived",
+          "symbol_call_simulated": "succeeds",
+          "trustlines": 686
+        },
+        {
+          "called_in_sample": false,
+          "contract": "CALVPANPQX4NWGNNLHYH6CB2TGE6ZGLWEDJUY7NT73HWGAVQTWX4WBRZ",
+          "entries_to_restore": 1,
+          "home_domain": "paypal.com",
+          "horizon_lists_contract": false,
+          "issuer": "GAZZUOGK4X27KHSYQX2B3NFOPNO7K6NFPX5ND3S6KLP2ZSPMPA4CG5PY",
+          "live_until_ledger": 0,
+          "state": "archived",
+          "symbol_call_simulated": "succeeds",
+          "trustlines": 118
+        },
+        {
+          "called_in_sample": false,
+          "contract": "CAJZ36VD26EHWA5WSO7QFVVCK2H6NWWN7CJSZVOQP2NIMTC6W77NEJZQ",
+          "entries_to_restore": 0,
+          "home_domain": "stellar-tokens.org",
+          "horizon_lists_contract": true,
+          "issuer": "GAHXL2PXFYUT7S2HO5QPJQ4DEAA7H4D3WVQGKCJEIA3TVW3ERNPQPFCF",
+          "live_until_ledger": 66873606,
+          "state": "live",
+          "symbol_call_simulated": "succeeds",
+          "trustlines": 10
+        }
+      ],
+      "counted": 4,
+      "live": 2,
+      "most_held": "live"
+    },
+    {
+      "absent": 0,
+      "archived": 2,
+      "code": "XAU",
+      "contracts": [
+        {
+          "called_in_sample": true,
+          "contract": "CC5UXAGZOU27OQBKBYTQMES3NVO6EV6FCMWSNPPHAPIS6S24ENM3C24A",
+          "entries_to_restore": 0,
+          "home_domain": "xau.cl",
+          "horizon_lists_contract": true,
+          "issuer": "GBCB4WO6J4ET55RWK2SVX76LUQ4PQ7TCDHG2YFILQML7D6XR3HACLXAU",
+          "live_until_ledger": 66050916,
+          "state": "live",
+          "symbol_call_simulated": "succeeds",
+          "trustlines": 924
+        },
+        {
+          "called_in_sample": false,
+          "contract": "CCWX7MKO6MPE4DHUJ2GFOSZ5RFYC6H2VC4POQ33QWXVBIRUDMMG4MB7C",
+          "entries_to_restore": 0,
+          "home_domain": "metals.bid",
+          "horizon_lists_contract": true,
+          "issuer": "GAWRG476YFFKLPDTJOPOLSS5BXPCQ7ONVQKGCEYCCD3NXYUKDTB5METL",
+          "live_until_ledger": 66873613,
+          "state": "live",
+          "symbol_call_simulated": "succeeds",
+          "trustlines": 101
+        },
+        {
+          "called_in_sample": false,
+          "contract": "CCNPQ7RQA5SNNJ52JDXRRF5E6BDKWOQG6R335IQ7OKSGMFVHT3VT2SE7",
+          "entries_to_restore": 1,
+          "home_domain": "ledgerscan.xai.trading",
+          "horizon_lists_contract": false,
+          "issuer": "GC4OCRZ6K55SLY4MU626XEEERNSYOQU6HQ3RZ5DYCFBMJOUUQNXII5OO",
+          "live_until_ledger": 0,
+          "state": "archived",
+          "symbol_call_simulated": "succeeds",
+          "trustlines": 15
+        },
+        {
+          "called_in_sample": false,
+          "contract": "CAIYEZR66IEOQZ2T7JYMNMJBDU7JZTBGOKXZCWPMKGRLVHPXEWZS4GRT",
+          "entries_to_restore": 1,
+          "home_domain": "tokens.stellartokens.fun",
+          "horizon_lists_contract": false,
+          "issuer": "GABCHLXOOSE6MSXXCM2NXHIWXRVLIZHJKMVFMJXHHZHWVVGSQRUBZNMU",
+          "live_until_ledger": 0,
+          "state": "archived",
+          "symbol_call_simulated": "succeeds",
+          "trustlines": 12
+        }
+      ],
+      "counted": 4,
+      "live": 2,
+      "most_held": "live"
+    },
+    {
+      "absent": 0,
+      "archived": 2,
+      "code": "XLM",
+      "contracts": [
+        {
+          "called_in_sample": false,
+          "contract": "CBYKW3UUMBMEYQEP7QWENY7N4EM7OB2XKD5JK3MDFA7K5V5XRGOTCAKI",
+          "entries_to_restore": 0,
+          "home_domain": "atmxrpxlm.org",
+          "horizon_lists_contract": true,
+          "issuer": "GDRSFI4D6EM6KVOLRYA23MZ6SPMXGO7P5RRMZYSCK4V4AWHSAKGPPNNQ",
+          "live_until_ledger": 66873619,
+          "state": "live",
+          "symbol_call_simulated": "succeeds",
+          "trustlines": 177
+        },
+        {
+          "called_in_sample": false,
+          "contract": "CBUYJS75EOGFYEN65YSSDKCYYZXAVSORIG4TP3RGAVM3GOITX7DZLULY",
+          "entries_to_restore": 1,
+          "home_domain": "tokens.stellartokens.fun",
+          "horizon_lists_contract": false,
+          "issuer": "GBLTKB3GP3CVWVMRLWZYLQARKEUO5D5GCZPDZRZAT64SGPOFGTH52EP5",
+          "live_until_ledger": 0,
+          "state": "archived",
+          "symbol_call_simulated": "succeeds",
+          "trustlines": 13
+        },
+        {
+          "called_in_sample": false,
+          "contract": "CBZ6BH35UCOCXG46KRPV53CR6OYGKCX6YFNSG62UO4PN4CCOUW6AGGCS",
+          "entries_to_restore": 1,
+          "home_domain": "xrl.one",
+          "horizon_lists_contract": false,
+          "issuer": "GAXNSANDZEBQVN42BDGKXZXQH4RWKS4VXLPDTIC27RZANQKBA2GTINIQ",
+          "live_until_ledger": 0,
+          "state": "archived",
+          "symbol_call_simulated": "succeeds",
+          "trustlines": 1
+        }
+      ],
+      "counted": 3,
+      "live": 1,
+      "most_held": "live"
+    },
+    {
+      "absent": 0,
+      "archived": 2,
+      "code": "1",
+      "contracts": [
+        {
+          "called_in_sample": true,
+          "contract": "CCPXC47O5NWN62UYPGQYBKUWX5OFX6WXSTSSPMLAOJTGGFCSDSTOVN65",
+          "entries_to_restore": 0,
+          "home_domain": "",
+          "horizon_lists_contract": true,
+          "issuer": "GB4P3RCRXAU7PGQITWDZSMT5KX3E7MP6YWLVIXKYKOMSTHHIL3ZN2L2O",
+          "live_until_ledger": 66047754,
+          "state": "live",
+          "symbol_call_simulated": "succeeds",
+          "trustlines": 1
+        },
+        {
+          "called_in_sample": false,
+          "contract": "CCEECWCGFOV42FC57J2QMWT36KNUHADLFD3WQOKYFJJHPSNK2RBCBHUS",
+          "entries_to_restore": 1,
+          "home_domain": "xrpl2.org",
+          "horizon_lists_contract": false,
+          "issuer": "GBQDCSPGWQN6ZTUOFS2LMXWWUD3UQ6IPPO22ZA7TWBIEUK5XSP5JDY34",
+          "live_until_ledger": 0,
+          "state": "archived",
+          "symbol_call_simulated": "succeeds",
+          "trustlines": 1
+        },
+        {
+          "called_in_sample": false,
+          "contract": "CAYUW2P3PF7FXELSF6JZCKXOMAOXKSSFMU37IQHNIR6IFTOIESXTOB6F",
+          "entries_to_restore": 1,
+          "home_domain": "1.com",
+          "horizon_lists_contract": false,
+          "issuer": "GDSMAL6QRTL7YEEIDS7NOYXKONO6BVTD5YZW2BNDVTSZVBGNRSD2SNU3",
+          "live_until_ledger": 0,
+          "state": "archived",
+          "symbol_call_simulated": "succeeds",
+          "trustlines": 1
+        }
+      ],
+      "counted": 3,
+      "live": 1,
+      "most_held": "live"
+    },
+    {
+      "absent": 0,
+      "archived": 2,
+      "code": "AQUA",
+      "contracts": [
+        {
+          "called_in_sample": true,
+          "contract": "CAUIKL3IYGMERDRUN6YSCLWVAKIFG5Q4YJHUKM4S4NJZQIA3BAS6OJPK",
+          "entries_to_restore": 0,
+          "home_domain": "aqua.network",
+          "horizon_lists_contract": true,
+          "issuer": "GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA",
+          "live_until_ledger": 68102414,
+          "state": "live",
+          "symbol_call_simulated": "succeeds",
+          "trustlines": 192312
+        },
+        {
+          "called_in_sample": false,
+          "contract": "CDZPEBMTWE2VEOERIKNIRSQ2LHHTF2FZ43GDYXDADLFV3D5XBF5D6XTS",
+          "entries_to_restore": 1,
+          "home_domain": "qfssys.github.io",
+          "horizon_lists_contract": false,
+          "issuer": "GANJ2WWTQXBHN4ICQJEQZCOHQFGNFWUSONZ3ZLIJIEVRYJ57ELO4JDRY",
+          "live_until_ledger": 0,
+          "state": "archived",
+          "symbol_call_simulated": "succeeds",
+          "trustlines": 9
+        },
+        {
+          "called_in_sample": false,
+          "contract": "CBZ44X33OFKTYQSJ424GSDB2KXIQLDYXNYAKQ4BICFI35GACQ3FYC5MX",
+          "entries_to_restore": 1,
+          "home_domain": "xdiamond.xyz",
+          "horizon_lists_contract": false,
+          "issuer": "GA6NEOKAES3YTNPO5PEVB6FZDGXJO6ISVH3LGHNKYQKOMBTT2CY3YDV6",
+          "live_until_ledger": 0,
+          "state": "archived",
+          "symbol_call_simulated": "succeeds",
+          "trustlines": 5
+        }
+      ],
+      "counted": 3,
+      "live": 1,
+      "most_held": "live"
+    },
+    {
+      "absent": 0,
+      "archived": 0,
+      "code": "EURC",
+      "contracts": [
+        {
+          "called_in_sample": true,
+          "contract": "CDTKPWPLOURQA2SGTKTUQOWRCBZEORB4BWBOMJ3D3ZTQQSGE5F6JBQLV",
+          "entries_to_restore": 0,
+          "home_domain": "circle.com",
+          "horizon_lists_contract": true,
+          "issuer": "GDHU6WRG4IEQXM5NZ4BMPKOXHW76MZM4Y2IEMFDVXBSDP6SJY4ITNPP2",
+          "live_until_ledger": 68213789,
+          "state": "live",
+          "symbol_call_simulated": "succeeds",
+          "trustlines": 57505
+        },
+        {
+          "called_in_sample": false,
+          "contract": "CBVDRT5474OBUEXF5MJB3UGQ5CG7CKGCAH5M4RV5NBCDJUBZ5OXHJLOU",
+          "entries_to_restore": 0,
+          "home_domain": "mykobo.co",
+          "horizon_lists_contract": true,
+          "issuer": "GAQRF3UGHBT6JYQZ7YSUYCIYWAF4T2SAA5237Q5LIQYJOHHFAWDXZ7NM",
+          "live_until_ledger": 66049655,
+          "state": "live",
+          "symbol_call_simulated": "succeeds",
+          "trustlines": 12817
+        },
+        {
+          "called_in_sample": false,
+          "contract": "CBEOWRDE3GBMF6XF5LPIST3E4FUSXW4LYTOSQPVBJXGDVNWR6IK3GIYI",
+          "entries_to_restore": 0,
+          "home_domain": "mirrasets.com",
+          "horizon_lists_contract": true,
+          "issuer": "GAP2JFYUBSSY65FIFUN3NTUKP6MQQ52QETQEBDM25PFMQE2EEN2EEURC",
+          "live_until_ledger": 67754622,
+          "state": "live",
+          "symbol_call_simulated": "succeeds",
+          "trustlines": 409
+        }
+      ],
+      "counted": 3,
+      "live": 3,
+      "most_held": "live"
+    },
+    {
+      "absent": 0,
+      "archived": 1,
+      "code": "2",
+      "contracts": [
+        {
+          "called_in_sample": true,
+          "contract": "CCMMYVSP7HNN2MOWQCLPRPJ2T6TB4XP7VUF2BXRNFV6SFY5GTCLQY27P",
+          "entries_to_restore": 0,
+          "home_domain": "",
+          "horizon_lists_contract": true,
+          "issuer": "GB4P3RCRXAU7PGQITWDZSMT5KX3E7MP6YWLVIXKYKOMSTHHIL3ZN2L2O",
+          "live_until_ledger": 66054990,
+          "state": "live",
+          "symbol_call_simulated": "succeeds",
+          "trustlines": 1
+        },
+        {
+          "called_in_sample": false,
+          "contract": "CB6HRNTHUZWDOUTTMLMTYGFSM3G6454MUDP5RTLTGZXT4ID4RUFWRSLT",
+          "entries_to_restore": 1,
+          "home_domain": "xrpl2.org",
+          "horizon_lists_contract": false,
+          "issuer": "GCJPYGMSBSGQ5PG3A7JYBWVZOS64KKF4FR5ZLI2EIQAEKBCXKUD5CEBG",
+          "live_until_ledger": 0,
+          "state": "archived",
+          "symbol_call_simulated": "succeeds",
+          "trustlines": 1
+        }
+      ],
+      "counted": 2,
+      "live": 1,
+      "most_held": "live"
+    },
+    {
+      "absent": 0,
+      "archived": 0,
+      "code": "BLNT",
+      "contracts": [
+        {
+          "called_in_sample": true,
+          "contract": "CCBNWP5L7ZSXA3DBWCMFAVKFVRW3ZHWO7B5J557W42O64DDZNPJP7VDS",
+          "entries_to_restore": 0,
+          "home_domain": "blnt.trade",
+          "horizon_lists_contract": true,
+          "issuer": "GAP2ACGH3O6TRFAERGM4USJ6XWU3U2BFIK224JPV6NI3CUNEEEGTBTFB",
+          "live_until_ledger": 67207311,
+          "state": "live",
+          "symbol_call_simulated": "succeeds",
+          "trustlines": 218
+        },
+        {
+          "called_in_sample": false,
+          "contract": "CBZAURTT3AEFWR6DFMDA5U6RD72HYRXSPHUM3C3JRDW4LNVDQRKTRQLQ",
+          "entries_to_restore": 0,
+          "home_domain": "",
+          "horizon_lists_contract": true,
+          "issuer": "GBRDT5KNVHGUNRK432N2HDQLXLA33KAFXSNXLUUFZOZEJF2C76HI4UZC",
+          "live_until_ledger": 67201717,
+          "state": "live",
+          "symbol_call_simulated": "succeeds",
+          "trustlines": 1
+        }
+      ],
+      "counted": 2,
+      "live": 2,
+      "most_held": "live"
+    },
+    {
+      "absent": 0,
+      "archived": 1,
+      "code": "PHO",
+      "contracts": [
+        {
+          "called_in_sample": true,
+          "contract": "CBZ7M5B3Y4WWBZ5XK5UZCAFOEZ23KSSZXYECYX3IXM6E2JOLQC52DK32",
+          "entries_to_restore": 0,
+          "home_domain": "app.phoenix-hub.io",
+          "horizon_lists_contract": true,
+          "issuer": "GAX5TXB5RYJNLBUR477PEXM4X75APK2PGMTN6KEFQSESGWFXEAKFSXJO",
+          "live_until_ledger": 66056468,
+          "state": "live",
+          "symbol_call_simulated": "succeeds",
+          "trustlines": 915
+        },
+        {
+          "called_in_sample": false,
+          "contract": "CDTKZNSGEOFQL2U2H4AEHHYPEAJY4NVSHUP5B2TXXJLNLMT34ISXVVKT",
+          "entries_to_restore": 1,
+          "home_domain": "lobstr.co",
+          "horizon_lists_contract": false,
+          "issuer": "GAC6USFBPTCYWUOPQYU73Z5WSSFP2IKYZEG6V2HITZRTGBO5LUA22GPM",
+          "live_until_ledger": 0,
+          "state": "archived",
+          "symbol_call_simulated": "succeeds",
+          "trustlines": 74
+        }
+      ],
+      "counted": 2,
+      "live": 1,
+      "most_held": "live"
+    },
+    {
+      "absent": 0,
+      "archived": 0,
+      "code": "USDE",
+      "contracts": [
+        {
+          "called_in_sample": true,
+          "contract": "CCNOV6XVI2O5BSTA3232GIRUQULDEBV7IWGKM6QKI6II5OIIQTU24JJN",
+          "entries_to_restore": 0,
+          "home_domain": "",
+          "horizon_lists_contract": true,
+          "issuer": "GDJ5BNU5NN6NQ54D7OX6NQTUYNBZ42CAT33QGM5BIQ2QIYADAC5ICH47",
+          "live_until_ledger": 68504792,
+          "state": "live",
+          "symbol_call_simulated": "succeeds",
+          "trustlines": 43
+        },
+        {
+          "called_in_sample": false,
+          "contract": "CANCIHPUY6LBPH5JH4MFBBQTFOC64C5QNWAL77YZAIX7J7X2LHXSLFCZ",
+          "entries_to_restore": 0,
+          "home_domain": "",
+          "horizon_lists_contract": true,
+          "issuer": "GCASMKFHTQRAAMDGB4IMS3ZXI2FZR7G4XS74MVTBR5D2UADD63ALRN4U",
+          "live_until_ledger": 66174206,
+          "state": "live",
+          "symbol_call_simulated": "succeeds",
+          "trustlines": 1
+        }
+      ],
+      "counted": 2,
+      "live": 2,
+      "most_held": "live"
+    },
+    {
+      "absent": 0,
+      "archived": 2,
+      "code": "USDT",
+      "contracts": [
+        {
+          "called_in_sample": false,
+          "contract": "CDJW76YYM5OA2P3CXVOQ3D3KMW6DIGLU4CDA4VT5ZY37563HGKVSDQ22",
+          "entries_to_restore": 1,
+          "home_domain": "dead.apay.io",
+          "horizon_lists_contract": false,
+          "issuer": "GCQTGZQQ5G4PTM2GL7CDIFKUBIPEC52BROAQIAPW53XBRJVN6ZJVTG6V",
+          "live_until_ledger": 0,
+          "state": "archived",
+          "symbol_call_simulated": "succeeds",
+          "trustlines": 7611
+        },
+        {
+          "called_in_sample": false,
+          "contract": "CAM4MAG7CEXMSYTCHRIT37IBW23RHHKSSB7ND4J4XUWUJLM6TE3FFOTK",
+          "entries_to_restore": 1,
+          "home_domain": "usdtstellar.com",
+          "horizon_lists_contract": false,
+          "issuer": "GBFF2HJAJNBWFMYIDXAHZOF2ALSUDWDJMHW7XWXEDUOIFZUXFCBDDDKE",
+          "live_until_ledger": 0,
+          "state": "archived",
+          "symbol_call_simulated": "succeeds",
+          "trustlines": 208
+        }
+      ],
+      "counted": 2,
+      "live": 0,
+      "most_held": "archived"
+    },
+    {
+      "absent": 0,
+      "archived": 1,
+      "code": "USDT0",
+      "contracts": [
+        {
+          "called_in_sample": true,
+          "contract": "CBSJZEIO5C7KC2SF3MKSNXXJSW5G3VTNBX4ATMKUI3B2MR4JKM4R26YF",
+          "entries_to_restore": 0,
+          "home_domain": "",
+          "horizon_lists_contract": true,
+          "issuer": "GATISXX6BZ6NC7IKQBY37CJD4SOZL3CYZJWXEDG6JVIY4WBS6KXJHN6Q",
+          "live_until_ledger": 68431644,
+          "state": "live",
+          "symbol_call_simulated": "succeeds",
+          "trustlines": 42188
+        },
+        {
+          "called_in_sample": false,
+          "contract": "CC7KWBTOA4N7QNX6LTAXA7ZLPDR3FV3NYXGBJUFYKQWUALD7UENJBNNO",
+          "entries_to_restore": 1,
+          "home_domain": "",
+          "horizon_lists_contract": false,
+          "issuer": "GDBDGR2U3KVHUGJ5SVALIAPT7FBPSYWD25XTF4JPHTPBKFH2SHOOHZFF",
+          "live_until_ledger": 0,
+          "state": "archived",
+          "symbol_call_simulated": "succeeds",
+          "trustlines": 1
+        }
+      ],
+      "counted": 2,
+      "live": 1,
+      "most_held": "live"
+    },
+    {
+      "absent": 0,
+      "archived": 1,
+      "code": "XRF",
+      "contracts": [
+        {
+          "called_in_sample": true,
+          "contract": "CBLLEW7HD2RWATVSMLAGWM4G3WCHSHDJ25ALP4DI6LULV5TU35N2CIZA",
+          "entries_to_restore": 0,
+          "home_domain": "reflector.network",
+          "horizon_lists_contract": true,
+          "issuer": "GCHI6I3X62ND5XUMWINNNKXS2HPYZWKFQBZZYBSMHJ4MIP2XJXSZTXRF",
+          "live_until_ledger": 66047111,
+          "state": "live",
+          "symbol_call_simulated": "succeeds",
+          "trustlines": 1625
+        },
+        {
+          "called_in_sample": false,
+          "contract": "CBBFEFQJU7KQJX5ZRWSPNEH6UB6CEOSOHV2Y2BZXXMY4TIHZLVSBC6SS",
+          "entries_to_restore": 1,
+          "home_domain": "roxon.space",
+          "horizon_lists_contract": false,
+          "issuer": "GBX2PWVVBB7TXCPFPNLWJOLNPN6ANUJ7YAT4HCRAMDTPCIDGFSWV2XUV",
+          "live_until_ledger": 0,
+          "state": "archived",
+          "symbol_call_simulated": "succeeds",
+          "trustlines": 2
+        }
+      ],
+      "counted": 2,
+      "live": 1,
+      "most_held": "live"
+    },
+    {
+      "absent": 0,
+      "archived": 1,
+      "code": "yUSDC",
+      "contracts": [
+        {
+          "called_in_sample": true,
+          "contract": "CDOFW7HNKLUZRLFZST4EW7V3AV4JI5IHMT6BPXXSY2IEFZ4NE5TWU2P4",
+          "entries_to_restore": 0,
+          "home_domain": "ultracapital.xyz",
+          "horizon_lists_contract": true,
+          "issuer": "GDGTVWSM4MGS4T7Z6W4RPWOCHE2I6RDFCIFZGS3DOA63LWQTRNZNTTFF",
+          "live_until_ledger": 66052557,
+          "state": "live",
+          "symbol_call_simulated": "succeeds",
+          "trustlines": 34842
+        },
+        {
+          "called_in_sample": false,
+          "contract": "CCL6TYBOCU6FGU26TGEAPSI7YC4JQXHWV7HZIKJH2CDUQI52EQ5IQ67I",
+          "entries_to_restore": 1,
+          "home_domain": "",
+          "horizon_lists_contract": false,
+          "issuer": "GBVKWXRJSITLJXO4VMQBHUKDAANOYNDJD4YQ2DUM6UABJ226DQ5LUSDC",
+          "live_until_ledger": 0,
+          "state": "archived",
+          "symbol_call_simulated": "succeeds",
+          "trustlines": 608
+        }
+      ],
+      "counted": 2,
+      "live": 1,
+      "most_held": "live"
+    }
+  ],
+  "counted": 77,
+  "horizon": "https://horizon.stellar.org",
+  "last_ledger_closed_at": "2026-12-11T14:40:43Z",
+  "ledgers_read_at": [
+    65941745,
+    65941754
+  ],
+  "live": 31,
+  "live_listed_by_horizon": 31,
+  "live_simulated_without_restoration": 31,
+  "rpc": "https://mainnet.sorobanrpc.com"
+}
