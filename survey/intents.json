@@ -1,0 +1,7686 @@
+{
+  "erc7730_registry": {
+    "commit": "39ec54235d61581ada2ce7db92a2b50703e729a4",
+    "commit_date": "2026-12-10",
+    "descriptors_with_formats": 379,
+    "distinct_intent_phrases": 1231,
+    "first_words": [
+      {
+        "formats": 192,
+        "word": "swap"
+      },
+      {
+        "formats": 144,
+        "word": "set"
+      },
+      {
+        "formats": 98,
+        "word": "transfer"
+      },
+      {
+        "formats": 72,
+        "word": "bridge"
+      },
+      {
+        "formats": 68,
+        "word": "claim"
+      },
+      {
+        "formats": 62,
+        "word": "approve"
+      },
+      {
+        "formats": 62,
+        "word": "withdraw"
+      },
+      {
+        "formats": 55,
+        "word": "create"
+      },
+      {
+        "formats": 46,
+        "word": "deposit"
+      },
+      {
+        "formats": 43,
+        "word": "remove"
+      },
+      {
+        "formats": 40,
+        "word": "add"
+      },
+      {
+        "formats": 38,
+        "word": "cancel"
+      },
+      {
+        "formats": 37,
+        "word": "authorize"
+      },
+      {
+        "formats": 37,
+        "word": "mint"
+      },
+      {
+        "formats": 35,
+        "word": "request"
+      },
+      {
+        "formats": 32,
+        "word": "send"
+      },
+      {
+        "formats": 28,
+        "word": "stake"
+      },
+      {
+        "formats": 27,
+        "word": "burn"
+      },
+      {
+        "formats": 26,
+        "word": "redeem"
+      },
+      {
+        "formats": 25,
+        "word": "buy"
+      },
+      {
+        "formats": 23,
+        "word": "update"
+      },
+      {
+        "formats": 22,
+        "word": "batch"
+      },
+      {
+        "formats": 19,
+        "word": "delegate"
+      },
+      {
+        "formats": 18,
+        "word": "register"
+      },
+      {
+        "formats": 18,
+        "word": "revoke"
+      },
+      {
+        "formats": 17,
+        "word": "execute"
+      },
+      {
+        "formats": 15,
+        "word": "repay"
+      },
+      {
+        "formats": 15,
+        "word": "supply"
+      },
+      {
+        "formats": 14,
+        "word": "manage"
+      },
+      {
+        "formats": 13,
+        "word": "start"
+      },
+      {
+        "formats": 13,
+        "word": "sweep"
+      },
+      {
+        "formats": 12,
+        "word": "pause"
+      },
+      {
+        "formats": 12,
+        "word": "stop"
+      },
+      {
+        "formats": 12,
+        "word": "unwrap"
+      },
+      {
+        "formats": 12,
+        "word": "wrap"
+      },
+      {
+        "formats": 11,
+        "word": "cast"
+      },
+      {
+        "formats": 11,
+        "word": "complete"
+      },
+      {
+        "formats": 11,
+        "word": "encrypted"
+      },
+      {
+        "formats": 11,
+        "word": "increase"
+      },
+      {
+        "formats": 11,
+        "word": "pay"
+      },
+      {
+        "formats": 11,
+        "word": "propose"
+      },
+      {
+        "formats": 11,
+        "word": "refund"
+      },
+      {
+        "formats": 11,
+        "word": "renounce"
+      },
+      {
+        "formats": 11,
+        "word": "undelegate"
+      },
+      {
+        "formats": 11,
+        "word": "unstake"
+      },
+      {
+        "formats": 10,
+        "word": "initialize"
+      },
+      {
+        "formats": 10,
+        "word": "replace"
+      },
+      {
+        "formats": 10,
+        "word": "upgrade"
+      },
+      {
+        "formats": 9,
+        "word": "borrow"
+      },
+      {
+        "formats": 9,
+        "word": "confirm"
+      },
+      {
+        "formats": 9,
+        "word": "permit"
+      },
+      {
+        "formats": 9,
+        "word": "refinance"
+      },
+      {
+        "formats": 9,
+        "word": "sell"
+      },
+      {
+        "formats": 8,
+        "word": "confidential"
+      },
+      {
+        "formats": 8,
+        "word": "decrease"
+      },
+      {
+        "formats": 8,
+        "word": "open"
+      },
+      {
+        "formats": 7,
+        "word": "deploy"
+      },
+      {
+        "formats": 7,
+        "word": "exit"
+      },
+      {
+        "formats": 7,
+        "word": "finalize"
+      },
+      {
+        "formats": 7,
+        "word": "resume"
+      },
+      {
+        "formats": 7,
+        "word": "settle"
+      },
+      {
+        "formats": 6,
+        "word": "accept"
+      },
+      {
+        "formats": 6,
+        "word": "change"
+      },
+      {
+        "formats": 6,
+        "word": "collect"
+      },
+      {
+        "formats": 6,
+        "word": "place"
+      },
+      {
+        "formats": 6,
+        "word": "purchase"
+      },
+      {
+        "formats": 6,
+        "word": "receive"
+      },
+      {
+        "formats": 6,
+        "word": "unregister"
+      },
+      {
+        "formats": 6,
+        "word": "vote"
+      },
+      {
+        "formats": 5,
+        "word": "ekubo"
+      },
+      {
+        "formats": 5,
+        "word": "make"
+      },
+      {
+        "formats": 5,
+        "word": "migrate"
+      },
+      {
+        "formats": 5,
+        "word": "public"
+      },
+      {
+        "formats": 4,
+        "word": "activate"
+      },
+      {
+        "formats": 4,
+        "word": "call"
+      },
+      {
+        "formats": 4,
+        "word": "deallocate"
+      },
+      {
+        "formats": 4,
+        "word": "enable"
+      },
+      {
+        "formats": 4,
+        "word": "fill"
+      },
+      {
+        "formats": 4,
+        "word": "fixed-rate"
+      },
+      {
+        "formats": 4,
+        "word": "instantly"
+      },
+      {
+        "formats": 4,
+        "word": "limit"
+      },
+      {
+        "formats": 4,
+        "word": "recover"
+      },
+      {
+        "formats": 4,
+        "word": "refresh"
+      },
+      {
+        "formats": 4,
+        "word": "release"
+      },
+      {
+        "formats": 4,
+        "word": "rotate"
+      },
+      {
+        "formats": 4,
+        "word": "submit"
+      },
+      {
+        "formats": 4,
+        "word": "uniswapx"
+      },
+      {
+        "formats": 4,
+        "word": "unpause"
+      },
+      {
+        "formats": 3,
+        "word": "commit"
+      },
+      {
+        "formats": 3,
+        "word": "cross-chain"
+      },
+      {
+        "formats": 3,
+        "word": "edit"
+      },
+      {
+        "formats": 3,
+        "word": "end"
+      },
+      {
+        "formats": 3,
+        "word": "extend"
+      },
+      {
+        "formats": 3,
+        "word": "freeze"
+      },
+      {
+        "formats": 3,
+        "word": "initialise"
+      },
+      {
+        "formats": 3,
+        "word": "join"
+      },
+      {
+        "formats": 3,
+        "word": "liquidate"
+      },
+      {
+        "formats": 3,
+        "word": "lock"
+      },
+      {
+        "formats": 3,
+        "word": "move"
+      },
+      {
+        "formats": 3,
+        "word": "notify"
+      },
+      {
+        "formats": 3,
+        "word": "queue"
+      },
+      {
+        "formats": 3,
+        "word": "relay"
+      },
+      {
+        "formats": 3,
+        "word": "reveal"
+      },
+      {
+        "formats": 3,
+        "word": "schedule"
+      },
+      {
+        "formats": 3,
+        "word": "sign"
+      },
+      {
+        "formats": 3,
+        "word": "split"
+      },
+      {
+        "formats": 3,
+        "word": "subscribe"
+      },
+      {
+        "formats": 3,
+        "word": "unfreeze"
+      },
+      {
+        "formats": 2,
+        "word": "1inch"
+      },
+      {
+        "formats": 2,
+        "word": "admin"
+      },
+      {
+        "formats": 2,
+        "word": "allocate"
+      },
+      {
+        "formats": 2,
+        "word": "assign"
+      },
+      {
+        "formats": 2,
+        "word": "augustusrfq"
+      },
+      {
+        "formats": 2,
+        "word": "auto-claim"
+      },
+      {
+        "formats": 2,
+        "word": "bid"
+      },
+      {
+        "formats": 2,
+        "word": "challenge"
+      },
+      {
+        "formats": 2,
+        "word": "check"
+      },
+      {
+        "formats": 2,
+        "word": "clear"
+      },
+      {
+        "formats": 2,
+        "word": "configure"
+      },
+      {
+        "formats": 2,
+        "word": "convert"
+      },
+      {
+        "formats": 2,
+        "word": "cooldown"
+      },
+      {
+        "formats": 2,
+        "word": "degate"
+      },
+      {
+        "formats": 2,
+        "word": "delete"
+      },
+      {
+        "formats": 2,
+        "word": "deregister"
+      },
+      {
+        "formats": 2,
+        "word": "disable"
+      },
+      {
+        "formats": 2,
+        "word": "divest"
+      },
+      {
+        "formats": 2,
+        "word": "donate"
+      },
+      {
+        "formats": 2,
+        "word": "fund"
+      },
+      {
+        "formats": 2,
+        "word": "grant"
+      },
+      {
+        "formats": 2,
+        "word": "harvest"
+      },
+      {
+        "formats": 2,
+        "word": "invalidate"
+      },
+      {
+        "formats": 2,
+        "word": "lazy"
+      },
+      {
+        "formats": 2,
+        "word": "leave"
+      },
+      {
+        "formats": 2,
+        "word": "lend"
+      },
+      {
+        "formats": 2,
+        "word": "list"
+      },
+      {
+        "formats": 2,
+        "word": "lombard"
+      },
+      {
+        "formats": 2,
+        "word": "merge"
+      },
+      {
+        "formats": 2,
+        "word": "multicall"
+      },
+      {
+        "formats": 2,
+        "word": "override"
+      },
+      {
+        "formats": 2,
+        "word": "prove"
+      },
+      {
+        "formats": 2,
+        "word": "record"
+      },
+      {
+        "formats": 2,
+        "word": "reduce"
+      },
+      {
+        "formats": 2,
+        "word": "reserve"
+      },
+      {
+        "formats": 2,
+        "word": "resolve"
+      },
+      {
+        "formats": 2,
+        "word": "route"
+      },
+      {
+        "formats": 2,
+        "word": "run"
+      },
+      {
+        "formats": 2,
+        "word": "seize"
+      },
+      {
+        "formats": 2,
+        "word": "setup"
+      },
+      {
+        "formats": 2,
+        "word": "shield"
+      },
+      {
+        "formats": 2,
+        "word": "skim"
+      },
+      {
+        "formats": 2,
+        "word": "toggle"
+      },
+      {
+        "formats": 2,
+        "word": "wrap/unwrap"
+      },
+      {
+        "formats": 1,
+        "word": "accrue"
+      },
+      {
+        "formats": 1,
+        "word": "act"
+      },
+      {
+        "formats": 1,
+        "word": "affiliate"
+      },
+      {
+        "formats": 1,
+        "word": "airdrop"
+      },
+      {
+        "formats": 1,
+        "word": "allocate,"
+      },
+      {
+        "formats": 1,
+        "word": "allow"
+      },
+      {
+        "formats": 1,
+        "word": "attest"
+      },
+      {
+        "formats": 1,
+        "word": "authenticate"
+      },
+      {
+        "formats": 1,
+        "word": "batch,"
+      },
+      {
+        "formats": 1,
+        "word": "bundler3"
+      },
+      {
+        "formats": 1,
+        "word": "changedelegatedexecutorsconfig"
+      },
+      {
+        "formats": 1,
+        "word": "claim/wrap"
+      },
+      {
+        "formats": 1,
+        "word": "close"
+      },
+      {
+        "formats": 1,
+        "word": "comment"
+      },
+      {
+        "formats": 1,
+        "word": "correct"
+      },
+      {
+        "formats": 1,
+        "word": "credit"
+      },
+      {
+        "formats": 1,
+        "word": "deactivate"
+      },
+      {
+        "formats": 1,
+        "word": "deaffiliate"
+      },
+      {
+        "formats": 1,
+        "word": "decide"
+      },
+      {
+        "formats": 1,
+        "word": "dequeue"
+      },
+      {
+        "formats": 1,
+        "word": "disclose"
+      },
+      {
+        "formats": 1,
+        "word": "dissolve"
+      },
+      {
+        "formats": 1,
+        "word": "distribute"
+      },
+      {
+        "formats": 1,
+        "word": "enter"
+      },
+      {
+        "formats": 1,
+        "word": "exchange"
+      },
+      {
+        "formats": 1,
+        "word": "expire"
+      },
+      {
+        "formats": 1,
+        "word": "file"
+      },
+      {
+        "formats": 1,
+        "word": "finalise"
+      },
+      {
+        "formats": 1,
+        "word": "follow"
+      },
+      {
+        "formats": 1,
+        "word": "follow_with_sign"
+      },
+      {
+        "formats": 1,
+        "word": "force"
+      },
+      {
+        "formats": 1,
+        "word": "invest"
+      },
+      {
+        "formats": 1,
+        "word": "invite"
+      },
+      {
+        "formats": 1,
+        "word": "launch"
+      },
+      {
+        "formats": 1,
+        "word": "link"
+      },
+      {
+        "formats": 1,
+        "word": "link_with_sig"
+      },
+      {
+        "formats": 1,
+        "word": "meta"
+      },
+      {
+        "formats": 1,
+        "word": "mirror"
+      },
+      {
+        "formats": 1,
+        "word": "mirror_with_sig"
+      },
+      {
+        "formats": 1,
+        "word": "modify"
+      },
+      {
+        "formats": 1,
+        "word": "multihop"
+      },
+      {
+        "formats": 1,
+        "word": "opt"
+      },
+      {
+        "formats": 1,
+        "word": "partial"
+      },
+      {
+        "formats": 1,
+        "word": "permanently"
+      },
+      {
+        "formats": 1,
+        "word": "post"
+      },
+      {
+        "formats": 1,
+        "word": "post_with_sign"
+      },
+      {
+        "formats": 1,
+        "word": "prepare"
+      },
+      {
+        "formats": 1,
+        "word": "process"
+      },
+      {
+        "formats": 1,
+        "word": "publish"
+      },
+      {
+        "formats": 1,
+        "word": "quote"
+      },
+      {
+        "formats": 1,
+        "word": "quote_with_sign"
+      },
+      {
+        "formats": 1,
+        "word": "reenter"
+      },
+      {
+        "formats": 1,
+        "word": "reject"
+      },
+      {
+        "formats": 1,
+        "word": "relock"
+      },
+      {
+        "formats": 1,
+        "word": "renew"
+      },
+      {
+        "formats": 1,
+        "word": "reorder"
+      },
+      {
+        "formats": 1,
+        "word": "reprice"
+      },
+      {
+        "formats": 1,
+        "word": "rescue"
+      },
+      {
+        "formats": 1,
+        "word": "reset"
+      },
+      {
+        "formats": 1,
+        "word": "retry"
+      },
+      {
+        "formats": 1,
+        "word": "safe"
+      },
+      {
+        "formats": 1,
+        "word": "seal"
+      },
+      {
+        "formats": 1,
+        "word": "set_block_status"
+      },
+      {
+        "formats": 1,
+        "word": "set_block_status_with_sig"
+      },
+      {
+        "formats": 1,
+        "word": "set_profile_metadata_with_sign"
+      },
+      {
+        "formats": 1,
+        "word": "setprofilemetadatauri"
+      },
+      {
+        "formats": 1,
+        "word": "smartcredit.io"
+      },
+      {
+        "formats": 1,
+        "word": "sponsor"
+      },
+      {
+        "formats": 1,
+        "word": "take"
+      },
+      {
+        "formats": 1,
+        "word": "unfollow"
+      },
+      {
+        "formats": 1,
+        "word": "unfollow_with_sign"
+      },
+      {
+        "formats": 1,
+        "word": "unlimited"
+      },
+      {
+        "formats": 1,
+        "word": "unlink"
+      },
+      {
+        "formats": 1,
+        "word": "unlink_with_sig"
+      },
+      {
+        "formats": 1,
+        "word": "unlock"
+      },
+      {
+        "formats": 1,
+        "word": "unset"
+      },
+      {
+        "formats": 1,
+        "word": "unvouch,"
+      },
+      {
+        "formats": 1,
+        "word": "unwhitelist"
+      },
+      {
+        "formats": 1,
+        "word": "upvote"
+      },
+      {
+        "formats": 1,
+        "word": "validate"
+      },
+      {
+        "formats": 1,
+        "word": "void"
+      },
+      {
+        "formats": 1,
+        "word": "vouch,"
+      },
+      {
+        "formats": 1,
+        "word": "withdraw,"
+      },
+      {
+        "formats": 1,
+        "word": "withdrawal"
+      }
+    ],
+    "format_of_each_placeholder": [
+      {
+        "format": "addressName",
+        "placeholders": 717
+      },
+      {
+        "format": "tokenAmount",
+        "placeholders": 533
+      },
+      {
+        "format": "raw",
+        "placeholders": 328
+      },
+      {
+        "format": "amount",
+        "placeholders": 90
+      },
+      {
+        "format": "nftName",
+        "placeholders": 81
+      },
+      {
+        "format": "enum",
+        "placeholders": 41
+      },
+      {
+        "format": "unit",
+        "placeholders": 41
+      },
+      {
+        "format": "tokenTicker",
+        "placeholders": 15
+      },
+      {
+        "format": "date",
+        "placeholders": 10
+      },
+      {
+        "format": "duration",
+        "placeholders": 7
+      },
+      {
+        "format": "chainId",
+        "placeholders": 4
+      }
+    ],
+    "formats": 2006,
+    "formats_with_intent": 2006,
+    "formats_with_interpolated_intent": 1117,
+    "intent_phrases": [
+      {
+        "formats": 129,
+        "phrase": "Swap"
+      },
+      {
+        "formats": 30,
+        "phrase": "Transfer artwork"
+      },
+      {
+        "formats": 12,
+        "phrase": "Remove Liquidity"
+      },
+      {
+        "formats": 11,
+        "phrase": "Set operator approval"
+      },
+      {
+        "formats": 10,
+        "phrase": "Approve artwork transfer"
+      },
+      {
+        "formats": 10,
+        "phrase": "Set token base URI"
+      },
+      {
+        "formats": 10,
+        "phrase": "Withdraw"
+      },
+      {
+        "formats": 8,
+        "phrase": "Approve"
+      },
+      {
+        "formats": 8,
+        "phrase": "Confidential transfer"
+      },
+      {
+        "formats": 8,
+        "phrase": "Repay loan"
+      },
+      {
+        "formats": 8,
+        "phrase": "Stake ETH"
+      },
+      {
+        "formats": 8,
+        "phrase": "Transfer wstETH"
+      },
+      {
+        "formats": 7,
+        "phrase": "Supply"
+      },
+      {
+        "formats": 6,
+        "phrase": "Bridge ETH to Blast"
+      },
+      {
+        "formats": 6,
+        "phrase": "Bridge token to Blast"
+      },
+      {
+        "formats": 6,
+        "phrase": "Bridge tokens"
+      },
+      {
+        "formats": 6,
+        "phrase": "Burn artworks"
+      },
+      {
+        "formats": 6,
+        "phrase": "Claim fees and extend"
+      },
+      {
+        "formats": 6,
+        "phrase": "Mint artworks"
+      },
+      {
+        "formats": 6,
+        "phrase": "Pause artwork sale"
+      },
+      {
+        "formats": 6,
+        "phrase": "Refund unused native token"
+      },
+      {
+        "formats": 6,
+        "phrase": "Renounce ownership"
+      },
+      {
+        "formats": 6,
+        "phrase": "Resume artwork sale"
+      },
+      {
+        "formats": 6,
+        "phrase": "Send"
+      },
+      {
+        "formats": 6,
+        "phrase": "Set cost receiver"
+      },
+      {
+        "formats": 6,
+        "phrase": "Set vault contract"
+      },
+      {
+        "formats": 6,
+        "phrase": "Start artwork sale"
+      },
+      {
+        "formats": 6,
+        "phrase": "Stop sale and burn unsold artworks"
+      },
+      {
+        "formats": 6,
+        "phrase": "Stop sale and return unsold artworks"
+      },
+      {
+        "formats": 6,
+        "phrase": "Transfer position NFT"
+      },
+      {
+        "formats": 6,
+        "phrase": "Undelegate FTSO vote power"
+      },
+      {
+        "formats": 6,
+        "phrase": "create proposal"
+      },
+      {
+        "formats": 5,
+        "phrase": "Borrow"
+      },
+      {
+        "formats": 5,
+        "phrase": "Manage session manager"
+      },
+      {
+        "formats": 5,
+        "phrase": "Mint"
+      },
+      {
+        "formats": 5,
+        "phrase": "Purchase artworks"
+      },
+      {
+        "formats": 5,
+        "phrase": "Redeem"
+      },
+      {
+        "formats": 5,
+        "phrase": "Remove Signer"
+      },
+      {
+        "formats": 5,
+        "phrase": "Replace advance payment addresses"
+      },
+      {
+        "formats": 5,
+        "phrase": "Send USDT0"
+      },
+      {
+        "formats": 5,
+        "phrase": "Set advance payment settings"
+      },
+      {
+        "formats": 5,
+        "phrase": "Transfer ownership"
+      },
+      {
+        "formats": 4,
+        "phrase": "Add Liquidity"
+      },
+      {
+        "formats": 4,
+        "phrase": "Add liquidity"
+      },
+      {
+        "formats": 4,
+        "phrase": "Authorize Signer"
+      },
+      {
+        "formats": 4,
+        "phrase": "Authorize spending"
+      },
+      {
+        "formats": 4,
+        "phrase": "Buy"
+      },
+      {
+        "formats": 4,
+        "phrase": "Buy NFT"
+      },
+      {
+        "formats": 4,
+        "phrase": "Cancel ownership handover"
+      },
+      {
+        "formats": 4,
+        "phrase": "Claim rewards"
+      },
+      {
+        "formats": 4,
+        "phrase": "Complete ownership handover"
+      },
+      {
+        "formats": 4,
+        "phrase": "Create Safe"
+      },
+      {
+        "formats": 4,
+        "phrase": "Create vote-escrow stake"
+      },
+      {
+        "formats": 4,
+        "phrase": "Deposit"
+      },
+      {
+        "formats": 4,
+        "phrase": "Ekubo partial-fill swap"
+      },
+      {
+        "formats": 4,
+        "phrase": "Execute minting, fee deducted"
+      },
+      {
+        "formats": 4,
+        "phrase": "Fill order"
+      },
+      {
+        "formats": 4,
+        "phrase": "Manage collateral"
+      },
+      {
+        "formats": 4,
+        "phrase": "Redeem FXRP, fee deducted"
+      },
+      {
+        "formats": 4,
+        "phrase": "Request ownership handover"
+      },
+      {
+        "formats": 4,
+        "phrase": "Request withdrawal"
+      },
+      {
+        "formats": 4,
+        "phrase": "Revoke Votes"
+      },
+      {
+        "formats": 4,
+        "phrase": "Set royalty payout address"
+      },
+      {
+        "formats": 4,
+        "phrase": "Swap on Ekubo"
+      },
+      {
+        "formats": 4,
+        "phrase": "Sweep Stray ETH"
+      },
+      {
+        "formats": 4,
+        "phrase": "Sweep Stray Token"
+      },
+      {
+        "formats": 4,
+        "phrase": "Update edition IPFS CID"
+      },
+      {
+        "formats": 4,
+        "phrase": "Upgrade Contract"
+      },
+      {
+        "formats": 4,
+        "phrase": "cast vote"
+      },
+      {
+        "formats": 3,
+        "phrase": "Add loan tranche"
+      },
+      {
+        "formats": 3,
+        "phrase": "Authorize artwork transfer"
+      },
+      {
+        "formats": 3,
+        "phrase": "Batch loan actions"
+      },
+      {
+        "formats": 3,
+        "phrase": "Batch mint editions"
+      },
+      {
+        "formats": 3,
+        "phrase": "Batch position actions"
+      },
+      {
+        "formats": 3,
+        "phrase": "Burn artwork editions"
+      },
+      {
+        "formats": 3,
+        "phrase": "Buy NFT and repay its loan"
+      },
+      {
+        "formats": 3,
+        "phrase": "Buy NFT with a loan"
+      },
+      {
+        "formats": 3,
+        "phrase": "Buy loaned NFT with new loan"
+      },
+      {
+        "formats": 3,
+        "phrase": "Cancel USDT0 authorization"
+      },
+      {
+        "formats": 3,
+        "phrase": "Cancel limit order"
+      },
+      {
+        "formats": 3,
+        "phrase": "Cancel limit orders"
+      },
+      {
+        "formats": 3,
+        "phrase": "Cancel loan offer"
+      },
+      {
+        "formats": 3,
+        "phrase": "Cancel renegotiation offer"
+      },
+      {
+        "formats": 3,
+        "phrase": "Claim unstaked ETH"
+      },
+      {
+        "formats": 3,
+        "phrase": "Claim withdrawal"
+      },
+      {
+        "formats": 3,
+        "phrase": "Claim withdrawals"
+      },
+      {
+        "formats": 3,
+        "phrase": "Create artworks"
+      },
+      {
+        "formats": 3,
+        "phrase": "Deploy Vault"
+      },
+      {
+        "formats": 3,
+        "phrase": "Deploy Vault (Permit)"
+      },
+      {
+        "formats": 3,
+        "phrase": "Deposit ETH to Base"
+      },
+      {
+        "formats": 3,
+        "phrase": "Deposit ETH to Robinhood Chain"
+      },
+      {
+        "formats": 3,
+        "phrase": "Extend vote-escrow stake"
+      },
+      {
+        "formats": 3,
+        "phrase": "Liquidate loan"
+      },
+      {
+        "formats": 3,
+        "phrase": "Manage pending balance"
+      },
+      {
+        "formats": 3,
+        "phrase": "Mint NFTs"
+      },
+      {
+        "formats": 3,
+        "phrase": "Pay out Blast ETH withdrawal"
+      },
+      {
+        "formats": 3,
+        "phrase": "Receive with authorization"
+      },
+      {
+        "formats": 3,
+        "phrase": "Refinance loan"
+      },
+      {
+        "formats": 3,
+        "phrase": "Refinance loan tranches"
+      },
+      {
+        "formats": 3,
+        "phrase": "Refinance loan with offers"
+      },
+      {
+        "formats": 3,
+        "phrase": "Remove liquidity"
+      },
+      {
+        "formats": 3,
+        "phrase": "Revoke NFT delegation"
+      },
+      {
+        "formats": 3,
+        "phrase": "Sell collateral and repay"
+      },
+      {
+        "formats": 3,
+        "phrase": "Send FXRP"
+      },
+      {
+        "formats": 3,
+        "phrase": "Set collateral delegation"
+      },
+      {
+        "formats": 3,
+        "phrase": "Transfer"
+      },
+      {
+        "formats": 3,
+        "phrase": "Transfer Position NFT"
+      },
+      {
+        "formats": 3,
+        "phrase": "Transfer Stake NFT"
+      },
+      {
+        "formats": 3,
+        "phrase": "Transfer contract ownership"
+      },
+      {
+        "formats": 3,
+        "phrase": "Transfer order NFT"
+      },
+      {
+        "formats": 3,
+        "phrase": "Transfer stETH"
+      },
+      {
+        "formats": 3,
+        "phrase": "Transfer with authorization"
+      },
+      {
+        "formats": 3,
+        "phrase": "Wrap stETH"
+      },
+      {
+        "formats": 3,
+        "phrase": "claim rewards"
+      },
+      {
+        "formats": 3,
+        "phrase": "request a redemption"
+      },
+      {
+        "formats": 2,
+        "phrase": "1inch Order"
+      },
+      {
+        "formats": 2,
+        "phrase": "Accept loan offers (new loan or refinance)"
+      },
+      {
+        "formats": 2,
+        "phrase": "Accept ownership"
+      },
+      {
+        "formats": 2,
+        "phrase": "Add Member"
+      },
+      {
+        "formats": 2,
+        "phrase": "Add resolver"
+      },
+      {
+        "formats": 2,
+        "phrase": "Add to liquidity position"
+      },
+      {
+        "formats": 2,
+        "phrase": "Add to whitelist"
+      },
+      {
+        "formats": 2,
+        "phrase": "Approve (permit)"
+      },
+      {
+        "formats": 2,
+        "phrase": "Approve FXRP"
+      },
+      {
+        "formats": 2,
+        "phrase": "Approve LP shares"
+      },
+      {
+        "formats": 2,
+        "phrase": "Approve position operator"
+      },
+      {
+        "formats": 2,
+        "phrase": "Approve router"
+      },
+      {
+        "formats": 2,
+        "phrase": "Approve router (unlimited)"
+      },
+      {
+        "formats": 2,
+        "phrase": "Approve stETH"
+      },
+      {
+        "formats": 2,
+        "phrase": "Approve token by permit"
+      },
+      {
+        "formats": 2,
+        "phrase": "Authorize USDC transfer"
+      },
+      {
+        "formats": 2,
+        "phrase": "Authorize USDT0 transfer"
+      },
+      {
+        "formats": 2,
+        "phrase": "Authorize Validator"
+      },
+      {
+        "formats": 2,
+        "phrase": "Authorize decryption of your confidential data"
+      },
+      {
+        "formats": 2,
+        "phrase": "Authorize spending of tokens"
+      },
+      {
+        "formats": 2,
+        "phrase": "Auto-claim and wrap rewards"
+      },
+      {
+        "formats": 2,
+        "phrase": "Batch router actions"
+      },
+      {
+        "formats": 2,
+        "phrase": "Bid on liquidation auction"
+      },
+      {
+        "formats": 2,
+        "phrase": "Borrow against NFT"
+      },
+      {
+        "formats": 2,
+        "phrase": "Bridge"
+      },
+      {
+        "formats": 2,
+        "phrase": "Bridge BORG"
+      },
+      {
+        "formats": 2,
+        "phrase": "Bridge ETH to Base"
+      },
+      {
+        "formats": 2,
+        "phrase": "Bridge USDT"
+      },
+      {
+        "formats": 2,
+        "phrase": "Bridge token to Base"
+      },
+      {
+        "formats": 2,
+        "phrase": "Bridge via CCTP"
+      },
+      {
+        "formats": 2,
+        "phrase": "Bridge via Eco"
+      },
+      {
+        "formats": 2,
+        "phrase": "Burn"
+      },
+      {
+        "formats": 2,
+        "phrase": "Burn RPL"
+      },
+      {
+        "formats": 2,
+        "phrase": "Burn empty position NFT"
+      },
+      {
+        "formats": 2,
+        "phrase": "Burn withdrawn ETH"
+      },
+      {
+        "formats": 2,
+        "phrase": "Buy Now"
+      },
+      {
+        "formats": 2,
+        "phrase": "Buy cover"
+      },
+      {
+        "formats": 2,
+        "phrase": "Buy ftUSD"
+      },
+      {
+        "formats": 2,
+        "phrase": "Call reward"
+      },
+      {
+        "formats": 2,
+        "phrase": "Call reward for orchestrator"
+      },
+      {
+        "formats": 2,
+        "phrase": "Cancel market"
+      },
+      {
+        "formats": 2,
+        "phrase": "Check in"
+      },
+      {
+        "formats": 2,
+        "phrase": "Claim BLAST airdrop"
+      },
+      {
+        "formats": 2,
+        "phrase": "Claim FT rewards"
+      },
+      {
+        "formats": 2,
+        "phrase": "Claim Ve33 liquidity rewards"
+      },
+      {
+        "formats": 2,
+        "phrase": "Claim and stake rewards"
+      },
+      {
+        "formats": 2,
+        "phrase": "Claim exited assets"
+      },
+      {
+        "formats": 2,
+        "phrase": "Claim fees and merge"
+      },
+      {
+        "formats": 2,
+        "phrase": "Claim interest and rewards"
+      },
+      {
+        "formats": 2,
+        "phrase": "Claim unstaked AVAX"
+      },
+      {
+        "formats": 2,
+        "phrase": "Claim vested BLAST"
+      },
+      {
+        "formats": 2,
+        "phrase": "Claim voter fees"
+      },
+      {
+        "formats": 2,
+        "phrase": "Claim winnings"
+      },
+      {
+        "formats": 2,
+        "phrase": "Collect DCA proceeds"
+      },
+      {
+        "formats": 2,
+        "phrase": "Collect from position"
+      },
+      {
+        "formats": 2,
+        "phrase": "Collect position fees"
+      },
+      {
+        "formats": 2,
+        "phrase": "Commit vote"
+      },
+      {
+        "formats": 2,
+        "phrase": "Confirm as delegation address for voter"
+      },
+      {
+        "formats": 2,
+        "phrase": "Confirm as policy address for voter"
+      },
+      {
+        "formats": 2,
+        "phrase": "Confirm as submit address for voter"
+      },
+      {
+        "formats": 2,
+        "phrase": "Confirm as submit sig address for voter"
+      },
+      {
+        "formats": 2,
+        "phrase": "Create LP program"
+      },
+      {
+        "formats": 2,
+        "phrase": "Create Ve33 liquidity position"
+      },
+      {
+        "formats": 2,
+        "phrase": "Create legacy, approve tokens"
+      },
+      {
+        "formats": 2,
+        "phrase": "Create market"
+      },
+      {
+        "formats": 2,
+        "phrase": "Create maximum stake"
+      },
+      {
+        "formats": 2,
+        "phrase": "Create session"
+      },
+      {
+        "formats": 2,
+        "phrase": "Cross-chain swap"
+      },
+      {
+        "formats": 2,
+        "phrase": "Decrease allowance"
+      },
+      {
+        "formats": 2,
+        "phrase": "Decrease liquidity"
+      },
+      {
+        "formats": 2,
+        "phrase": "Delegate FTSO vote power"
+      },
+      {
+        "formats": 2,
+        "phrase": "Delegate governance VP"
+      },
+      {
+        "formats": 2,
+        "phrase": "Deposit Request"
+      },
+      {
+        "formats": 2,
+        "phrase": "Deposit USDS into Sky Savings"
+      },
+      {
+        "formats": 2,
+        "phrase": "Deposit into vault"
+      },
+      {
+        "formats": 2,
+        "phrase": "Deposit to Aster"
+      },
+      {
+        "formats": 2,
+        "phrase": "Deposit to Relay"
+      },
+      {
+        "formats": 2,
+        "phrase": "Deposit to THORChain"
+      },
+      {
+        "formats": 2,
+        "phrase": "Deposit token to Base"
+      },
+      {
+        "formats": 2,
+        "phrase": "Divest FT PUT"
+      },
+      {
+        "formats": 2,
+        "phrase": "Enable automatic claiming"
+      },
+      {
+        "formats": 2,
+        "phrase": "Enable delegation account"
+      },
+      {
+        "formats": 2,
+        "phrase": "Encrypted to public (auth)"
+      },
+      {
+        "formats": 2,
+        "phrase": "Encrypted to public (caller)"
+      },
+      {
+        "formats": 2,
+        "phrase": "Encrypted transfer"
+      },
+      {
+        "formats": 2,
+        "phrase": "Encrypted transfer (caller)"
+      },
+      {
+        "formats": 2,
+        "phrase": "Finalize Base withdrawal"
+      },
+      {
+        "formats": 2,
+        "phrase": "Fixed-rate borrow or exit"
+      },
+      {
+        "formats": 2,
+        "phrase": "Fixed-rate lend or repay"
+      },
+      {
+        "formats": 2,
+        "phrase": "Fund Escrow"
+      },
+      {
+        "formats": 2,
+        "phrase": "Increase allowance"
+      },
+      {
+        "formats": 2,
+        "phrase": "Initialize"
+      },
+      {
+        "formats": 2,
+        "phrase": "Initialize Ve33 pool if needed"
+      },
+      {
+        "formats": 2,
+        "phrase": "Initialize tBTC deposit"
+      },
+      {
+        "formats": 2,
+        "phrase": "Join oracle DAO, pay RPL bond"
+      },
+      {
+        "formats": 2,
+        "phrase": "Lend or repay, withdraw collateral"
+      },
+      {
+        "formats": 2,
+        "phrase": "Limit Buy GM Token"
+      },
+      {
+        "formats": 2,
+        "phrase": "Limit Sell GM Token"
+      },
+      {
+        "formats": 2,
+        "phrase": "Lombard Network Fee Authorization"
+      },
+      {
+        "formats": 2,
+        "phrase": "Make loan offer"
+      },
+      {
+        "formats": 2,
+        "phrase": "Migrate Safe"
+      },
+      {
+        "formats": 2,
+        "phrase": "Migrate Safe L2"
+      },
+      {
+        "formats": 2,
+        "phrase": "Mint Ve33 position NFT"
+      },
+      {
+        "formats": 2,
+        "phrase": "Mint with wrapped BTC"
+      },
+      {
+        "formats": 2,
+        "phrase": "Multicall"
+      },
+      {
+        "formats": 2,
+        "phrase": "Open limit order"
+      },
+      {
+        "formats": 2,
+        "phrase": "Open liquidity position"
+      },
+      {
+        "formats": 2,
+        "phrase": "Pause contract"
+      },
+      {
+        "formats": 2,
+        "phrase": "Pay out Blast token withdrawal"
+      },
+      {
+        "formats": 2,
+        "phrase": "Permit"
+      },
+      {
+        "formats": 2,
+        "phrase": "Permit USDT0"
+      },
+      {
+        "formats": 2,
+        "phrase": "Place Bid"
+      },
+      {
+        "formats": 2,
+        "phrase": "Place bet"
+      },
+      {
+        "formats": 2,
+        "phrase": "Propose delegation address"
+      },
+      {
+        "formats": 2,
+        "phrase": "Propose policy address"
+      },
+      {
+        "formats": 2,
+        "phrase": "Propose submit address"
+      },
+      {
+        "formats": 2,
+        "phrase": "Propose submit sig address"
+      },
+      {
+        "formats": 2,
+        "phrase": "Public to encrypted (caller)"
+      },
+      {
+        "formats": 2,
+        "phrase": "Queue share withdrawal"
+      },
+      {
+        "formats": 2,
+        "phrase": "Receive USDT0"
+      },
+      {
+        "formats": 2,
+        "phrase": "Recover external token"
+      },
+      {
+        "formats": 2,
+        "phrase": "Redeem BTC"
+      },
+      {
+        "formats": 2,
+        "phrase": "Reduce DCA order"
+      },
+      {
+        "formats": 2,
+        "phrase": "Refund bet"
+      },
+      {
+        "formats": 2,
+        "phrase": "Refund leftover ETH"
+      },
+      {
+        "formats": 2,
+        "phrase": "Register Validator"
+      },
+      {
+        "formats": 2,
+        "phrase": "Register as claim executor"
+      },
+      {
+        "formats": 2,
+        "phrase": "Register node ID"
+      },
+      {
+        "formats": 2,
+        "phrase": "Register or replace public key"
+      },
+      {
+        "formats": 2,
+        "phrase": "Remove liquidity (exact)"
+      },
+      {
+        "formats": 2,
+        "phrase": "Remove resolver"
+      },
+      {
+        "formats": 2,
+        "phrase": "Repay"
+      },
+      {
+        "formats": 2,
+        "phrase": "Repay and withdraw collateral"
+      },
+      {
+        "formats": 2,
+        "phrase": "Replace all FTSO delegations"
+      },
+      {
+        "formats": 2,
+        "phrase": "Request Withdrawal"
+      },
+      {
+        "formats": 2,
+        "phrase": "Request bridge deposit update"
+      },
+      {
+        "formats": 2,
+        "phrase": "Request to unshield"
+      },
+      {
+        "formats": 2,
+        "phrase": "Request unstaking"
+      },
+      {
+        "formats": 2,
+        "phrase": "Resolve market"
+      },
+      {
+        "formats": 2,
+        "phrase": "Revoke delegation at block"
+      },
+      {
+        "formats": 2,
+        "phrase": "Rotate total supply key"
+      },
+      {
+        "formats": 2,
+        "phrase": "Route tokens via Enso"
+      },
+      {
+        "formats": 2,
+        "phrase": "Schedule executor fee update"
+      },
+      {
+        "formats": 2,
+        "phrase": "Sell ftUSD"
+      },
+      {
+        "formats": 2,
+        "phrase": "Send to SWFT for swap"
+      },
+      {
+        "formats": 2,
+        "phrase": "Send tokens to many"
+      },
+      {
+        "formats": 2,
+        "phrase": "Set FTSO delegation share"
+      },
+      {
+        "formats": 2,
+        "phrase": "Set RPL staking permission"
+      },
+      {
+        "formats": 2,
+        "phrase": "Set allowed claim recipients"
+      },
+      {
+        "formats": 2,
+        "phrase": "Set auto-encrypt"
+      },
+      {
+        "formats": 2,
+        "phrase": "Set claim executors"
+      },
+      {
+        "formats": 2,
+        "phrase": "Set mint executor (delayed)"
+      },
+      {
+        "formats": 2,
+        "phrase": "Set operator for all NFTs"
+      },
+      {
+        "formats": 2,
+        "phrase": "Set platform fee"
+      },
+      {
+        "formats": 2,
+        "phrase": "Set treasury"
+      },
+      {
+        "formats": 2,
+        "phrase": "Settle Auction"
+      },
+      {
+        "formats": 2,
+        "phrase": "Settle liquidation auction"
+      },
+      {
+        "formats": 2,
+        "phrase": "Skim excess"
+      },
+      {
+        "formats": 2,
+        "phrase": "Split vote-escrow stake"
+      },
+      {
+        "formats": 2,
+        "phrase": "Stake 32ETH per validators"
+      },
+      {
+        "formats": 2,
+        "phrase": "Stake ETH with p2p"
+      },
+      {
+        "formats": 2,
+        "phrase": "Stake any amount per validator"
+      },
+      {
+        "formats": 2,
+        "phrase": "Stake ftUSD"
+      },
+      {
+        "formats": 2,
+        "phrase": "Start ETH withdrawal to Ethereum"
+      },
+      {
+        "formats": 2,
+        "phrase": "Swap & Bridge via Eco"
+      },
+      {
+        "formats": 2,
+        "phrase": "Swap (pre-funded)"
+      },
+      {
+        "formats": 2,
+        "phrase": "Swap order"
+      },
+      {
+        "formats": 2,
+        "phrase": "Swap with authorization"
+      },
+      {
+        "formats": 2,
+        "phrase": "Sweep leftover tokens"
+      },
+      {
+        "formats": 2,
+        "phrase": "Sweep tokens"
+      },
+      {
+        "formats": 2,
+        "phrase": "Transfer (public to encrypted)"
+      },
+      {
+        "formats": 2,
+        "phrase": "Transfer LP shares"
+      },
+      {
+        "formats": 2,
+        "phrase": "Transfer LP shares from"
+      },
+      {
+        "formats": 2,
+        "phrase": "Transfer RPL"
+      },
+      {
+        "formats": 2,
+        "phrase": "Transfer legacy RPL"
+      },
+      {
+        "formats": 2,
+        "phrase": "Transfer minting tag, reset settings"
+      },
+      {
+        "formats": 2,
+        "phrase": "Transfer rETH"
+      },
+      {
+        "formats": 2,
+        "phrase": "Transfer stETH shares"
+      },
+      {
+        "formats": 2,
+        "phrase": "Transfer unstETH NFT"
+      },
+      {
+        "formats": 2,
+        "phrase": "Undelegate governance VP"
+      },
+      {
+        "formats": 2,
+        "phrase": "Unpause contract"
+      },
+      {
+        "formats": 2,
+        "phrase": "Unregister as claim executor"
+      },
+      {
+        "formats": 2,
+        "phrase": "Unregister node ID"
+      },
+      {
+        "formats": 2,
+        "phrase": "Unregister public key"
+      },
+      {
+        "formats": 2,
+        "phrase": "Unstake ftUSD"
+      },
+      {
+        "formats": 2,
+        "phrase": "Unwrap WETH"
+      },
+      {
+        "formats": 2,
+        "phrase": "Unwrap WETH to ETH"
+      },
+      {
+        "formats": 2,
+        "phrase": "Unwrap WFLR"
+      },
+      {
+        "formats": 2,
+        "phrase": "Unwrap WSGB"
+      },
+      {
+        "formats": 2,
+        "phrase": "Unwrap wstETH to stETH"
+      },
+      {
+        "formats": 2,
+        "phrase": "Update NFT metadata"
+      },
+      {
+        "formats": 2,
+        "phrase": "Update creator fee"
+      },
+      {
+        "formats": 2,
+        "phrase": "Update order approval"
+      },
+      {
+        "formats": 2,
+        "phrase": "Upgrade token"
+      },
+      {
+        "formats": 2,
+        "phrase": "Vote"
+      },
+      {
+        "formats": 2,
+        "phrase": "Withdraw FT from PUT"
+      },
+      {
+        "formats": 2,
+        "phrase": "Withdraw Ve33 liquidity"
+      },
+      {
+        "formats": 2,
+        "phrase": "Withdraw ZKsync Lite funds"
+      },
+      {
+        "formats": 2,
+        "phrase": "Withdraw collateral"
+      },
+      {
+        "formats": 2,
+        "phrase": "Withdraw credit as rETH (fee applies)"
+      },
+      {
+        "formats": 2,
+        "phrase": "Withdraw expired stake"
+      },
+      {
+        "formats": 2,
+        "phrase": "Withdraw fees"
+      },
+      {
+        "formats": 2,
+        "phrase": "Withdraw from timelock"
+      },
+      {
+        "formats": 2,
+        "phrase": "Withdraw from vault"
+      },
+      {
+        "formats": 2,
+        "phrase": "Withdraw funds"
+      },
+      {
+        "formats": 2,
+        "phrase": "Withdraw liquidity"
+      },
+      {
+        "formats": 2,
+        "phrase": "Withdraw liquidity + rewards"
+      },
+      {
+        "formats": 2,
+        "phrase": "Withdraw vault funds"
+      },
+      {
+        "formats": 2,
+        "phrase": "Wrap FLR"
+      },
+      {
+        "formats": 2,
+        "phrase": "Wrap SGB"
+      },
+      {
+        "formats": 2,
+        "phrase": "Wrap/Unwrap"
+      },
+      {
+        "formats": 2,
+        "phrase": "claim redemption default"
+      },
+      {
+        "formats": 2,
+        "phrase": "claim rewards by proxy"
+      },
+      {
+        "formats": 2,
+        "phrase": "create proposal and burn fee"
+      },
+      {
+        "formats": 2,
+        "phrase": "delegate all vote power"
+      },
+      {
+        "formats": 2,
+        "phrase": "initialise claims"
+      },
+      {
+        "formats": 2,
+        "phrase": "instantly buy"
+      },
+      {
+        "formats": 2,
+        "phrase": "instantly redeem"
+      },
+      {
+        "formats": 2,
+        "phrase": "reserve minting tag"
+      },
+      {
+        "formats": 2,
+        "phrase": "set mint recipient"
+      },
+      {
+        "formats": 2,
+        "phrase": "undelegate vote power"
+      },
+      {
+        "formats": 1,
+        "phrase": "Accept FT PUT offer"
+      },
+      {
+        "formats": 1,
+        "phrase": "Accept ownership transfer"
+      },
+      {
+        "formats": 1,
+        "phrase": "Accrue vault interest and fees"
+      },
+      {
+        "formats": 1,
+        "phrase": "Act"
+      },
+      {
+        "formats": 1,
+        "phrase": "Activate"
+      },
+      {
+        "formats": 1,
+        "phrase": "Activate Votes"
+      },
+      {
+        "formats": 1,
+        "phrase": "Activate transaction policy"
+      },
+      {
+        "formats": 1,
+        "phrase": "Activate transfer policy"
+      },
+      {
+        "formats": 1,
+        "phrase": "Add Cover Pool"
+      },
+      {
+        "formats": 1,
+        "phrase": "Add SY and PT liquidity"
+      },
+      {
+        "formats": 1,
+        "phrase": "Add SY liquidity, keep YT"
+      },
+      {
+        "formats": 1,
+        "phrase": "Add Storage Root"
+      },
+      {
+        "formats": 1,
+        "phrase": "Add Treasury Strategy"
+      },
+      {
+        "formats": 1,
+        "phrase": "Add USD8 To Cover Pool Rewards"
+      },
+      {
+        "formats": 1,
+        "phrase": "Add Ve33 liquidity"
+      },
+      {
+        "formats": 1,
+        "phrase": "Add address book entry"
+      },
+      {
+        "formats": 1,
+        "phrase": "Add allocation adapter"
+      },
+      {
+        "formats": 1,
+        "phrase": "Add cross-chain record"
+      },
+      {
+        "formats": 1,
+        "phrase": "Add liquidity with PT"
+      },
+      {
+        "formats": 1,
+        "phrase": "Add liquidity with SY"
+      },
+      {
+        "formats": 1,
+        "phrase": "Add liquidity, keep YT"
+      },
+      {
+        "formats": 1,
+        "phrase": "Add or remove proposer"
+      },
+      {
+        "formats": 1,
+        "phrase": "Add program LP (harvests)"
+      },
+      {
+        "formats": 1,
+        "phrase": "Add proposer"
+      },
+      {
+        "formats": 1,
+        "phrase": "Add signer"
+      },
+      {
+        "formats": 1,
+        "phrase": "Add solver"
+      },
+      {
+        "formats": 1,
+        "phrase": "Add to Blur Pool"
+      },
+      {
+        "formats": 1,
+        "phrase": "Add to Shield Vault holding"
+      },
+      {
+        "formats": 1,
+        "phrase": "Add token and PT liquidity"
+      },
+      {
+        "formats": 1,
+        "phrase": "Admin Mint USD8 Booster"
+      },
+      {
+        "formats": 1,
+        "phrase": "Admin Mint USD8 Boosters"
+      },
+      {
+        "formats": 1,
+        "phrase": "Affiliate"
+      },
+      {
+        "formats": 1,
+        "phrase": "Airdrop tokens to recipients"
+      },
+      {
+        "formats": 1,
+        "phrase": "Allocate across adapters"
+      },
+      {
+        "formats": 1,
+        "phrase": "Allocate vault assets"
+      },
+      {
+        "formats": 1,
+        "phrase": "Allocate, pulling from other adapters"
+      },
+      {
+        "formats": 1,
+        "phrase": "Allow creating a new legacy"
+      },
+      {
+        "formats": 1,
+        "phrase": "Approve FT PUT position"
+      },
+      {
+        "formats": 1,
+        "phrase": "Approve Manager"
+      },
+      {
+        "formats": 1,
+        "phrase": "Approve Pool Shares Spending"
+      },
+      {
+        "formats": 1,
+        "phrase": "Approve Position NFT"
+      },
+      {
+        "formats": 1,
+        "phrase": "Approve RPL"
+      },
+      {
+        "formats": 1,
+        "phrase": "Approve Safe hash"
+      },
+      {
+        "formats": 1,
+        "phrase": "Approve Stake NFT"
+      },
+      {
+        "formats": 1,
+        "phrase": "Approve USD8 Spending"
+      },
+      {
+        "formats": 1,
+        "phrase": "Approve USDT0"
+      },
+      {
+        "formats": 1,
+        "phrase": "Approve WFLR"
+      },
+      {
+        "formats": 1,
+        "phrase": "Approve WSGB"
+      },
+      {
+        "formats": 1,
+        "phrase": "Approve and call tBTC"
+      },
+      {
+        "formats": 1,
+        "phrase": "Approve borrowing"
+      },
+      {
+        "formats": 1,
+        "phrase": "Approve by permit if needed"
+      },
+      {
+        "formats": 1,
+        "phrase": "Approve engine debit"
+      },
+      {
+        "formats": 1,
+        "phrase": "Approve legacy RPL"
+      },
+      {
+        "formats": 1,
+        "phrase": "Approve operator by permit"
+      },
+      {
+        "formats": 1,
+        "phrase": "Approve order NFT"
+      },
+      {
+        "formats": 1,
+        "phrase": "Approve order operator"
+      },
+      {
+        "formats": 1,
+        "phrase": "Approve position NFT"
+      },
+      {
+        "formats": 1,
+        "phrase": "Approve rETH"
+      },
+      {
+        "formats": 1,
+        "phrase": "Approve spender"
+      },
+      {
+        "formats": 1,
+        "phrase": "Approve through Permit2"
+      },
+      {
+        "formats": 1,
+        "phrase": "Approve transaction"
+      },
+      {
+        "formats": 1,
+        "phrase": "Approve transfer"
+      },
+      {
+        "formats": 1,
+        "phrase": "Approve unlimited by permit"
+      },
+      {
+        "formats": 1,
+        "phrase": "Approve unstETH NFT"
+      },
+      {
+        "formats": 1,
+        "phrase": "Approve vault share spending"
+      },
+      {
+        "formats": 1,
+        "phrase": "Assign deposits"
+      },
+      {
+        "formats": 1,
+        "phrase": "Assign deposits if enabled"
+      },
+      {
+        "formats": 1,
+        "phrase": "Attest token for bridging"
+      },
+      {
+        "formats": 1,
+        "phrase": "AugustusRFQ ERC20 order"
+      },
+      {
+        "formats": 1,
+        "phrase": "AugustusRFQ NFT order"
+      },
+      {
+        "formats": 1,
+        "phrase": "Authenticate address book"
+      },
+      {
+        "formats": 1,
+        "phrase": "Authorize & Set Vote"
+      },
+      {
+        "formats": 1,
+        "phrase": "Authorize Booster Claim"
+      },
+      {
+        "formats": 1,
+        "phrase": "Authorize RFQ order for filler"
+      },
+      {
+        "formats": 1,
+        "phrase": "Authorize RFQ swap request"
+      },
+      {
+        "formats": 1,
+        "phrase": "Authorize Safe transaction"
+      },
+      {
+        "formats": 1,
+        "phrase": "Authorize delegated access"
+      },
+      {
+        "formats": 1,
+        "phrase": "Authorize delegated decryption on behalf of another account"
+      },
+      {
+        "formats": 1,
+        "phrase": "Authorize listing"
+      },
+      {
+        "formats": 1,
+        "phrase": "Authorize loan repayment"
+      },
+      {
+        "formats": 1,
+        "phrase": "Authorize or revoke order"
+      },
+      {
+        "formats": 1,
+        "phrase": "Authorize ratifier and manage offers"
+      },
+      {
+        "formats": 1,
+        "phrase": "Authorize share spending"
+      },
+      {
+        "formats": 1,
+        "phrase": "Authorize spending of token"
+      },
+      {
+        "formats": 1,
+        "phrase": "Authorize swap"
+      },
+      {
+        "formats": 1,
+        "phrase": "Authorize tip"
+      },
+      {
+        "formats": 1,
+        "phrase": "Authorize token transfer"
+      },
+      {
+        "formats": 1,
+        "phrase": "Batch Aave V4 actions"
+      },
+      {
+        "formats": 1,
+        "phrase": "Batch SpokePool actions"
+      },
+      {
+        "formats": 1,
+        "phrase": "Batch Ve33 emission actions"
+      },
+      {
+        "formats": 1,
+        "phrase": "Batch Ve33 position actions"
+      },
+      {
+        "formats": 1,
+        "phrase": "Batch order actions"
+      },
+      {
+        "formats": 1,
+        "phrase": "Batch staking actions"
+      },
+      {
+        "formats": 1,
+        "phrase": "Batch transactions"
+      },
+      {
+        "formats": 1,
+        "phrase": "Batch transfer airdrop tokens"
+      },
+      {
+        "formats": 1,
+        "phrase": "Batch vote-escrow actions"
+      },
+      {
+        "formats": 1,
+        "phrase": "Batch voting actions"
+      },
+      {
+        "formats": 1,
+        "phrase": "Batch, skip failed actions"
+      },
+      {
+        "formats": 1,
+        "phrase": "Borrow asset"
+      },
+      {
+        "formats": 1,
+        "phrase": "Borrow from Morpho Market"
+      },
+      {
+        "formats": 1,
+        "phrase": "Bridge FXRP"
+      },
+      {
+        "formats": 1,
+        "phrase": "Bridge USDC via CCTP"
+      },
+      {
+        "formats": 1,
+        "phrase": "Bridge USDT0"
+      },
+      {
+        "formats": 1,
+        "phrase": "Bridge native USDC via CCTP"
+      },
+      {
+        "formats": 1,
+        "phrase": "Bridge tBTC"
+      },
+      {
+        "formats": 1,
+        "phrase": "Bridge tokens with a chosen deposit nonce"
+      },
+      {
+        "formats": 1,
+        "phrase": "Bridge tokens with payload"
+      },
+      {
+        "formats": 1,
+        "phrase": "Bridge via Across"
+      },
+      {
+        "formats": 1,
+        "phrase": "Bridge via AcrossV4"
+      },
+      {
+        "formats": 1,
+        "phrase": "Bridge via AcrossV4Swap"
+      },
+      {
+        "formats": 1,
+        "phrase": "Bridge via AllBridge"
+      },
+      {
+        "formats": 1,
+        "phrase": "Bridge via ArbitrumBridge"
+      },
+      {
+        "formats": 1,
+        "phrase": "Bridge via CelerCircleBridge"
+      },
+      {
+        "formats": 1,
+        "phrase": "Bridge via Centrifuge"
+      },
+      {
+        "formats": 1,
+        "phrase": "Bridge via Chainflip"
+      },
+      {
+        "formats": 1,
+        "phrase": "Bridge via DeBridgeDln"
+      },
+      {
+        "formats": 1,
+        "phrase": "Bridge via Frax"
+      },
+      {
+        "formats": 1,
+        "phrase": "Bridge via Garden"
+      },
+      {
+        "formats": 1,
+        "phrase": "Bridge via GasZip"
+      },
+      {
+        "formats": 1,
+        "phrase": "Bridge via Glacis"
+      },
+      {
+        "formats": 1,
+        "phrase": "Bridge via GnosisBridge"
+      },
+      {
+        "formats": 1,
+        "phrase": "Bridge via LayerSwap"
+      },
+      {
+        "formats": 1,
+        "phrase": "Bridge via LiFiIntentEscrowV2"
+      },
+      {
+        "formats": 1,
+        "phrase": "Bridge via M0"
+      },
+      {
+        "formats": 1,
+        "phrase": "Bridge via Mayan"
+      },
+      {
+        "formats": 1,
+        "phrase": "Bridge via MegaETHBridge"
+      },
+      {
+        "formats": 1,
+        "phrase": "Bridge via NEARIntents"
+      },
+      {
+        "formats": 1,
+        "phrase": "Bridge via OmniBridge"
+      },
+      {
+        "formats": 1,
+        "phrase": "Bridge via OptimismBridge"
+      },
+      {
+        "formats": 1,
+        "phrase": "Bridge via PaxosTransit"
+      },
+      {
+        "formats": 1,
+        "phrase": "Bridge via PolygonBridge"
+      },
+      {
+        "formats": 1,
+        "phrase": "Bridge via PolymerCCTP"
+      },
+      {
+        "formats": 1,
+        "phrase": "Bridge via RelayDepository"
+      },
+      {
+        "formats": 1,
+        "phrase": "Bridge via Squid"
+      },
+      {
+        "formats": 1,
+        "phrase": "Bridge via Stargate"
+      },
+      {
+        "formats": 1,
+        "phrase": "Bridge via Superset"
+      },
+      {
+        "formats": 1,
+        "phrase": "Bridge via Symbiosis"
+      },
+      {
+        "formats": 1,
+        "phrase": "Bridge via ThorSwap"
+      },
+      {
+        "formats": 1,
+        "phrase": "Bridge via Unit"
+      },
+      {
+        "formats": 1,
+        "phrase": "Bridge with Permit2"
+      },
+      {
+        "formats": 1,
+        "phrase": "Bundler3 Multicall"
+      },
+      {
+        "formats": 1,
+        "phrase": "Burn USD8 Booster"
+      },
+      {
+        "formats": 1,
+        "phrase": "Burn USD8 Boosters"
+      },
+      {
+        "formats": 1,
+        "phrase": "Burn Ve33 position NFT"
+      },
+      {
+        "formats": 1,
+        "phrase": "Burn airdrop token"
+      },
+      {
+        "formats": 1,
+        "phrase": "Burn empty vote-escrow NFT"
+      },
+      {
+        "formats": 1,
+        "phrase": "Burn order NFT"
+      },
+      {
+        "formats": 1,
+        "phrase": "Burn position NFT"
+      },
+      {
+        "formats": 1,
+        "phrase": "Burn remaining airdrop supply"
+      },
+      {
+        "formats": 1,
+        "phrase": "Burn tokens"
+      },
+      {
+        "formats": 1,
+        "phrase": "Burn vault and withdraw"
+      },
+      {
+        "formats": 1,
+        "phrase": "Buy FT PUT"
+      },
+      {
+        "formats": 1,
+        "phrase": "Buy Surge auction collateral"
+      },
+      {
+        "formats": 1,
+        "phrase": "Cancel Auction"
+      },
+      {
+        "formats": 1,
+        "phrase": "Cancel ETH order, refund owner"
+      },
+      {
+        "formats": 1,
+        "phrase": "Cancel Insurance Claim"
+      },
+      {
+        "formats": 1,
+        "phrase": "Cancel Limit Order"
+      },
+      {
+        "formats": 1,
+        "phrase": "Cancel RFQ request"
+      },
+      {
+        "formats": 1,
+        "phrase": "Cancel TP/SL orders"
+      },
+      {
+        "formats": 1,
+        "phrase": "Cancel all limit orders"
+      },
+      {
+        "formats": 1,
+        "phrase": "Cancel all orders"
+      },
+      {
+        "formats": 1,
+        "phrase": "Cancel and refund owner"
+      },
+      {
+        "formats": 1,
+        "phrase": "Cancel council proposal"
+      },
+      {
+        "formats": 1,
+        "phrase": "Cancel or reduce offers"
+      },
+      {
+        "formats": 1,
+        "phrase": "Cancel oracle DAO proposal"
+      },
+      {
+        "formats": 1,
+        "phrase": "Cancel order"
+      },
+      {
+        "formats": 1,
+        "phrase": "Cancel orders"
+      },
+      {
+        "formats": 1,
+        "phrase": "Cancel pending request"
+      },
+      {
+        "formats": 1,
+        "phrase": "Cancel spot order"
+      },
+      {
+        "formats": 1,
+        "phrase": "Cancel stream and pay owed"
+      },
+      {
+        "formats": 1,
+        "phrase": "Cast vote on Arbitrum Core Governor proposal"
+      },
+      {
+        "formats": 1,
+        "phrase": "Cast vote on Arbitrum Treasury Governor proposal"
+      },
+      {
+        "formats": 1,
+        "phrase": "Cast vote on ENS governance proposal"
+      },
+      {
+        "formats": 1,
+        "phrase": "Cast vote on Gitcoin proposal"
+      },
+      {
+        "formats": 1,
+        "phrase": "Cast vote on Hop governance proposal"
+      },
+      {
+        "formats": 1,
+        "phrase": "Cast vote on PoolTogether proposal"
+      },
+      {
+        "formats": 1,
+        "phrase": "Cast vote on Uniswap governance proposal"
+      },
+      {
+        "formats": 1,
+        "phrase": "Challenge megapool exit"
+      },
+      {
+        "formats": 1,
+        "phrase": "Challenge oracle DAO member"
+      },
+      {
+        "formats": 1,
+        "phrase": "Change backup beneficiaries"
+      },
+      {
+        "formats": 1,
+        "phrase": "Change backup beneficiary"
+      },
+      {
+        "formats": 1,
+        "phrase": "Change beneficiaries"
+      },
+      {
+        "formats": 1,
+        "phrase": "Change controller"
+      },
+      {
+        "formats": 1,
+        "phrase": "Change controller (auth)"
+      },
+      {
+        "formats": 1,
+        "phrase": "Change inactivity period"
+      },
+      {
+        "formats": 1,
+        "phrase": "ChangeDelegatedExecutorsConfig"
+      },
+      {
+        "formats": 1,
+        "phrase": "Claim Blast funds"
+      },
+      {
+        "formats": 1,
+        "phrase": "Claim Cover Pool Rewards"
+      },
+      {
+        "formats": 1,
+        "phrase": "Claim RNat rewards"
+      },
+      {
+        "formats": 1,
+        "phrase": "Claim USD8 Booster"
+      },
+      {
+        "formats": 1,
+        "phrase": "Claim airdrop"
+      },
+      {
+        "formats": 1,
+        "phrase": "Claim bridged tBTC"
+      },
+      {
+        "formats": 1,
+        "phrase": "Claim curator fees"
+      },
+      {
+        "formats": 1,
+        "phrase": "Claim delayed redeems"
+      },
+      {
+        "formats": 1,
+        "phrase": "Claim filled withdrawal"
+      },
+      {
+        "formats": 1,
+        "phrase": "Claim held share"
+      },
+      {
+        "formats": 1,
+        "phrase": "Claim legacy"
+      },
+      {
+        "formats": 1,
+        "phrase": "Claim legacy as ETH"
+      },
+      {
+        "formats": 1,
+        "phrase": "Claim outstanding ETH"
+      },
+      {
+        "formats": 1,
+        "phrase": "Claim owed tokens"
+      },
+      {
+        "formats": 1,
+        "phrase": "Claim rewards to wallet"
+      },
+      {
+        "formats": 1,
+        "phrase": "Claim staker rewards"
+      },
+      {
+        "formats": 1,
+        "phrase": "Claim unclaimed rewards"
+      },
+      {
+        "formats": 1,
+        "phrase": "Claim unstaked POL"
+      },
+      {
+        "formats": 1,
+        "phrase": "Claim unstaked UMA"
+      },
+      {
+        "formats": 1,
+        "phrase": "Claim vault snapshot rewards"
+      },
+      {
+        "formats": 1,
+        "phrase": "Claim/Wrap Reward"
+      },
+      {
+        "formats": 1,
+        "phrase": "Clear Insurance Module"
+      },
+      {
+        "formats": 1,
+        "phrase": "Clear pool vote"
+      },
+      {
+        "formats": 1,
+        "phrase": "Close betting"
+      },
+      {
+        "formats": 1,
+        "phrase": "Comment"
+      },
+      {
+        "formats": 1,
+        "phrase": "Commit to register a name"
+      },
+      {
+        "formats": 1,
+        "phrase": "Complete Cover Pool Exit"
+      },
+      {
+        "formats": 1,
+        "phrase": "Complete onboarding"
+      },
+      {
+        "formats": 1,
+        "phrase": "Complete request (fee on exit)"
+      },
+      {
+        "formats": 1,
+        "phrase": "Complete token bridge transfer"
+      },
+      {
+        "formats": 1,
+        "phrase": "Complete transfer with payload"
+      },
+      {
+        "formats": 1,
+        "phrase": "Complete transfer, unwrap native coin"
+      },
+      {
+        "formats": 1,
+        "phrase": "Complete with payload, unwrap native coin"
+      },
+      {
+        "formats": 1,
+        "phrase": "Configure deposit limit"
+      },
+      {
+        "formats": 1,
+        "phrase": "Configure deposit whitelist"
+      },
+      {
+        "formats": 1,
+        "phrase": "Confirm RPL withdrawal address"
+      },
+      {
+        "formats": 1,
+        "phrase": "Convert ETH to a token"
+      },
+      {
+        "formats": 1,
+        "phrase": "Convert back to ETH"
+      },
+      {
+        "formats": 1,
+        "phrase": "Cooldown Assets"
+      },
+      {
+        "formats": 1,
+        "phrase": "Cooldown Shares"
+      },
+      {
+        "formats": 1,
+        "phrase": "Correct Settlement"
+      },
+      {
+        "formats": 1,
+        "phrase": "Create Account"
+      },
+      {
+        "formats": 1,
+        "phrase": "Create Auction"
+      },
+      {
+        "formats": 1,
+        "phrase": "Create DCA order"
+      },
+      {
+        "formats": 1,
+        "phrase": "Create ETH sell order"
+      },
+      {
+        "formats": 1,
+        "phrase": "Create EigenLayerPod"
+      },
+      {
+        "formats": 1,
+        "phrase": "Create NFT vault"
+      },
+      {
+        "formats": 1,
+        "phrase": "Create Operator"
+      },
+      {
+        "formats": 1,
+        "phrase": "Create Splitter"
+      },
+      {
+        "formats": 1,
+        "phrase": "Create a delayed redeem (a redeem fee may apply)"
+      },
+      {
+        "formats": 1,
+        "phrase": "Create and Stake"
+      },
+      {
+        "formats": 1,
+        "phrase": "Create artwork"
+      },
+      {
+        "formats": 1,
+        "phrase": "Create buy callback"
+      },
+      {
+        "formats": 1,
+        "phrase": "Create ftUSD session"
+      },
+      {
+        "formats": 1,
+        "phrase": "Create liquidity position"
+      },
+      {
+        "formats": 1,
+        "phrase": "Create pool if needed"
+      },
+      {
+        "formats": 1,
+        "phrase": "Create salted liquidity"
+      },
+      {
+        "formats": 1,
+        "phrase": "Create session by signature"
+      },
+      {
+        "formats": 1,
+        "phrase": "Create soft timelock"
+      },
+      {
+        "formats": 1,
+        "phrase": "Create timelock"
+      },
+      {
+        "formats": 1,
+        "phrase": "Create validator"
+      },
+      {
+        "formats": 1,
+        "phrase": "Create validator using credit or balance"
+      },
+      {
+        "formats": 1,
+        "phrase": "Create validators"
+      },
+      {
+        "formats": 1,
+        "phrase": "Create wrapped token"
+      },
+      {
+        "formats": 1,
+        "phrase": "Credit treasury contract payments"
+      },
+      {
+        "formats": 1,
+        "phrase": "Cross-chain swap, Permit2"
+      },
+      {
+        "formats": 1,
+        "phrase": "DeGate Transfer"
+      },
+      {
+        "formats": 1,
+        "phrase": "DeGate Withdrawal"
+      },
+      {
+        "formats": 1,
+        "phrase": "Deactivate policy"
+      },
+      {
+        "formats": 1,
+        "phrase": "Deaffiliate"
+      },
+      {
+        "formats": 1,
+        "phrase": "Deallocate across adapters"
+      },
+      {
+        "formats": 1,
+        "phrase": "Deallocate adapter and lower its cap"
+      },
+      {
+        "formats": 1,
+        "phrase": "Deallocate adapter assets"
+      },
+      {
+        "formats": 1,
+        "phrase": "Deallocate after queue fill"
+      },
+      {
+        "formats": 1,
+        "phrase": "Decide oracle DAO challenge"
+      },
+      {
+        "formats": 1,
+        "phrase": "Decrease FXRP allowance"
+      },
+      {
+        "formats": 1,
+        "phrase": "Decrease RPL allowance"
+      },
+      {
+        "formats": 1,
+        "phrase": "Decrease USDT0 allowance"
+      },
+      {
+        "formats": 1,
+        "phrase": "Decrease rETH allowance"
+      },
+      {
+        "formats": 1,
+        "phrase": "Delegate"
+      },
+      {
+        "formats": 1,
+        "phrase": "Delegate ARB voting power"
+      },
+      {
+        "formats": 1,
+        "phrase": "Delegate CORE"
+      },
+      {
+        "formats": 1,
+        "phrase": "Delegate ENS voting power"
+      },
+      {
+        "formats": 1,
+        "phrase": "Delegate GTC voting power"
+      },
+      {
+        "formats": 1,
+        "phrase": "Delegate HOP voting power"
+      },
+      {
+        "formats": 1,
+        "phrase": "Delegate LPT; existing stake moves to delegate"
+      },
+      {
+        "formats": 1,
+        "phrase": "Delegate POOL voting power"
+      },
+      {
+        "formats": 1,
+        "phrase": "Delegate Payment"
+      },
+      {
+        "formats": 1,
+        "phrase": "Delegate UNI voting power"
+      },
+      {
+        "formats": 1,
+        "phrase": "Delegate decryption rights"
+      },
+      {
+        "formats": 1,
+        "phrase": "Delegate vote power, locks WFLR"
+      },
+      {
+        "formats": 1,
+        "phrase": "Delegate vote power, locks WSGB"
+      },
+      {
+        "formats": 1,
+        "phrase": "Delete Delegation"
+      },
+      {
+        "formats": 1,
+        "phrase": "Delete legacy"
+      },
+      {
+        "formats": 1,
+        "phrase": "Deploy megapool"
+      },
+      {
+        "formats": 1,
+        "phrase": "Deposit ERC-1155 into vault"
+      },
+      {
+        "formats": 1,
+        "phrase": "Deposit ETH as WETH on Polygon"
+      },
+      {
+        "formats": 1,
+        "phrase": "Deposit ETH for node"
+      },
+      {
+        "formats": 1,
+        "phrase": "Deposit ETH for swap order"
+      },
+      {
+        "formats": 1,
+        "phrase": "Deposit ETH to Blast"
+      },
+      {
+        "formats": 1,
+        "phrase": "Deposit Into Cover Pool"
+      },
+      {
+        "formats": 1,
+        "phrase": "Deposit NFTs into vault"
+      },
+      {
+        "formats": 1,
+        "phrase": "Deposit To Strategy"
+      },
+      {
+        "formats": 1,
+        "phrase": "Deposit and start a stream"
+      },
+      {
+        "formats": 1,
+        "phrase": "Deposit approved amount"
+      },
+      {
+        "formats": 1,
+        "phrase": "Deposit collateral"
+      },
+      {
+        "formats": 1,
+        "phrase": "Deposit excess rETH collateral"
+      },
+      {
+        "formats": 1,
+        "phrase": "Deposit into Stablecoin Vault"
+      },
+      {
+        "formats": 1,
+        "phrase": "Deposit or redeem"
+      },
+      {
+        "formats": 1,
+        "phrase": "Deposit to Aster for a user"
+      },
+      {
+        "formats": 1,
+        "phrase": "Deposit to Harbor"
+      },
+      {
+        "formats": 1,
+        "phrase": "Deposit to LlamaPay"
+      },
+      {
+        "formats": 1,
+        "phrase": "Deposit to Maya Protocol"
+      },
+      {
+        "formats": 1,
+        "phrase": "Deposit to vault"
+      },
+      {
+        "formats": 1,
+        "phrase": "Deposit token to Polygon PoS"
+      },
+      {
+        "formats": 1,
+        "phrase": "Deposit tokens into vault"
+      },
+      {
+        "formats": 1,
+        "phrase": "Deposit via Manager"
+      },
+      {
+        "formats": 1,
+        "phrase": "Dequeue Proposals"
+      },
+      {
+        "formats": 1,
+        "phrase": "Deregister"
+      },
+      {
+        "formats": 1,
+        "phrase": "Deregister Group"
+      },
+      {
+        "formats": 1,
+        "phrase": "Disable delegation account, withdraw WFLR"
+      },
+      {
+        "formats": 1,
+        "phrase": "Disable delegation account, withdraw WSGB"
+      },
+      {
+        "formats": 1,
+        "phrase": "Disclose encrypted amount publicly"
+      },
+      {
+        "formats": 1,
+        "phrase": "Dissolve megapool validator"
+      },
+      {
+        "formats": 1,
+        "phrase": "Distribute project rewards"
+      },
+      {
+        "formats": 1,
+        "phrase": "Donate ETH to portal"
+      },
+      {
+        "formats": 1,
+        "phrase": "Donate to pot"
+      },
+      {
+        "formats": 1,
+        "phrase": "Edit FT PUT listing"
+      },
+      {
+        "formats": 1,
+        "phrase": "Edit Insured Token"
+      },
+      {
+        "formats": 1,
+        "phrase": "Edit LP program"
+      },
+      {
+        "formats": 1,
+        "phrase": "Ekubo route partial swap"
+      },
+      {
+        "formats": 1,
+        "phrase": "Encrypted burn"
+      },
+      {
+        "formats": 1,
+        "phrase": "Encrypted mint"
+      },
+      {
+        "formats": 1,
+        "phrase": "Encrypted transfer (auth)"
+      },
+      {
+        "formats": 1,
+        "phrase": "End Beta Mode"
+      },
+      {
+        "formats": 1,
+        "phrase": "End Sale"
+      },
+      {
+        "formats": 1,
+        "phrase": "End airdrop"
+      },
+      {
+        "formats": 1,
+        "phrase": "Enter exit queue"
+      },
+      {
+        "formats": 1,
+        "phrase": "Exchange order"
+      },
+      {
+        "formats": 1,
+        "phrase": "Execute Hotfix"
+      },
+      {
+        "formats": 1,
+        "phrase": "Execute Proposal"
+      },
+      {
+        "formats": 1,
+        "phrase": "Execute account actions"
+      },
+      {
+        "formats": 1,
+        "phrase": "Execute council proposal"
+      },
+      {
+        "formats": 1,
+        "phrase": "Execute encrypted burn"
+      },
+      {
+        "formats": 1,
+        "phrase": "Execute encrypted mint"
+      },
+      {
+        "formats": 1,
+        "phrase": "Execute oracle DAO proposal"
+      },
+      {
+        "formats": 1,
+        "phrase": "Execute pDAO proposal"
+      },
+      {
+        "formats": 1,
+        "phrase": "Execute public burn"
+      },
+      {
+        "formats": 1,
+        "phrase": "Execute public mint"
+      },
+      {
+        "formats": 1,
+        "phrase": "Execute seize"
+      },
+      {
+        "formats": 1,
+        "phrase": "Execute seize (encrypted)"
+      },
+      {
+        "formats": 1,
+        "phrase": "Execute with permit"
+      },
+      {
+        "formats": 1,
+        "phrase": "Exit expired position"
+      },
+      {
+        "formats": 1,
+        "phrase": "Exit expired position to SY"
+      },
+      {
+        "formats": 1,
+        "phrase": "Exit funds"
+      },
+      {
+        "formats": 1,
+        "phrase": "Exit position to SY"
+      },
+      {
+        "formats": 1,
+        "phrase": "Exit position to token"
+      },
+      {
+        "formats": 1,
+        "phrase": "Exit vault into markets"
+      },
+      {
+        "formats": 1,
+        "phrase": "Exit vault into markets, may pay a penalty"
+      },
+      {
+        "formats": 1,
+        "phrase": "Expire unclaimed"
+      },
+      {
+        "formats": 1,
+        "phrase": "File Claim With USD8 Bond"
+      },
+      {
+        "formats": 1,
+        "phrase": "Finalise pDAO proposal"
+      },
+      {
+        "formats": 1,
+        "phrase": "Finalize Blast withdrawal"
+      },
+      {
+        "formats": 1,
+        "phrase": "Finalize Insurance Claim"
+      },
+      {
+        "formats": 1,
+        "phrase": "Finalize T unstaking"
+      },
+      {
+        "formats": 1,
+        "phrase": "Finalize optimistic mint"
+      },
+      {
+        "formats": 1,
+        "phrase": "Finalize unshield"
+      },
+      {
+        "formats": 1,
+        "phrase": "Follow"
+      },
+      {
+        "formats": 1,
+        "phrase": "Force withdraw, may pay a penalty"
+      },
+      {
+        "formats": 1,
+        "phrase": "Freeze ZK address"
+      },
+      {
+        "formats": 1,
+        "phrase": "Freeze address"
+      },
+      {
+        "formats": 1,
+        "phrase": "Freeze payouts"
+      },
+      {
+        "formats": 1,
+        "phrase": "Grant delegator role"
+      },
+      {
+        "formats": 1,
+        "phrase": "Grant vault role"
+      },
+      {
+        "formats": 1,
+        "phrase": "Harvest And Distribute"
+      },
+      {
+        "formats": 1,
+        "phrase": "Harvest LP fees"
+      },
+      {
+        "formats": 1,
+        "phrase": "Increase DCA order"
+      },
+      {
+        "formats": 1,
+        "phrase": "Increase FXRP allowance"
+      },
+      {
+        "formats": 1,
+        "phrase": "Increase Lock Amount"
+      },
+      {
+        "formats": 1,
+        "phrase": "Increase RPL allowance"
+      },
+      {
+        "formats": 1,
+        "phrase": "Increase USDT0 allowance"
+      },
+      {
+        "formats": 1,
+        "phrase": "Increase Unlock Time"
+      },
+      {
+        "formats": 1,
+        "phrase": "Increase rETH allowance"
+      },
+      {
+        "formats": 1,
+        "phrase": "Increase vote-escrow stake"
+      },
+      {
+        "formats": 1,
+        "phrase": "Increase vouch, fee added"
+      },
+      {
+        "formats": 1,
+        "phrase": "Initialise fee distributor"
+      },
+      {
+        "formats": 1,
+        "phrase": "Initialize Circle Integration"
+      },
+      {
+        "formats": 1,
+        "phrase": "Initialize L2 tBTC deposit"
+      },
+      {
+        "formats": 1,
+        "phrase": "Initialize Token Bridge"
+      },
+      {
+        "formats": 1,
+        "phrase": "Initialize pool if needed"
+      },
+      {
+        "formats": 1,
+        "phrase": "Invalidate Claim Nonce"
+      },
+      {
+        "formats": 1,
+        "phrase": "Invalidate session nonce"
+      },
+      {
+        "formats": 1,
+        "phrase": "Invest in FT PUT"
+      },
+      {
+        "formats": 1,
+        "phrase": "Invite member"
+      },
+      {
+        "formats": 1,
+        "phrase": "Join security council"
+      },
+      {
+        "formats": 1,
+        "phrase": "Launch GlueHook pool"
+      },
+      {
+        "formats": 1,
+        "phrase": "Lazy Mint ERC-1155"
+      },
+      {
+        "formats": 1,
+        "phrase": "Lazy Mint ERC-721"
+      },
+      {
+        "formats": 1,
+        "phrase": "Leave oracle DAO"
+      },
+      {
+        "formats": 1,
+        "phrase": "Leave security council"
+      },
+      {
+        "formats": 1,
+        "phrase": "List FT PUT"
+      },
+      {
+        "formats": 1,
+        "phrase": "List NFT (moves to escrow)"
+      },
+      {
+        "formats": 1,
+        "phrase": "Lock CELO"
+      },
+      {
+        "formats": 1,
+        "phrase": "Lock Tokens"
+      },
+      {
+        "formats": 1,
+        "phrase": "Lock tokens"
+      },
+      {
+        "formats": 1,
+        "phrase": "Make FT PUT offer"
+      },
+      {
+        "formats": 1,
+        "phrase": "Make Offer"
+      },
+      {
+        "formats": 1,
+        "phrase": "Make renegotiation offer"
+      },
+      {
+        "formats": 1,
+        "phrase": "Manage ALL unstETH NFTs"
+      },
+      {
+        "formats": 1,
+        "phrase": "Manage FT PUT approvals"
+      },
+      {
+        "formats": 1,
+        "phrase": "Merge artworks"
+      },
+      {
+        "formats": 1,
+        "phrase": "Merge vote-escrow stakes"
+      },
+      {
+        "formats": 1,
+        "phrase": "Meta Transaction"
+      },
+      {
+        "formats": 1,
+        "phrase": "Migrate CHSB to BORG"
+      },
+      {
+        "formats": 1,
+        "phrase": "Mint Bureaucrawl run"
+      },
+      {
+        "formats": 1,
+        "phrase": "Mint Cover Pool Shares"
+      },
+      {
+        "formats": 1,
+        "phrase": "Mint GM Token"
+      },
+      {
+        "formats": 1,
+        "phrase": "Mint POAP"
+      },
+      {
+        "formats": 1,
+        "phrase": "Mint PT and YT"
+      },
+      {
+        "formats": 1,
+        "phrase": "Mint PT and YT from SY"
+      },
+      {
+        "formats": 1,
+        "phrase": "Mint RPL inflation"
+      },
+      {
+        "formats": 1,
+        "phrase": "Mint SY"
+      },
+      {
+        "formats": 1,
+        "phrase": "Mint USD8"
+      },
+      {
+        "formats": 1,
+        "phrase": "Mint airdrop tokens to contract"
+      },
+      {
+        "formats": 1,
+        "phrase": "Mint artwork edition"
+      },
+      {
+        "formats": 1,
+        "phrase": "Mint as NFT holder"
+      },
+      {
+        "formats": 1,
+        "phrase": "Mint order NFT"
+      },
+      {
+        "formats": 1,
+        "phrase": "Mint position NFT"
+      },
+      {
+        "formats": 1,
+        "phrase": "Mint salted order NFT"
+      },
+      {
+        "formats": 1,
+        "phrase": "Mint salted position NFT"
+      },
+      {
+        "formats": 1,
+        "phrase": "Mint vault shares"
+      },
+      {
+        "formats": 1,
+        "phrase": "Mint with native BTC"
+      },
+      {
+        "formats": 1,
+        "phrase": "Modify threshold"
+      },
+      {
+        "formats": 1,
+        "phrase": "Move full borrow position, fees add to debt"
+      },
+      {
+        "formats": 1,
+        "phrase": "Move staked CORE"
+      },
+      {
+        "formats": 1,
+        "phrase": "Move to another vault"
+      },
+      {
+        "formats": 1,
+        "phrase": "Multihop swap on Ekubo"
+      },
+      {
+        "formats": 1,
+        "phrase": "Notify megapool final balance"
+      },
+      {
+        "formats": 1,
+        "phrase": "Notify megapool not exited"
+      },
+      {
+        "formats": 1,
+        "phrase": "Notify megapool validator exit"
+      },
+      {
+        "formats": 1,
+        "phrase": "Open Claim Incident"
+      },
+      {
+        "formats": 1,
+        "phrase": "Open Shield Vault holding"
+      },
+      {
+        "formats": 1,
+        "phrase": "Open buyback pot"
+      },
+      {
+        "formats": 1,
+        "phrase": "Open commitment"
+      },
+      {
+        "formats": 1,
+        "phrase": "Override delegate vote"
+      },
+      {
+        "formats": 1,
+        "phrase": "Override result, unfreeze, pay now"
+      },
+      {
+        "formats": 1,
+        "phrase": "Partial Vote"
+      },
+      {
+        "formats": 1,
+        "phrase": "Pause"
+      },
+      {
+        "formats": 1,
+        "phrase": "Pause all transfers"
+      },
+      {
+        "formats": 1,
+        "phrase": "Pause stream and pay owed"
+      },
+      {
+        "formats": 1,
+        "phrase": "Pause token"
+      },
+      {
+        "formats": 1,
+        "phrase": "Pay for artwork sale"
+      },
+      {
+        "formats": 1,
+        "phrase": "Pay for bulk artwork sale"
+      },
+      {
+        "formats": 1,
+        "phrase": "Pay out a stream"
+      },
+      {
+        "formats": 1,
+        "phrase": "Pay out and withdraw treasury"
+      },
+      {
+        "formats": 1,
+        "phrase": "Pay out market fees"
+      },
+      {
+        "formats": 1,
+        "phrase": "Pay owed and change stream"
+      },
+      {
+        "formats": 1,
+        "phrase": "Permanently Set Booster Config"
+      },
+      {
+        "formats": 1,
+        "phrase": "Permit FXRP"
+      },
+      {
+        "formats": 1,
+        "phrase": "Permit Pool Shares Spending"
+      },
+      {
+        "formats": 1,
+        "phrase": "Permit Token Spending"
+      },
+      {
+        "formats": 1,
+        "phrase": "Permit USD8 Spending"
+      },
+      {
+        "formats": 1,
+        "phrase": "Permit spending"
+      },
+      {
+        "formats": 1,
+        "phrase": "Place auction bid"
+      },
+      {
+        "formats": 1,
+        "phrase": "Place signed auction bid"
+      },
+      {
+        "formats": 1,
+        "phrase": "Post"
+      },
+      {
+        "formats": 1,
+        "phrase": "Prepare Hotfix"
+      },
+      {
+        "formats": 1,
+        "phrase": "Process pending withdrawals"
+      },
+      {
+        "formats": 1,
+        "phrase": "Propose"
+      },
+      {
+        "formats": 1,
+        "phrase": "Propose new owner"
+      },
+      {
+        "formats": 1,
+        "phrase": "Propose ownership transfer"
+      },
+      {
+        "formats": 1,
+        "phrase": "Prove Base withdrawal"
+      },
+      {
+        "formats": 1,
+        "phrase": "Prove Blast withdrawal"
+      },
+      {
+        "formats": 1,
+        "phrase": "Public burn"
+      },
+      {
+        "formats": 1,
+        "phrase": "Public mint"
+      },
+      {
+        "formats": 1,
+        "phrase": "Public to encrypted (auth)"
+      },
+      {
+        "formats": 1,
+        "phrase": "Publish offer"
+      },
+      {
+        "formats": 1,
+        "phrase": "Purchase artworks in bulk"
+      },
+      {
+        "formats": 1,
+        "phrase": "Queue DAI claim for Blast USDB"
+      },
+      {
+        "formats": 1,
+        "phrase": "Quote"
+      },
+      {
+        "formats": 1,
+        "phrase": "Receive Bridged BORG"
+      },
+      {
+        "formats": 1,
+        "phrase": "Record A2A decision"
+      },
+      {
+        "formats": 1,
+        "phrase": "Record agent incident"
+      },
+      {
+        "formats": 1,
+        "phrase": "Recover chain ID"
+      },
+      {
+        "formats": 1,
+        "phrase": "Recover tokens"
+      },
+      {
+        "formats": 1,
+        "phrase": "Redeem GM Token"
+      },
+      {
+        "formats": 1,
+        "phrase": "Redeem L2 tBTC to Bitcoin"
+      },
+      {
+        "formats": 1,
+        "phrase": "Redeem OUSG"
+      },
+      {
+        "formats": 1,
+        "phrase": "Redeem Overdue"
+      },
+      {
+        "formats": 1,
+        "phrase": "Redeem PT and YT"
+      },
+      {
+        "formats": 1,
+        "phrase": "Redeem PT and YT to SY"
+      },
+      {
+        "formats": 1,
+        "phrase": "Redeem SY"
+      },
+      {
+        "formats": 1,
+        "phrase": "Redeem USD8 For USDC"
+      },
+      {
+        "formats": 1,
+        "phrase": "Redeem USDC via Wormhole CCTP"
+      },
+      {
+        "formats": 1,
+        "phrase": "Redeem USDY"
+      },
+      {
+        "formats": 1,
+        "phrase": "Redeem from Stablecoin Vault"
+      },
+      {
+        "formats": 1,
+        "phrase": "Redeem rETH for ETH at current rate"
+      },
+      {
+        "formats": 1,
+        "phrase": "Redeem rUSDY"
+      },
+      {
+        "formats": 1,
+        "phrase": "Redeem sAVAX"
+      },
+      {
+        "formats": 1,
+        "phrase": "Redeem vault shares"
+      },
+      {
+        "formats": 1,
+        "phrase": "Reenter Bundler3"
+      },
+      {
+        "formats": 1,
+        "phrase": "Refresh ALIA score"
+      },
+      {
+        "formats": 1,
+        "phrase": "Refresh ALIA scores batch"
+      },
+      {
+        "formats": 1,
+        "phrase": "Refresh DCA order state"
+      },
+      {
+        "formats": 1,
+        "phrase": "Refresh gauge boost"
+      },
+      {
+        "formats": 1,
+        "phrase": "Refund ETH"
+      },
+      {
+        "formats": 1,
+        "phrase": "Register ENS name"
+      },
+      {
+        "formats": 1,
+        "phrase": "Register Group"
+      },
+      {
+        "formats": 1,
+        "phrase": "Register account"
+      },
+      {
+        "formats": 1,
+        "phrase": "Register agent ERC-8240"
+      },
+      {
+        "formats": 1,
+        "phrase": "Register asset ERC-8240"
+      },
+      {
+        "formats": 1,
+        "phrase": "Register auctions"
+      },
+      {
+        "formats": 1,
+        "phrase": "Register chain"
+      },
+      {
+        "formats": 1,
+        "phrase": "Register emitter and domain"
+      },
+      {
+        "formats": 1,
+        "phrase": "Register node"
+      },
+      {
+        "formats": 1,
+        "phrase": "Register token"
+      },
+      {
+        "formats": 1,
+        "phrase": "Reject transaction"
+      },
+      {
+        "formats": 1,
+        "phrase": "Relay Blast message to L1"
+      },
+      {
+        "formats": 1,
+        "phrase": "Relay Incident Settlement"
+      },
+      {
+        "formats": 1,
+        "phrase": "Relay message from Base"
+      },
+      {
+        "formats": 1,
+        "phrase": "Release ETH from Base bridge"
+      },
+      {
+        "formats": 1,
+        "phrase": "Release bridged token"
+      },
+      {
+        "formats": 1,
+        "phrase": "Release to beneficiaries (fee)"
+      },
+      {
+        "formats": 1,
+        "phrase": "Release token from Base bridge"
+      },
+      {
+        "formats": 1,
+        "phrase": "Relock"
+      },
+      {
+        "formats": 1,
+        "phrase": "Remove Buy Now Price"
+      },
+      {
+        "formats": 1,
+        "phrase": "Remove Cover Pool"
+      },
+      {
+        "formats": 1,
+        "phrase": "Remove FT PUT listing"
+      },
+      {
+        "formats": 1,
+        "phrase": "Remove Member"
+      },
+      {
+        "formats": 1,
+        "phrase": "Remove Profit Receiver"
+      },
+      {
+        "formats": 1,
+        "phrase": "Remove Root"
+      },
+      {
+        "formats": 1,
+        "phrase": "Remove Treasury Strategy"
+      },
+      {
+        "formats": 1,
+        "phrase": "Remove Vote Signer"
+      },
+      {
+        "formats": 1,
+        "phrase": "Remove addresses"
+      },
+      {
+        "formats": 1,
+        "phrase": "Remove allocation adapter"
+      },
+      {
+        "formats": 1,
+        "phrase": "Remove liquidity to PT"
+      },
+      {
+        "formats": 1,
+        "phrase": "Remove liquidity to SY"
+      },
+      {
+        "formats": 1,
+        "phrase": "Remove liquidity to SY and PT"
+      },
+      {
+        "formats": 1,
+        "phrase": "Remove liquidity to token"
+      },
+      {
+        "formats": 1,
+        "phrase": "Remove member"
+      },
+      {
+        "formats": 1,
+        "phrase": "Remove program LP (harvests)"
+      },
+      {
+        "formats": 1,
+        "phrase": "Remove proposer"
+      },
+      {
+        "formats": 1,
+        "phrase": "Remove signer"
+      },
+      {
+        "formats": 1,
+        "phrase": "Remove solver"
+      },
+      {
+        "formats": 1,
+        "phrase": "Renew ENS name"
+      },
+      {
+        "formats": 1,
+        "phrase": "Renounce Beacon Owner"
+      },
+      {
+        "formats": 1,
+        "phrase": "Renounce contract ownership"
+      },
+      {
+        "formats": 1,
+        "phrase": "Renounce delegator role"
+      },
+      {
+        "formats": 1,
+        "phrase": "Renounce ownership permanently"
+      },
+      {
+        "formats": 1,
+        "phrase": "Renounce vault role"
+      },
+      {
+        "formats": 1,
+        "phrase": "Reorder Member"
+      },
+      {
+        "formats": 1,
+        "phrase": "Repay debt"
+      },
+      {
+        "formats": 1,
+        "phrase": "Repay on Morpho Market"
+      },
+      {
+        "formats": 1,
+        "phrase": "Repay with aTokens"
+      },
+      {
+        "formats": 1,
+        "phrase": "Replace FTSO delegations"
+      },
+      {
+        "formats": 1,
+        "phrase": "Replace account signing key"
+      },
+      {
+        "formats": 1,
+        "phrase": "Replace solver"
+      },
+      {
+        "formats": 1,
+        "phrase": "Reprice"
+      },
+      {
+        "formats": 1,
+        "phrase": "Request Cover Pool Exit"
+      },
+      {
+        "formats": 1,
+        "phrase": "Request Redeem"
+      },
+      {
+        "formats": 1,
+        "phrase": "Request UMA unstake"
+      },
+      {
+        "formats": 1,
+        "phrase": "Request Validator Exit"
+      },
+      {
+        "formats": 1,
+        "phrase": "Request burn quota"
+      },
+      {
+        "formats": 1,
+        "phrase": "Request cross-chain redemption"
+      },
+      {
+        "formats": 1,
+        "phrase": "Request offchain cancel"
+      },
+      {
+        "formats": 1,
+        "phrase": "Request optimistic mint"
+      },
+      {
+        "formats": 1,
+        "phrase": "Request public disclosure"
+      },
+      {
+        "formats": 1,
+        "phrase": "Request queued withdrawal"
+      },
+      {
+        "formats": 1,
+        "phrase": "Request redeem of Conduit shares"
+      },
+      {
+        "formats": 1,
+        "phrase": "Request settings change"
+      },
+      {
+        "formats": 1,
+        "phrase": "Request tBTC redemption"
+      },
+      {
+        "formats": 1,
+        "phrase": "Request to leave council"
+      },
+      {
+        "formats": 1,
+        "phrase": "Request to unstake swETH"
+      },
+      {
+        "formats": 1,
+        "phrase": "Request withdrawal (exit fee)"
+      },
+      {
+        "formats": 1,
+        "phrase": "Rescue tokens"
+      },
+      {
+        "formats": 1,
+        "phrase": "Reset Slashing"
+      },
+      {
+        "formats": 1,
+        "phrase": "Resume"
+      },
+      {
+        "formats": 1,
+        "phrase": "Retry delivery"
+      },
+      {
+        "formats": 1,
+        "phrase": "Reveal cross-chain deposit"
+      },
+      {
+        "formats": 1,
+        "phrase": "Reveal tBTC deposit"
+      },
+      {
+        "formats": 1,
+        "phrase": "Reveal vote"
+      },
+      {
+        "formats": 1,
+        "phrase": "Revoke Delegation"
+      },
+      {
+        "formats": 1,
+        "phrase": "Revoke Manager Role"
+      },
+      {
+        "formats": 1,
+        "phrase": "Revoke Upvote"
+      },
+      {
+        "formats": 1,
+        "phrase": "Revoke asset"
+      },
+      {
+        "formats": 1,
+        "phrase": "Revoke decryption delegation"
+      },
+      {
+        "formats": 1,
+        "phrase": "Revoke delegator role"
+      },
+      {
+        "formats": 1,
+        "phrase": "Revoke session"
+      },
+      {
+        "formats": 1,
+        "phrase": "Revoke session by signature"
+      },
+      {
+        "formats": 1,
+        "phrase": "Revoke vault role"
+      },
+      {
+        "formats": 1,
+        "phrase": "Rotate score signer key"
+      },
+      {
+        "formats": 1,
+        "phrase": "Rotate signing key"
+      },
+      {
+        "formats": 1,
+        "phrase": "Run Safe transaction"
+      },
+      {
+        "formats": 1,
+        "phrase": "Run with token allowance"
+      },
+      {
+        "formats": 1,
+        "phrase": "Safe"
+      },
+      {
+        "formats": 1,
+        "phrase": "Schedule Ve33 emissions"
+      },
+      {
+        "formats": 1,
+        "phrase": "Seal gift and accept terms"
+      },
+      {
+        "formats": 1,
+        "phrase": "Seize"
+      },
+      {
+        "formats": 1,
+        "phrase": "Seize (encrypted)"
+      },
+      {
+        "formats": 1,
+        "phrase": "Sell PT for SY"
+      },
+      {
+        "formats": 1,
+        "phrase": "Sell PT for token"
+      },
+      {
+        "formats": 1,
+        "phrase": "Sell YT for SY"
+      },
+      {
+        "formats": 1,
+        "phrase": "Sell YT for token"
+      },
+      {
+        "formats": 1,
+        "phrase": "Send ETH to many"
+      },
+      {
+        "formats": 1,
+        "phrase": "Send LINK and call contract"
+      },
+      {
+        "formats": 1,
+        "phrase": "Send Pool Shares"
+      },
+      {
+        "formats": 1,
+        "phrase": "Send Pool Shares From Account"
+      },
+      {
+        "formats": 1,
+        "phrase": "Send USD8"
+      },
+      {
+        "formats": 1,
+        "phrase": "Send USD8 Booster"
+      },
+      {
+        "formats": 1,
+        "phrase": "Send USD8 Boosters"
+      },
+      {
+        "formats": 1,
+        "phrase": "Send USD8 From Account"
+      },
+      {
+        "formats": 1,
+        "phrase": "Send WFLR"
+      },
+      {
+        "formats": 1,
+        "phrase": "Send WSGB"
+      },
+      {
+        "formats": 1,
+        "phrase": "Send all to recovery wallet"
+      },
+      {
+        "formats": 1,
+        "phrase": "Send fees to ENS owner"
+      },
+      {
+        "formats": 1,
+        "phrase": "Send message to Base"
+      },
+      {
+        "formats": 1,
+        "phrase": "Send message to Blast"
+      },
+      {
+        "formats": 1,
+        "phrase": "Set Account Name"
+      },
+      {
+        "formats": 1,
+        "phrase": "Set Admin"
+      },
+      {
+        "formats": 1,
+        "phrase": "Set Asset USD Feed"
+      },
+      {
+        "formats": 1,
+        "phrase": "Set Booster Operator Rights"
+      },
+      {
+        "formats": 1,
+        "phrase": "Set Booster Signer"
+      },
+      {
+        "formats": 1,
+        "phrase": "Set Booster URI"
+      },
+      {
+        "formats": 1,
+        "phrase": "Set Buy Now Price"
+      },
+      {
+        "formats": 1,
+        "phrase": "Set Claim Bond"
+      },
+      {
+        "formats": 1,
+        "phrase": "Set Cover Pool Cap"
+      },
+      {
+        "formats": 1,
+        "phrase": "Set Exit Timing"
+      },
+      {
+        "formats": 1,
+        "phrase": "Set Follow Module"
+      },
+      {
+        "formats": 1,
+        "phrase": "Set Harvest Buffer"
+      },
+      {
+        "formats": 1,
+        "phrase": "Set Incident Price Rule"
+      },
+      {
+        "formats": 1,
+        "phrase": "Set Incident Timing"
+      },
+      {
+        "formats": 1,
+        "phrase": "Set Insurance Module"
+      },
+      {
+        "formats": 1,
+        "phrase": "Set Max Oracle Age"
+      },
+      {
+        "formats": 1,
+        "phrase": "Set Max Pool Payout"
+      },
+      {
+        "formats": 1,
+        "phrase": "Set Metadata URL"
+      },
+      {
+        "formats": 1,
+        "phrase": "Set Midnight account operator"
+      },
+      {
+        "formats": 1,
+        "phrase": "Set Pause State"
+      },
+      {
+        "formats": 1,
+        "phrase": "Set Pause State Batch"
+      },
+      {
+        "formats": 1,
+        "phrase": "Set Position operator"
+      },
+      {
+        "formats": 1,
+        "phrase": "Set Profit Receiver"
+      },
+      {
+        "formats": 1,
+        "phrase": "Set Protocol Fees"
+      },
+      {
+        "formats": 1,
+        "phrase": "Set RPL locking permission"
+      },
+      {
+        "formats": 1,
+        "phrase": "Set RPL withdrawal address"
+      },
+      {
+        "formats": 1,
+        "phrase": "Set Rewards Duration"
+      },
+      {
+        "formats": 1,
+        "phrase": "Set Savings Vault"
+      },
+      {
+        "formats": 1,
+        "phrase": "Set Score Rate"
+      },
+      {
+        "formats": 1,
+        "phrase": "Set Settlement Windows"
+      },
+      {
+        "formats": 1,
+        "phrase": "Set Stake operator"
+      },
+      {
+        "formats": 1,
+        "phrase": "Set TEE PCR Hash"
+      },
+      {
+        "formats": 1,
+        "phrase": "Set TEE Signer"
+      },
+      {
+        "formats": 1,
+        "phrase": "Set TRC key"
+      },
+      {
+        "formats": 1,
+        "phrase": "Set Treasury"
+      },
+      {
+        "formats": 1,
+        "phrase": "Set USD8 Price Oracle"
+      },
+      {
+        "formats": 1,
+        "phrase": "Set USD8 Token"
+      },
+      {
+        "formats": 1,
+        "phrase": "Set adapter allocation limits"
+      },
+      {
+        "formats": 1,
+        "phrase": "Set allocator"
+      },
+      {
+        "formats": 1,
+        "phrase": "Set attestor timer renewal"
+      },
+      {
+        "formats": 1,
+        "phrase": "Set auto-encrypt (auth)"
+      },
+      {
+        "formats": 1,
+        "phrase": "Set automatic allocation order"
+      },
+      {
+        "formats": 1,
+        "phrase": "Set contract URI"
+      },
+      {
+        "formats": 1,
+        "phrase": "Set delegate wallet"
+      },
+      {
+        "formats": 1,
+        "phrase": "Set encrypted burn permission"
+      },
+      {
+        "formats": 1,
+        "phrase": "Set farming approval"
+      },
+      {
+        "formats": 1,
+        "phrase": "Set fee waiver mode"
+      },
+      {
+        "formats": 1,
+        "phrase": "Set freezer"
+      },
+      {
+        "formats": 1,
+        "phrase": "Set gas-free claims"
+      },
+      {
+        "formats": 1,
+        "phrase": "Set guardian"
+      },
+      {
+        "formats": 1,
+        "phrase": "Set market exposure"
+      },
+      {
+        "formats": 1,
+        "phrase": "Set market exposures"
+      },
+      {
+        "formats": 1,
+        "phrase": "Set minter"
+      },
+      {
+        "formats": 1,
+        "phrase": "Set node reward network"
+      },
+      {
+        "formats": 1,
+        "phrase": "Set node timezone"
+      },
+      {
+        "formats": 1,
+        "phrase": "Set operator authorization"
+      },
+      {
+        "formats": 1,
+        "phrase": "Set or revoke reward caller"
+      },
+      {
+        "formats": 1,
+        "phrase": "Set pauser"
+      },
+      {
+        "formats": 1,
+        "phrase": "Set payout safeguard"
+      },
+      {
+        "formats": 1,
+        "phrase": "Set position manager"
+      },
+      {
+        "formats": 1,
+        "phrase": "Set pot recipient"
+      },
+      {
+        "formats": 1,
+        "phrase": "Set program operator"
+      },
+      {
+        "formats": 1,
+        "phrase": "Set public burn permission"
+      },
+      {
+        "formats": 1,
+        "phrase": "Set rebate delegatee"
+      },
+      {
+        "formats": 1,
+        "phrase": "Set renderer token data"
+      },
+      {
+        "formats": 1,
+        "phrase": "Set reward claim executors"
+      },
+      {
+        "formats": 1,
+        "phrase": "Set sanctions list"
+      },
+      {
+        "formats": 1,
+        "phrase": "Set seizer"
+      },
+      {
+        "formats": 1,
+        "phrase": "Set series names"
+      },
+      {
+        "formats": 1,
+        "phrase": "Set series renderer"
+      },
+      {
+        "formats": 1,
+        "phrase": "Set smoothing pool opt-in"
+      },
+      {
+        "formats": 1,
+        "phrase": "Set token URI"
+      },
+      {
+        "formats": 1,
+        "phrase": "Set vault V2 contract"
+      },
+      {
+        "formats": 1,
+        "phrase": "Set vault deposit limit"
+      },
+      {
+        "formats": 1,
+        "phrase": "Set vault management fee"
+      },
+      {
+        "formats": 1,
+        "phrase": "Set vault performance fee"
+      },
+      {
+        "formats": 1,
+        "phrase": "Set voting delegate"
+      },
+      {
+        "formats": 1,
+        "phrase": "SetProfileMetadataURI"
+      },
+      {
+        "formats": 1,
+        "phrase": "Settle Matured Exit Epochs"
+      },
+      {
+        "formats": 1,
+        "phrase": "Settle auction and deliver artworks"
+      },
+      {
+        "formats": 1,
+        "phrase": "Settle auction funds"
+      },
+      {
+        "formats": 1,
+        "phrase": "Setup Safe"
+      },
+      {
+        "formats": 1,
+        "phrase": "Setup Safe L2"
+      },
+      {
+        "formats": 1,
+        "phrase": "Shield"
+      },
+      {
+        "formats": 1,
+        "phrase": "Shield Tokens"
+      },
+      {
+        "formats": 1,
+        "phrase": "Sign Wyvern order"
+      },
+      {
+        "formats": 1,
+        "phrase": "Sign spot order"
+      },
+      {
+        "formats": 1,
+        "phrase": "SmartCredit.io"
+      },
+      {
+        "formats": 1,
+        "phrase": "Split multihop swap"
+      },
+      {
+        "formats": 1,
+        "phrase": "Sponsor market"
+      },
+      {
+        "formats": 1,
+        "phrase": "Stake AVAX"
+      },
+      {
+        "formats": 1,
+        "phrase": "Stake CORE"
+      },
+      {
+        "formats": 1,
+        "phrase": "Stake ETH for rETH (deposit fee applies)"
+      },
+      {
+        "formats": 1,
+        "phrase": "Stake ETH with SSV"
+      },
+      {
+        "formats": 1,
+        "phrase": "Stake LP tokens"
+      },
+      {
+        "formats": 1,
+        "phrase": "Stake POL"
+      },
+      {
+        "formats": 1,
+        "phrase": "Stake RPL (restarts withdrawal cooldown)"
+      },
+      {
+        "formats": 1,
+        "phrase": "Stake RPL for node (restarts withdrawal cooldown)"
+      },
+      {
+        "formats": 1,
+        "phrase": "Stake T"
+      },
+      {
+        "formats": 1,
+        "phrase": "Stake UMA"
+      },
+      {
+        "formats": 1,
+        "phrase": "Stake and vote"
+      },
+      {
+        "formats": 1,
+        "phrase": "Stake megapool validator"
+      },
+      {
+        "formats": 1,
+        "phrase": "Start LINK migration to stLINK"
+      },
+      {
+        "formats": 1,
+        "phrase": "Start a stream"
+      },
+      {
+        "formats": 1,
+        "phrase": "Start owner transfer"
+      },
+      {
+        "formats": 1,
+        "phrase": "Start soft timelock countdown"
+      },
+      {
+        "formats": 1,
+        "phrase": "Start unstaking T"
+      },
+      {
+        "formats": 1,
+        "phrase": "Submit council proposal"
+      },
+      {
+        "formats": 1,
+        "phrase": "Submit oracle DAO proposal"
+      },
+      {
+        "formats": 1,
+        "phrase": "Submit pDAO proposal, lock RPL bond"
+      },
+      {
+        "formats": 1,
+        "phrase": "Submit share permit"
+      },
+      {
+        "formats": 1,
+        "phrase": "Subscribe to OUSG"
+      },
+      {
+        "formats": 1,
+        "phrase": "Subscribe to USDY"
+      },
+      {
+        "formats": 1,
+        "phrase": "Subscribe to rUSDY"
+      },
+      {
+        "formats": 1,
+        "phrase": "Supply Collateral on Morpho Market"
+      },
+      {
+        "formats": 1,
+        "phrase": "Supply as collateral"
+      },
+      {
+        "formats": 1,
+        "phrase": "Supply collateral"
+      },
+      {
+        "formats": 1,
+        "phrase": "Supply collateral and borrow"
+      },
+      {
+        "formats": 1,
+        "phrase": "Supply collateral, borrow or exit"
+      },
+      {
+        "formats": 1,
+        "phrase": "Supply on Morpho Market"
+      },
+      {
+        "formats": 1,
+        "phrase": "Supply to Morpho market"
+      },
+      {
+        "formats": 1,
+        "phrase": "Supply to Surge"
+      },
+      {
+        "formats": 1,
+        "phrase": "Swap & Bridge via Across"
+      },
+      {
+        "formats": 1,
+        "phrase": "Swap & Bridge via AcrossV4"
+      },
+      {
+        "formats": 1,
+        "phrase": "Swap & Bridge via AcrossV4Swap"
+      },
+      {
+        "formats": 1,
+        "phrase": "Swap & Bridge via AllBridge"
+      },
+      {
+        "formats": 1,
+        "phrase": "Swap & Bridge via ArbitrumBridge"
+      },
+      {
+        "formats": 1,
+        "phrase": "Swap & Bridge via CelerCircleBridge"
+      },
+      {
+        "formats": 1,
+        "phrase": "Swap & Bridge via Centrifuge"
+      },
+      {
+        "formats": 1,
+        "phrase": "Swap & Bridge via Chainflip"
+      },
+      {
+        "formats": 1,
+        "phrase": "Swap & Bridge via DeBridgeDln"
+      },
+      {
+        "formats": 1,
+        "phrase": "Swap & Bridge via Frax"
+      },
+      {
+        "formats": 1,
+        "phrase": "Swap & Bridge via Garden"
+      },
+      {
+        "formats": 1,
+        "phrase": "Swap & Bridge via GasZip"
+      },
+      {
+        "formats": 1,
+        "phrase": "Swap & Bridge via Glacis"
+      },
+      {
+        "formats": 1,
+        "phrase": "Swap & Bridge via GnosisBridge"
+      },
+      {
+        "formats": 1,
+        "phrase": "Swap & Bridge via LayerSwap"
+      },
+      {
+        "formats": 1,
+        "phrase": "Swap & Bridge via LiFiIntentEscrowV2"
+      },
+      {
+        "formats": 1,
+        "phrase": "Swap & Bridge via M0"
+      },
+      {
+        "formats": 1,
+        "phrase": "Swap & Bridge via Mayan"
+      },
+      {
+        "formats": 1,
+        "phrase": "Swap & Bridge via MegaETHBridge"
+      },
+      {
+        "formats": 1,
+        "phrase": "Swap & Bridge via NEARIntents"
+      },
+      {
+        "formats": 1,
+        "phrase": "Swap & Bridge via OmniBridge"
+      },
+      {
+        "formats": 1,
+        "phrase": "Swap & Bridge via OptimismBridge"
+      },
+      {
+        "formats": 1,
+        "phrase": "Swap & Bridge via PaxosTransit"
+      },
+      {
+        "formats": 1,
+        "phrase": "Swap & Bridge via PolygonBridge"
+      },
+      {
+        "formats": 1,
+        "phrase": "Swap & Bridge via PolymerCCTP"
+      },
+      {
+        "formats": 1,
+        "phrase": "Swap & Bridge via RelayDepository"
+      },
+      {
+        "formats": 1,
+        "phrase": "Swap & Bridge via Squid"
+      },
+      {
+        "formats": 1,
+        "phrase": "Swap & Bridge via Stargate"
+      },
+      {
+        "formats": 1,
+        "phrase": "Swap & Bridge via Superset"
+      },
+      {
+        "formats": 1,
+        "phrase": "Swap & Bridge via Symbiosis"
+      },
+      {
+        "formats": 1,
+        "phrase": "Swap & Bridge via ThorSwap"
+      },
+      {
+        "formats": 1,
+        "phrase": "Swap & Bridge via Unit"
+      },
+      {
+        "formats": 1,
+        "phrase": "Swap (encrypted)"
+      },
+      {
+        "formats": 1,
+        "phrase": "Swap (public)"
+      },
+      {
+        "formats": 1,
+        "phrase": "Swap ETH"
+      },
+      {
+        "formats": 1,
+        "phrase": "Swap ETH via TeraSwap"
+      },
+      {
+        "formats": 1,
+        "phrase": "Swap SY for PT"
+      },
+      {
+        "formats": 1,
+        "phrase": "Swap SY for YT"
+      },
+      {
+        "formats": 1,
+        "phrase": "Swap adapter priority"
+      },
+      {
+        "formats": 1,
+        "phrase": "Swap legacy RPL for RPL"
+      },
+      {
+        "formats": 1,
+        "phrase": "Swap route node on Ekubo"
+      },
+      {
+        "formats": 1,
+        "phrase": "Swap signer"
+      },
+      {
+        "formats": 1,
+        "phrase": "Swap to variable"
+      },
+      {
+        "formats": 1,
+        "phrase": "Swap token"
+      },
+      {
+        "formats": 1,
+        "phrase": "Swap token for PT"
+      },
+      {
+        "formats": 1,
+        "phrase": "Swap token for YT"
+      },
+      {
+        "formats": 1,
+        "phrase": "Swap token via SY"
+      },
+      {
+        "formats": 1,
+        "phrase": "Swap tokens"
+      },
+      {
+        "formats": 1,
+        "phrase": "Swap tokens via TeraSwap"
+      },
+      {
+        "formats": 1,
+        "phrase": "Swap with Permit2"
+      },
+      {
+        "formats": 1,
+        "phrase": "Sweep expired"
+      },
+      {
+        "formats": 1,
+        "phrase": "Take offer (amount at maturity)"
+      },
+      {
+        "formats": 1,
+        "phrase": "Toggle auto-encrypt"
+      },
+      {
+        "formats": 1,
+        "phrase": "Toggle auto-encrypt (auth)"
+      },
+      {
+        "formats": 1,
+        "phrase": "Transfer (encrypted to public)"
+      },
+      {
+        "formats": 1,
+        "phrase": "Transfer Beacon Owner"
+      },
+      {
+        "formats": 1,
+        "phrase": "Transfer From"
+      },
+      {
+        "formats": 1,
+        "phrase": "Transfer LP program"
+      },
+      {
+        "formats": 1,
+        "phrase": "Transfer Timelock"
+      },
+      {
+        "formats": 1,
+        "phrase": "Transfer Tokens"
+      },
+      {
+        "formats": 1,
+        "phrase": "Transfer airdrop token"
+      },
+      {
+        "formats": 1,
+        "phrase": "Transfer delegator ownership"
+      },
+      {
+        "formats": 1,
+        "phrase": "Transfer from"
+      },
+      {
+        "formats": 1,
+        "phrase": "Transfer vault ownership"
+      },
+      {
+        "formats": 1,
+        "phrase": "Undelegate LPT; full unbond resigns orchestrator"
+      },
+      {
+        "formats": 1,
+        "phrase": "Unfollow"
+      },
+      {
+        "formats": 1,
+        "phrase": "Unfreeze ZK address"
+      },
+      {
+        "formats": 1,
+        "phrase": "Unfreeze address"
+      },
+      {
+        "formats": 1,
+        "phrase": "Unfreeze payouts"
+      },
+      {
+        "formats": 1,
+        "phrase": "UniswapX Dutch Order"
+      },
+      {
+        "formats": 1,
+        "phrase": "UniswapX Exclusive Dutch Order"
+      },
+      {
+        "formats": 1,
+        "phrase": "UniswapX Limit Order"
+      },
+      {
+        "formats": 1,
+        "phrase": "UniswapX V2 Dutch Order"
+      },
+      {
+        "formats": 1,
+        "phrase": "Unlimited permit if needed"
+      },
+      {
+        "formats": 1,
+        "phrase": "Unlock"
+      },
+      {
+        "formats": 1,
+        "phrase": "Unpause all transfers"
+      },
+      {
+        "formats": 1,
+        "phrase": "Unpause token"
+      },
+      {
+        "formats": 1,
+        "phrase": "Unset RPL withdrawal address"
+      },
+      {
+        "formats": 1,
+        "phrase": "Unstake"
+      },
+      {
+        "formats": 1,
+        "phrase": "Unstake CORE"
+      },
+      {
+        "formats": 1,
+        "phrase": "Unstake ETH"
+      },
+      {
+        "formats": 1,
+        "phrase": "Unstake LINK, forfeit unvested, reset stake age"
+      },
+      {
+        "formats": 1,
+        "phrase": "Unstake POL"
+      },
+      {
+        "formats": 1,
+        "phrase": "Unstake RPL (restarts unstaking period)"
+      },
+      {
+        "formats": 1,
+        "phrase": "Unstake RPL for node (restarts unstaking period)"
+      },
+      {
+        "formats": 1,
+        "phrase": "Unstake legacy RPL (restarts unstaking period)"
+      },
+      {
+        "formats": 1,
+        "phrase": "Unstake legacy RPL for node (restarts unstaking period)"
+      },
+      {
+        "formats": 1,
+        "phrase": "Unvouch, exit fee deducted"
+      },
+      {
+        "formats": 1,
+        "phrase": "Unwhitelist"
+      },
+      {
+        "formats": 1,
+        "phrase": "Unwrap"
+      },
+      {
+        "formats": 1,
+        "phrase": "Unwrap EthFlow's WETH"
+      },
+      {
+        "formats": 1,
+        "phrase": "Update & Deposit"
+      },
+      {
+        "formats": 1,
+        "phrase": "Update Lock"
+      },
+      {
+        "formats": 1,
+        "phrase": "Update NFT metadata URL"
+      },
+      {
+        "formats": 1,
+        "phrase": "Update Vault State"
+      },
+      {
+        "formats": 1,
+        "phrase": "Update Wormhole finality"
+      },
+      {
+        "formats": 1,
+        "phrase": "Update agent firmware"
+      },
+      {
+        "formats": 1,
+        "phrase": "Update agent status"
+      },
+      {
+        "formats": 1,
+        "phrase": "Update artwork CIDs"
+      },
+      {
+        "formats": 1,
+        "phrase": "Update asset custodian"
+      },
+      {
+        "formats": 1,
+        "phrase": "Update deposit whitelist"
+      },
+      {
+        "formats": 1,
+        "phrase": "Update legacy"
+      },
+      {
+        "formats": 1,
+        "phrase": "Update position NFT metadata"
+      },
+      {
+        "formats": 1,
+        "phrase": "Update wrapped token"
+      },
+      {
+        "formats": 1,
+        "phrase": "Upgrade Circle Integration"
+      },
+      {
+        "formats": 1,
+        "phrase": "Upgrade Cover Pools"
+      },
+      {
+        "formats": 1,
+        "phrase": "Upgrade Token Bridge"
+      },
+      {
+        "formats": 1,
+        "phrase": "Upgrade contract"
+      },
+      {
+        "formats": 1,
+        "phrase": "Upvote"
+      },
+      {
+        "formats": 1,
+        "phrase": "Validate session call"
+      },
+      {
+        "formats": 1,
+        "phrase": "Void market"
+      },
+      {
+        "formats": 1,
+        "phrase": "Vote for pool fee"
+      },
+      {
+        "formats": 1,
+        "phrase": "Vote on council proposal"
+      },
+      {
+        "formats": 1,
+        "phrase": "Vote on oracle DAO proposal"
+      },
+      {
+        "formats": 1,
+        "phrase": "Vote on pDAO proposal"
+      },
+      {
+        "formats": 1,
+        "phrase": "Vouch, entry fee added"
+      },
+      {
+        "formats": 1,
+        "phrase": "Withdraw All"
+      },
+      {
+        "formats": 1,
+        "phrase": "Withdraw CELO"
+      },
+      {
+        "formats": 1,
+        "phrase": "Withdraw CORE"
+      },
+      {
+        "formats": 1,
+        "phrase": "Withdraw Collateral from Morpho Market"
+      },
+      {
+        "formats": 1,
+        "phrase": "Withdraw ERC-20 token"
+      },
+      {
+        "formats": 1,
+        "phrase": "Withdraw ETH deposit"
+      },
+      {
+        "formats": 1,
+        "phrase": "Withdraw ETH from legacy"
+      },
+      {
+        "formats": 1,
+        "phrase": "Withdraw From Strategy"
+      },
+      {
+        "formats": 1,
+        "phrase": "Withdraw LP tokens"
+      },
+      {
+        "formats": 1,
+        "phrase": "Withdraw POL rewards"
+      },
+      {
+        "formats": 1,
+        "phrase": "Withdraw RNat"
+      },
+      {
+        "formats": 1,
+        "phrase": "Withdraw RPL treasury balance"
+      },
+      {
+        "formats": 1,
+        "phrase": "Withdraw USDS from Sky Savings"
+      },
+      {
+        "formats": 1,
+        "phrase": "Withdraw all RNat, half of locked is burned"
+      },
+      {
+        "formats": 1,
+        "phrase": "Withdraw and claim"
+      },
+      {
+        "formats": 1,
+        "phrase": "Withdraw from Blur Pool"
+      },
+      {
+        "formats": 1,
+        "phrase": "Withdraw from Hyperliquid"
+      },
+      {
+        "formats": 1,
+        "phrase": "Withdraw from LlamaPay"
+      },
+      {
+        "formats": 1,
+        "phrase": "Withdraw from Morpho Market"
+      },
+      {
+        "formats": 1,
+        "phrase": "Withdraw from Morpho market"
+      },
+      {
+        "formats": 1,
+        "phrase": "Withdraw from Surge"
+      },
+      {
+        "formats": 1,
+        "phrase": "Withdraw loan"
+      },
+      {
+        "formats": 1,
+        "phrase": "Withdraw protocol fees"
+      },
+      {
+        "formats": 1,
+        "phrase": "Withdraw undelegated LPT"
+      },
+      {
+        "formats": 1,
+        "phrase": "Withdraw unstaked RPL"
+      },
+      {
+        "formats": 1,
+        "phrase": "Withdraw unstaked RPL for node"
+      },
+      {
+        "formats": 1,
+        "phrase": "Withdraw, exit fee deducted"
+      },
+      {
+        "formats": 1,
+        "phrase": "Withdrawal message"
+      },
+      {
+        "formats": 1,
+        "phrase": "Wrap"
+      },
+      {
+        "formats": 1,
+        "phrase": "Wrap EthFlow's ETH"
+      },
+      {
+        "formats": 1,
+        "phrase": "Wrap all EthFlow's ETH"
+      },
+      {
+        "formats": 1,
+        "phrase": "Wrap native coin + bridge payload"
+      },
+      {
+        "formats": 1,
+        "phrase": "Wrap native coin and bridge"
+      },
+      {
+        "formats": 1,
+        "phrase": "batch claims rewards"
+      },
+      {
+        "formats": 1,
+        "phrase": "create order"
+      },
+      {
+        "formats": 1,
+        "phrase": "follow_with_sign"
+      },
+      {
+        "formats": 1,
+        "phrase": "link"
+      },
+      {
+        "formats": 1,
+        "phrase": "link_with_sig"
+      },
+      {
+        "formats": 1,
+        "phrase": "mint"
+      },
+      {
+        "formats": 1,
+        "phrase": "mirror"
+      },
+      {
+        "formats": 1,
+        "phrase": "mirror_with_sig"
+      },
+      {
+        "formats": 1,
+        "phrase": "opt out of airdrop"
+      },
+      {
+        "formats": 1,
+        "phrase": "post_with_sign"
+      },
+      {
+        "formats": 1,
+        "phrase": "quote_with_sign"
+      },
+      {
+        "formats": 1,
+        "phrase": "set executors"
+      },
+      {
+        "formats": 1,
+        "phrase": "set recipients"
+      },
+      {
+        "formats": 1,
+        "phrase": "set_block_status"
+      },
+      {
+        "formats": 1,
+        "phrase": "set_block_status_with_sig"
+      },
+      {
+        "formats": 1,
+        "phrase": "set_profile_metadata_with_sign"
+      },
+      {
+        "formats": 1,
+        "phrase": "sign multisig operation"
+      },
+      {
+        "formats": 1,
+        "phrase": "swap"
+      },
+      {
+        "formats": 1,
+        "phrase": "unfollow_with_sign"
+      },
+      {
+        "formats": 1,
+        "phrase": "unlink"
+      },
+      {
+        "formats": 1,
+        "phrase": "unlink_with_sig"
+      }
+    ],
+    "intent_phrases_used_once": 895,
+    "of_them_among_the_ten_of_the_function_names": [
+      "swap",
+      "set",
+      "claim",
+      "withdraw",
+      "deposit"
+    ],
+    "placeholders": {
+      "four_or_more": 60,
+      "median": 2,
+      "most": 8,
+      "ninth_decile": 3,
+      "none": 141,
+      "one": 404,
+      "three": 182,
+      "two": 330
+    },
+    "template_characters": {
+      "longest": 444,
+      "median": 39,
+      "ninth_decile": 96
+    },
+    "templates_reading_inside_an_array": 38,
+    "templates_with_a_token_amount": 527,
+    "templates_with_an_address": 603,
+    "ten_most_common_first_words": 842
+  },
+  "names": {
+    "all": [
+      {
+        "contracts": 23,
+        "distinct_signers": 378,
+        "name": "swap",
+        "parameter_lists": 5,
+        "wasm": 7
+      },
+      {
+        "contracts": 7,
+        "distinct_signers": 88,
+        "name": "withdraw",
+        "parameter_lists": 6,
+        "wasm": 6
+      },
+      {
+        "contracts": 13,
+        "distinct_signers": 9,
+        "name": "set_price",
+        "parameter_lists": 5,
+        "wasm": 6
+      },
+      {
+        "contracts": 5,
+        "distinct_signers": 6,
+        "name": "execute",
+        "parameter_lists": 5,
+        "wasm": 5
+      },
+      {
+        "contracts": 6,
+        "distinct_signers": 5,
+        "name": "claim",
+        "parameter_lists": 5,
+        "wasm": 5
+      },
+      {
+        "contracts": 5,
+        "distinct_signers": 170,
+        "name": "transfer",
+        "parameter_lists": 1,
+        "wasm": 4
+      },
+      {
+        "contracts": 4,
+        "distinct_signers": 73,
+        "name": "deposit",
+        "parameter_lists": 3,
+        "wasm": 4
+      },
+      {
+        "contracts": 4,
+        "distinct_signers": 7,
+        "name": "exec",
+        "parameter_lists": 3,
+        "wasm": 4
+      },
+      {
+        "contracts": 5,
+        "distinct_signers": 95,
+        "name": "redeem",
+        "parameter_lists": 2,
+        "wasm": 3
+      },
+      {
+        "contracts": 5,
+        "distinct_signers": 43,
+        "name": "submit",
+        "parameter_lists": 2,
+        "wasm": 3
+      },
+      {
+        "contracts": 3,
+        "distinct_signers": 43,
+        "name": "swap_chained",
+        "parameter_lists": 2,
+        "wasm": 3
+      },
+      {
+        "contracts": 3,
+        "distinct_signers": 4,
+        "name": "execute_route",
+        "parameter_lists": 2,
+        "wasm": 3
+      },
+      {
+        "contracts": 3,
+        "distinct_signers": 3,
+        "name": "upgrade",
+        "parameter_lists": 2,
+        "wasm": 3
+      },
+      {
+        "contracts": 2,
+        "distinct_signers": 1499,
+        "name": "harvest",
+        "parameter_lists": 2,
+        "wasm": 2
+      },
+      {
+        "contracts": 2,
+        "distinct_signers": 85,
+        "name": "safe_transfer",
+        "parameter_lists": 1,
+        "wasm": 2
+      },
+      {
+        "contracts": 11,
+        "distinct_signers": 21,
+        "name": "report",
+        "parameter_lists": 2,
+        "wasm": 2
+      },
+      {
+        "contracts": 2,
+        "distinct_signers": 3,
+        "name": "burn",
+        "parameter_lists": 2,
+        "wasm": 2
+      },
+      {
+        "contracts": 3,
+        "distinct_signers": 2,
+        "name": "accrue",
+        "parameter_lists": 2,
+        "wasm": 2
+      },
+      {
+        "contracts": 3,
+        "distinct_signers": 2,
+        "name": "keep_alive",
+        "parameter_lists": 2,
+        "wasm": 2
+      },
+      {
+        "contracts": 2,
+        "distinct_signers": 2,
+        "name": "mint",
+        "parameter_lists": 2,
+        "wasm": 2
+      },
+      {
+        "contracts": 2,
+        "distinct_signers": 2,
+        "name": "update",
+        "parameter_lists": 2,
+        "wasm": 2
+      },
+      {
+        "contracts": 2,
+        "distinct_signers": 1,
+        "name": "bump_instance",
+        "parameter_lists": 1,
+        "wasm": 2
+      },
+      {
+        "contracts": 1,
+        "distinct_signers": 7687,
+        "name": "plant",
+        "parameter_lists": 1,
+        "wasm": 1
+      },
+      {
+        "contracts": 1,
+        "distinct_signers": 3000,
+        "name": "work",
+        "parameter_lists": 1,
+        "wasm": 1
+      },
+      {
+        "contracts": 1,
+        "distinct_signers": 1019,
+        "name": "batch_plant",
+        "parameter_lists": 1,
+        "wasm": 1
+      },
+      {
+        "contracts": 1,
+        "distinct_signers": 271,
+        "name": "swap_exact_input_single_hints",
+        "parameter_lists": 1,
+        "wasm": 1
+      },
+      {
+        "contracts": 1,
+        "distinct_signers": 140,
+        "name": "batch_work",
+        "parameter_lists": 1,
+        "wasm": 1
+      },
+      {
+        "contracts": 3,
+        "distinct_signers": 24,
+        "name": "withdraw_assets",
+        "parameter_lists": 1,
+        "wasm": 1
+      },
+      {
+        "contracts": 1,
+        "distinct_signers": 10,
+        "name": "swap_strict_receive",
+        "parameter_lists": 1,
+        "wasm": 1
+      },
+      {
+        "contracts": 1,
+        "distinct_signers": 9,
+        "name": "deposit_for_burn",
+        "parameter_lists": 1,
+        "wasm": 1
+      },
+      {
+        "contracts": 8,
+        "distinct_signers": 9,
+        "name": "deposit_position",
+        "parameter_lists": 1,
+        "wasm": 1
+      },
+      {
+        "contracts": 1,
+        "distinct_signers": 9,
+        "name": "mint_and_forward",
+        "parameter_lists": 1,
+        "wasm": 1
+      },
+      {
+        "contracts": 1,
+        "distinct_signers": 9,
+        "name": "swap_split",
+        "parameter_lists": 1,
+        "wasm": 1
+      },
+      {
+        "contracts": 1,
+        "distinct_signers": 8,
+        "name": "sm",
+        "parameter_lists": 1,
+        "wasm": 1
+      },
+      {
+        "contracts": 6,
+        "distinct_signers": 8,
+        "name": "withdraw_position",
+        "parameter_lists": 1,
+        "wasm": 1
+      },
+      {
+        "contracts": 1,
+        "distinct_signers": 6,
+        "name": "execute_redemptions",
+        "parameter_lists": 1,
+        "wasm": 1
+      },
+      {
+        "contracts": 3,
+        "distinct_signers": 6,
+        "name": "execute_transaction",
+        "parameter_lists": 1,
+        "wasm": 1
+      },
+      {
+        "contracts": 1,
+        "distinct_signers": 4,
+        "name": "claim_withdrawal",
+        "parameter_lists": 1,
+        "wasm": 1
+      },
+      {
+        "contracts": 1,
+        "distinct_signers": 4,
+        "name": "route_if",
+        "parameter_lists": 1,
+        "wasm": 1
+      },
+      {
+        "contracts": 1,
+        "distinct_signers": 4,
+        "name": "swap_chained_strict_receive",
+        "parameter_lists": 1,
+        "wasm": 1
+      },
+      {
+        "contracts": 2,
+        "distinct_signers": 3,
+        "name": "batch",
+        "parameter_lists": 1,
+        "wasm": 1
+      },
+      {
+        "contracts": 1,
+        "distinct_signers": 3,
+        "name": "claim_backfill",
+        "parameter_lists": 1,
+        "wasm": 1
+      },
+      {
+        "contracts": 1,
+        "distinct_signers": 3,
+        "name": "credit_voucher",
+        "parameter_lists": 1,
+        "wasm": 1
+      },
+      {
+        "contracts": 1,
+        "distinct_signers": 3,
+        "name": "execute_strategy",
+        "parameter_lists": 1,
+        "wasm": 1
+      },
+      {
+        "contracts": 1,
+        "distinct_signers": 3,
+        "name": "grant_role_batch",
+        "parameter_lists": 1,
+        "wasm": 1
+      },
+      {
+        "contracts": 1,
+        "distinct_signers": 3,
+        "name": "submit_prices",
+        "parameter_lists": 1,
+        "wasm": 1
+      },
+      {
+        "contracts": 1,
+        "distinct_signers": 3,
+        "name": "swap_exact_in",
+        "parameter_lists": 1,
+        "wasm": 1
+      },
+      {
+        "contracts": 1,
+        "distinct_signers": 3,
+        "name": "write_prices",
+        "parameter_lists": 1,
+        "wasm": 1
+      },
+      {
+        "contracts": 1,
+        "distinct_signers": 2,
+        "name": "add_signer",
+        "parameter_lists": 1,
+        "wasm": 1
+      },
+      {
+        "contracts": 2,
+        "distinct_signers": 2,
+        "name": "claim_all_position_fees",
+        "parameter_lists": 1,
+        "wasm": 1
+      },
+      {
+        "contracts": 1,
+        "distinct_signers": 2,
+        "name": "collect_with_hints",
+        "parameter_lists": 1,
+        "wasm": 1
+      },
+      {
+        "contracts": 1,
+        "distinct_signers": 2,
+        "name": "current_seed",
+        "parameter_lists": 1,
+        "wasm": 1
+      },
+      {
+        "contracts": 1,
+        "distinct_signers": 2,
+        "name": "decrease_liquidity_with_hints",
+        "parameter_lists": 1,
+        "wasm": 1
+      },
+      {
+        "contracts": 2,
+        "distinct_signers": 2,
+        "name": "pay",
+        "parameter_lists": 1,
+        "wasm": 1
+      },
+      {
+        "contracts": 1,
+        "distinct_signers": 2,
+        "name": "refresh_many",
+        "parameter_lists": 1,
+        "wasm": 1
+      },
+      {
+        "contracts": 1,
+        "distinct_signers": 2,
+        "name": "register_key",
+        "parameter_lists": 1,
+        "wasm": 1
+      },
+      {
+        "contracts": 1,
+        "distinct_signers": 2,
+        "name": "revoke_role_batch",
+        "parameter_lists": 1,
+        "wasm": 1
+      },
+      {
+        "contracts": 1,
+        "distinct_signers": 2,
+        "name": "s",
+        "parameter_lists": 1,
+        "wasm": 1
+      },
+      {
+        "contracts": 2,
+        "distinct_signers": 2,
+        "name": "set_total_supply",
+        "parameter_lists": 1,
+        "wasm": 1
+      },
+      {
+        "contracts": 1,
+        "distinct_signers": 2,
+        "name": "swap_exact_asset_for_pt",
+        "parameter_lists": 1,
+        "wasm": 1
+      },
+      {
+        "contracts": 1,
+        "distinct_signers": 2,
+        "name": "swap_exact_tokens_for_tokens",
+        "parameter_lists": 1,
+        "wasm": 1
+      },
+      {
+        "contracts": 2,
+        "distinct_signers": 2,
+        "name": "yeet",
+        "parameter_lists": 1,
+        "wasm": 1
+      },
+      {
+        "contracts": 1,
+        "distinct_signers": 1,
+        "name": "accept",
+        "parameter_lists": 1,
+        "wasm": 1
+      },
+      {
+        "contracts": 1,
+        "distinct_signers": 1,
+        "name": "accept_admin",
+        "parameter_lists": 1,
+        "wasm": 1
+      },
+      {
+        "contracts": 1,
+        "distinct_signers": 1,
+        "name": "add_power_to_card",
+        "parameter_lists": 1,
+        "wasm": 1
+      },
+      {
+        "contracts": 1,
+        "distinct_signers": 1,
+        "name": "approve",
+        "parameter_lists": 1,
+        "wasm": 1
+      },
+      {
+        "contracts": 1,
+        "distinct_signers": 1,
+        "name": "arm",
+        "parameter_lists": 1,
+        "wasm": 1
+      },
+      {
+        "contracts": 1,
+        "distinct_signers": 1,
+        "name": "burn_from",
+        "parameter_lists": 1,
+        "wasm": 1
+      },
+      {
+        "contracts": 1,
+        "distinct_signers": 1,
+        "name": "cache_price",
+        "parameter_lists": 1,
+        "wasm": 1
+      },
+      {
+        "contracts": 1,
+        "distinct_signers": 1,
+        "name": "config_pool_rewards",
+        "parameter_lists": 1,
+        "wasm": 1
+      },
+      {
+        "contracts": 1,
+        "distinct_signers": 1,
+        "name": "create",
+        "parameter_lists": 1,
+        "wasm": 1
+      },
+      {
+        "contracts": 2,
+        "distinct_signers": 1,
+        "name": "create_collateral",
+        "parameter_lists": 1,
+        "wasm": 1
+      },
+      {
+        "contracts": 1,
+        "distinct_signers": 1,
+        "name": "create_transfer",
+        "parameter_lists": 1,
+        "wasm": 1
+      },
+      {
+        "contracts": 1,
+        "distinct_signers": 1,
+        "name": "create_user",
+        "parameter_lists": 1,
+        "wasm": 1
+      },
+      {
+        "contracts": 1,
+        "distinct_signers": 1,
+        "name": "distribute",
+        "parameter_lists": 1,
+        "wasm": 1
+      },
+      {
+        "contracts": 3,
+        "distinct_signers": 1,
+        "name": "distribute_fees",
+        "parameter_lists": 1,
+        "wasm": 1
+      },
+      {
+        "contracts": 1,
+        "distinct_signers": 1,
+        "name": "distribute_outstanding_reward",
+        "parameter_lists": 1,
+        "wasm": 1
+      },
+      {
+        "contracts": 1,
+        "distinct_signers": 1,
+        "name": "distribute_rewards",
+        "parameter_lists": 1,
+        "wasm": 1
+      },
+      {
+        "contracts": 1,
+        "distinct_signers": 1,
+        "name": "exec_op",
+        "parameter_lists": 1,
+        "wasm": 1
+      },
+      {
+        "contracts": 1,
+        "distinct_signers": 1,
+        "name": "execute_order",
+        "parameter_lists": 1,
+        "wasm": 1
+      },
+      {
+        "contracts": 1,
+        "distinct_signers": 1,
+        "name": "execute_settlement_transfer",
+        "parameter_lists": 1,
+        "wasm": 1
+      },
+      {
+        "contracts": 1,
+        "distinct_signers": 1,
+        "name": "fill_liquidity",
+        "parameter_lists": 1,
+        "wasm": 1
+      },
+      {
+        "contracts": 1,
+        "distinct_signers": 1,
+        "name": "flash_loan",
+        "parameter_lists": 1,
+        "wasm": 1
+      },
+      {
+        "contracts": 1,
+        "distinct_signers": 1,
+        "name": "go",
+        "parameter_lists": 1,
+        "wasm": 1
+      },
+      {
+        "contracts": 1,
+        "distinct_signers": 1,
+        "name": "import_cb_batch",
+        "parameter_lists": 1,
+        "wasm": 1
+      },
+      {
+        "contracts": 1,
+        "distinct_signers": 1,
+        "name": "interchain_transfer",
+        "parameter_lists": 1,
+        "wasm": 1
+      },
+      {
+        "contracts": 1,
+        "distinct_signers": 1,
+        "name": "invoke",
+        "parameter_lists": 1,
+        "wasm": 1
+      },
+      {
+        "contracts": 1,
+        "distinct_signers": 1,
+        "name": "join_pool",
+        "parameter_lists": 1,
+        "wasm": 1
+      },
+      {
+        "contracts": 1,
+        "distinct_signers": 1,
+        "name": "keeper_push_nav",
+        "parameter_lists": 1,
+        "wasm": 1
+      },
+      {
+        "contracts": 3,
+        "distinct_signers": 1,
+        "name": "liquidate_asset",
+        "parameter_lists": 1,
+        "wasm": 1
+      },
+      {
+        "contracts": 1,
+        "distinct_signers": 1,
+        "name": "lock",
+        "parameter_lists": 1,
+        "wasm": 1
+      },
+      {
+        "contracts": 7,
+        "distinct_signers": 1,
+        "name": "lock_fees",
+        "parameter_lists": 1,
+        "wasm": 1
+      },
+      {
+        "contracts": 1,
+        "distinct_signers": 1,
+        "name": "lz_receive",
+        "parameter_lists": 1,
+        "wasm": 1
+      },
+      {
+        "contracts": 1,
+        "distinct_signers": 1,
+        "name": "make_principal_payment",
+        "parameter_lists": 1,
+        "wasm": 1
+      },
+      {
+        "contracts": 2,
+        "distinct_signers": 1,
+        "name": "migrate_delegations",
+        "parameter_lists": 1,
+        "wasm": 1
+      },
+      {
+        "contracts": 1,
+        "distinct_signers": 1,
+        "name": "migrate_undelegation",
+        "parameter_lists": 1,
+        "wasm": 1
+      },
+      {
+        "contracts": 1,
+        "distinct_signers": 1,
+        "name": "mint_and_update",
+        "parameter_lists": 1,
+        "wasm": 1
+      },
+      {
+        "contracts": 1,
+        "distinct_signers": 1,
+        "name": "mint_badge",
+        "parameter_lists": 1,
+        "wasm": 1
+      },
+      {
+        "contracts": 1,
+        "distinct_signers": 1,
+        "name": "new_sell_order",
+        "parameter_lists": 1,
+        "wasm": 1
+      },
+      {
+        "contracts": 1,
+        "distinct_signers": 1,
+        "name": "pay_gas",
+        "parameter_lists": 1,
+        "wasm": 1
+      },
+      {
+        "contracts": 4,
+        "distinct_signers": 1,
+        "name": "publish_statements",
+        "parameter_lists": 1,
+        "wasm": 1
+      },
+      {
+        "contracts": 1,
+        "distinct_signers": 1,
+        "name": "push_pyth_lazer",
+        "parameter_lists": 1,
+        "wasm": 1
+      },
+      {
+        "contracts": 1,
+        "distinct_signers": 1,
+        "name": "queue_withdrawal",
+        "parameter_lists": 1,
+        "wasm": 1
+      },
+      {
+        "contracts": 1,
+        "distinct_signers": 1,
+        "name": "rebalance",
+        "parameter_lists": 1,
+        "wasm": 1
+      },
+      {
+        "contracts": 9,
+        "distinct_signers": 1,
+        "name": "reconcile_chunk",
+        "parameter_lists": 1,
+        "wasm": 1
+      },
+      {
+        "contracts": 1,
+        "distinct_signers": 1,
+        "name": "recv_message",
+        "parameter_lists": 1,
+        "wasm": 1
+      },
+      {
+        "contracts": 1,
+        "distinct_signers": 1,
+        "name": "refresh",
+        "parameter_lists": 1,
+        "wasm": 1
+      },
+      {
+        "contracts": 3,
+        "distinct_signers": 1,
+        "name": "refresh_boosted_underlying",
+        "parameter_lists": 1,
+        "wasm": 1
+      },
+      {
+        "contracts": 1,
+        "distinct_signers": 1,
+        "name": "refresh_markets",
+        "parameter_lists": 1,
+        "wasm": 1
+      },
+      {
+        "contracts": 3,
+        "distinct_signers": 1,
+        "name": "refresh_nav_root",
+        "parameter_lists": 1,
+        "wasm": 1
+      },
+      {
+        "contracts": 1,
+        "distinct_signers": 1,
+        "name": "register_with_uri",
+        "parameter_lists": 1,
+        "wasm": 1
+      },
+      {
+        "contracts": 1,
+        "distinct_signers": 1,
+        "name": "release",
+        "parameter_lists": 1,
+        "wasm": 1
+      },
+      {
+        "contracts": 1,
+        "distinct_signers": 1,
+        "name": "remove_liquidity",
+        "parameter_lists": 1,
+        "wasm": 1
+      },
+      {
+        "contracts": 1,
+        "distinct_signers": 1,
+        "name": "requote",
+        "parameter_lists": 1,
+        "wasm": 1
+      },
+      {
+        "contracts": 1,
+        "distinct_signers": 1,
+        "name": "resync_idle_balance",
+        "parameter_lists": 1,
+        "wasm": 1
+      },
+      {
+        "contracts": 1,
+        "distinct_signers": 1,
+        "name": "run",
+        "parameter_lists": 1,
+        "wasm": 1
+      },
+      {
+        "contracts": 1,
+        "distinct_signers": 1,
+        "name": "send",
+        "parameter_lists": 1,
+        "wasm": 1
+      },
+      {
+        "contracts": 1,
+        "distinct_signers": 1,
+        "name": "set_caps",
+        "parameter_lists": 1,
+        "wasm": 1
+      },
+      {
+        "contracts": 1,
+        "distinct_signers": 1,
+        "name": "set_price_at",
+        "parameter_lists": 1,
+        "wasm": 1
+      },
+      {
+        "contracts": 1,
+        "distinct_signers": 1,
+        "name": "set_price_for_arbitrum",
+        "parameter_lists": 1,
+        "wasm": 1
+      },
+      {
+        "contracts": 1,
+        "distinct_signers": 1,
+        "name": "set_title",
+        "parameter_lists": 1,
+        "wasm": 1
+      },
+      {
+        "contracts": 1,
+        "distinct_signers": 1,
+        "name": "set_value",
+        "parameter_lists": 1,
+        "wasm": 1
+      },
+      {
+        "contracts": 1,
+        "distinct_signers": 1,
+        "name": "settle",
+        "parameter_lists": 1,
+        "wasm": 1
+      },
+      {
+        "contracts": 1,
+        "distinct_signers": 1,
+        "name": "settle_interest",
+        "parameter_lists": 1,
+        "wasm": 1
+      },
+      {
+        "contracts": 1,
+        "distinct_signers": 1,
+        "name": "ss",
+        "parameter_lists": 1,
+        "wasm": 1
+      },
+      {
+        "contracts": 1,
+        "distinct_signers": 1,
+        "name": "ss_if",
+        "parameter_lists": 1,
+        "wasm": 1
+      },
+      {
+        "contracts": 1,
+        "distinct_signers": 1,
+        "name": "stage_mint",
+        "parameter_lists": 1,
+        "wasm": 1
+      },
+      {
+        "contracts": 1,
+        "distinct_signers": 1,
+        "name": "strict_send",
+        "parameter_lists": 1,
+        "wasm": 1
+      },
+      {
+        "contracts": 1,
+        "distinct_signers": 1,
+        "name": "swap_exact_input",
+        "parameter_lists": 1,
+        "wasm": 1
+      },
+      {
+        "contracts": 1,
+        "distinct_signers": 1,
+        "name": "swap_exact_input_single",
+        "parameter_lists": 1,
+        "wasm": 1
+      },
+      {
+        "contracts": 1,
+        "distinct_signers": 1,
+        "name": "swap_exact_out",
+        "parameter_lists": 1,
+        "wasm": 1
+      },
+      {
+        "contracts": 1,
+        "distinct_signers": 1,
+        "name": "swap_split_trust",
+        "parameter_lists": 1,
+        "wasm": 1
+      },
+      {
+        "contracts": 1,
+        "distinct_signers": 1,
+        "name": "sync_from_feed",
+        "parameter_lists": 1,
+        "wasm": 1
+      },
+      {
+        "contracts": 1,
+        "distinct_signers": 1,
+        "name": "trade",
+        "parameter_lists": 1,
+        "wasm": 1
+      },
+      {
+        "contracts": 1,
+        "distinct_signers": 1,
+        "name": "update_batch_ed25519_persistent",
+        "parameter_lists": 1,
+        "wasm": 1
+      },
+      {
+        "contracts": 1,
+        "distinct_signers": 1,
+        "name": "update_many",
+        "parameter_lists": 1,
+        "wasm": 1
+      },
+      {
+        "contracts": 1,
+        "distinct_signers": 1,
+        "name": "update_price",
+        "parameter_lists": 1,
+        "wasm": 1
+      },
+      {
+        "contracts": 1,
+        "distinct_signers": 1,
+        "name": "update_price_feeds",
+        "parameter_lists": 1,
+        "wasm": 1
+      },
+      {
+        "contracts": 1,
+        "distinct_signers": 1,
+        "name": "update_tree",
+        "parameter_lists": 1,
+        "wasm": 1
+      },
+      {
+        "contracts": 1,
+        "distinct_signers": 1,
+        "name": "update_wallet",
+        "parameter_lists": 1,
+        "wasm": 1
+      },
+      {
+        "contracts": 1,
+        "distinct_signers": 1,
+        "name": "withdraw_yields",
+        "parameter_lists": 1,
+        "wasm": 1
+      }
+    ],
+    "distinct_names": 141,
+    "first_words": [
+      {
+        "distinct_signers": 447,
+        "functions": 37,
+        "names": 13,
+        "wasm": 16,
+        "word": "swap"
+      },
+      {
+        "distinct_signers": 14,
+        "functions": 20,
+        "names": 7,
+        "wasm": 10,
+        "word": "set"
+      },
+      {
+        "distinct_signers": 120,
+        "functions": 17,
+        "names": 4,
+        "wasm": 9,
+        "word": "withdraw"
+      },
+      {
+        "distinct_signers": 27,
+        "functions": 15,
+        "names": 7,
+        "wasm": 13,
+        "word": "execute"
+      },
+      {
+        "distinct_signers": 91,
+        "functions": 13,
+        "names": 3,
+        "wasm": 6,
+        "word": "deposit"
+      },
+      {
+        "distinct_signers": 21,
+        "functions": 11,
+        "names": 1,
+        "wasm": 2,
+        "word": "report"
+      },
+      {
+        "distinct_signers": 13,
+        "functions": 10,
+        "names": 4,
+        "wasm": 7,
+        "word": "claim"
+      },
+      {
+        "distinct_signers": 5,
+        "functions": 9,
+        "names": 5,
+        "wasm": 5,
+        "word": "refresh"
+      },
+      {
+        "distinct_signers": 1,
+        "functions": 9,
+        "names": 1,
+        "wasm": 1,
+        "word": "reconcile"
+      },
+      {
+        "distinct_signers": 8,
+        "functions": 8,
+        "names": 7,
+        "wasm": 8,
+        "word": "update"
+      },
+      {
+        "distinct_signers": 2,
+        "functions": 8,
+        "names": 2,
+        "wasm": 2,
+        "word": "lock"
+      },
+      {
+        "distinct_signers": 46,
+        "functions": 6,
+        "names": 2,
+        "wasm": 4,
+        "word": "submit"
+      },
+      {
+        "distinct_signers": 4,
+        "functions": 6,
+        "names": 4,
+        "wasm": 4,
+        "word": "distribute"
+      },
+      {
+        "distinct_signers": 170,
+        "functions": 5,
+        "names": 1,
+        "wasm": 4,
+        "word": "transfer"
+      },
+      {
+        "distinct_signers": 95,
+        "functions": 5,
+        "names": 1,
+        "wasm": 3,
+        "word": "redeem"
+      },
+      {
+        "distinct_signers": 12,
+        "functions": 5,
+        "names": 4,
+        "wasm": 5,
+        "word": "mint"
+      },
+      {
+        "distinct_signers": 8,
+        "functions": 5,
+        "names": 2,
+        "wasm": 5,
+        "word": "exec"
+      },
+      {
+        "distinct_signers": 4,
+        "functions": 5,
+        "names": 4,
+        "wasm": 4,
+        "word": "create"
+      },
+      {
+        "distinct_signers": 1022,
+        "functions": 4,
+        "names": 3,
+        "wasm": 2,
+        "word": "batch"
+      },
+      {
+        "distinct_signers": 1,
+        "functions": 4,
+        "names": 1,
+        "wasm": 1,
+        "word": "publish"
+      },
+      {
+        "distinct_signers": 4,
+        "functions": 3,
+        "names": 2,
+        "wasm": 3,
+        "word": "burn"
+      },
+      {
+        "distinct_signers": 3,
+        "functions": 3,
+        "names": 2,
+        "wasm": 2,
+        "word": "pay"
+      },
+      {
+        "distinct_signers": 3,
+        "functions": 3,
+        "names": 1,
+        "wasm": 3,
+        "word": "upgrade"
+      },
+      {
+        "distinct_signers": 2,
+        "functions": 3,
+        "names": 1,
+        "wasm": 2,
+        "word": "accrue"
+      },
+      {
+        "distinct_signers": 2,
+        "functions": 3,
+        "names": 1,
+        "wasm": 2,
+        "word": "keep"
+      },
+      {
+        "distinct_signers": 1,
+        "functions": 3,
+        "names": 1,
+        "wasm": 1,
+        "word": "liquidate"
+      },
+      {
+        "distinct_signers": 1,
+        "functions": 3,
+        "names": 2,
+        "wasm": 1,
+        "word": "migrate"
+      },
+      {
+        "distinct_signers": 1499,
+        "functions": 2,
+        "names": 1,
+        "wasm": 2,
+        "word": "harvest"
+      },
+      {
+        "distinct_signers": 85,
+        "functions": 2,
+        "names": 1,
+        "wasm": 2,
+        "word": "safe"
+      },
+      {
+        "distinct_signers": 3,
+        "functions": 2,
+        "names": 2,
+        "wasm": 2,
+        "word": "add"
+      },
+      {
+        "distinct_signers": 3,
+        "functions": 2,
+        "names": 2,
+        "wasm": 2,
+        "word": "register"
+      },
+      {
+        "distinct_signers": 2,
+        "functions": 2,
+        "names": 2,
+        "wasm": 2,
+        "word": "accept"
+      },
+      {
+        "distinct_signers": 2,
+        "functions": 2,
+        "names": 2,
+        "wasm": 2,
+        "word": "settle"
+      },
+      {
+        "distinct_signers": 2,
+        "functions": 2,
+        "names": 1,
+        "wasm": 1,
+        "word": "yeet"
+      },
+      {
+        "distinct_signers": 1,
+        "functions": 2,
+        "names": 1,
+        "wasm": 2,
+        "word": "bump"
+      },
+      {
+        "distinct_signers": 1,
+        "functions": 2,
+        "names": 2,
+        "wasm": 1,
+        "word": "ss"
+      },
+      {
+        "distinct_signers": 7687,
+        "functions": 1,
+        "names": 1,
+        "wasm": 1,
+        "word": "plant"
+      },
+      {
+        "distinct_signers": 3000,
+        "functions": 1,
+        "names": 1,
+        "wasm": 1,
+        "word": "work"
+      },
+      {
+        "distinct_signers": 8,
+        "functions": 1,
+        "names": 1,
+        "wasm": 1,
+        "word": "sm"
+      },
+      {
+        "distinct_signers": 4,
+        "functions": 1,
+        "names": 1,
+        "wasm": 1,
+        "word": "route"
+      },
+      {
+        "distinct_signers": 3,
+        "functions": 1,
+        "names": 1,
+        "wasm": 1,
+        "word": "credit"
+      },
+      {
+        "distinct_signers": 3,
+        "functions": 1,
+        "names": 1,
+        "wasm": 1,
+        "word": "grant"
+      },
+      {
+        "distinct_signers": 3,
+        "functions": 1,
+        "names": 1,
+        "wasm": 1,
+        "word": "write"
+      },
+      {
+        "distinct_signers": 2,
+        "functions": 1,
+        "names": 1,
+        "wasm": 1,
+        "word": "collect"
+      },
+      {
+        "distinct_signers": 2,
+        "functions": 1,
+        "names": 1,
+        "wasm": 1,
+        "word": "current"
+      },
+      {
+        "distinct_signers": 2,
+        "functions": 1,
+        "names": 1,
+        "wasm": 1,
+        "word": "decrease"
+      },
+      {
+        "distinct_signers": 2,
+        "functions": 1,
+        "names": 1,
+        "wasm": 1,
+        "word": "revoke"
+      },
+      {
+        "distinct_signers": 2,
+        "functions": 1,
+        "names": 1,
+        "wasm": 1,
+        "word": "s"
+      },
+      {
+        "distinct_signers": 1,
+        "functions": 1,
+        "names": 1,
+        "wasm": 1,
+        "word": "approve"
+      },
+      {
+        "distinct_signers": 1,
+        "functions": 1,
+        "names": 1,
+        "wasm": 1,
+        "word": "arm"
+      },
+      {
+        "distinct_signers": 1,
+        "functions": 1,
+        "names": 1,
+        "wasm": 1,
+        "word": "cache"
+      },
+      {
+        "distinct_signers": 1,
+        "functions": 1,
+        "names": 1,
+        "wasm": 1,
+        "word": "config"
+      },
+      {
+        "distinct_signers": 1,
+        "functions": 1,
+        "names": 1,
+        "wasm": 1,
+        "word": "fill"
+      },
+      {
+        "distinct_signers": 1,
+        "functions": 1,
+        "names": 1,
+        "wasm": 1,
+        "word": "flash"
+      },
+      {
+        "distinct_signers": 1,
+        "functions": 1,
+        "names": 1,
+        "wasm": 1,
+        "word": "go"
+      },
+      {
+        "distinct_signers": 1,
+        "functions": 1,
+        "names": 1,
+        "wasm": 1,
+        "word": "import"
+      },
+      {
+        "distinct_signers": 1,
+        "functions": 1,
+        "names": 1,
+        "wasm": 1,
+        "word": "interchain"
+      },
+      {
+        "distinct_signers": 1,
+        "functions": 1,
+        "names": 1,
+        "wasm": 1,
+        "word": "invoke"
+      },
+      {
+        "distinct_signers": 1,
+        "functions": 1,
+        "names": 1,
+        "wasm": 1,
+        "word": "join"
+      },
+      {
+        "distinct_signers": 1,
+        "functions": 1,
+        "names": 1,
+        "wasm": 1,
+        "word": "keeper"
+      },
+      {
+        "distinct_signers": 1,
+        "functions": 1,
+        "names": 1,
+        "wasm": 1,
+        "word": "lz"
+      },
+      {
+        "distinct_signers": 1,
+        "functions": 1,
+        "names": 1,
+        "wasm": 1,
+        "word": "make"
+      },
+      {
+        "distinct_signers": 1,
+        "functions": 1,
+        "names": 1,
+        "wasm": 1,
+        "word": "new"
+      },
+      {
+        "distinct_signers": 1,
+        "functions": 1,
+        "names": 1,
+        "wasm": 1,
+        "word": "push"
+      },
+      {
+        "distinct_signers": 1,
+        "functions": 1,
+        "names": 1,
+        "wasm": 1,
+        "word": "queue"
+      },
+      {
+        "distinct_signers": 1,
+        "functions": 1,
+        "names": 1,
+        "wasm": 1,
+        "word": "rebalance"
+      },
+      {
+        "distinct_signers": 1,
+        "functions": 1,
+        "names": 1,
+        "wasm": 1,
+        "word": "recv"
+      },
+      {
+        "distinct_signers": 1,
+        "functions": 1,
+        "names": 1,
+        "wasm": 1,
+        "word": "release"
+      },
+      {
+        "distinct_signers": 1,
+        "functions": 1,
+        "names": 1,
+        "wasm": 1,
+        "word": "remove"
+      },
+      {
+        "distinct_signers": 1,
+        "functions": 1,
+        "names": 1,
+        "wasm": 1,
+        "word": "requote"
+      },
+      {
+        "distinct_signers": 1,
+        "functions": 1,
+        "names": 1,
+        "wasm": 1,
+        "word": "resync"
+      },
+      {
+        "distinct_signers": 1,
+        "functions": 1,
+        "names": 1,
+        "wasm": 1,
+        "word": "run"
+      },
+      {
+        "distinct_signers": 1,
+        "functions": 1,
+        "names": 1,
+        "wasm": 1,
+        "word": "send"
+      },
+      {
+        "distinct_signers": 1,
+        "functions": 1,
+        "names": 1,
+        "wasm": 1,
+        "word": "stage"
+      },
+      {
+        "distinct_signers": 1,
+        "functions": 1,
+        "names": 1,
+        "wasm": 1,
+        "word": "strict"
+      },
+      {
+        "distinct_signers": 1,
+        "functions": 1,
+        "names": 1,
+        "wasm": 1,
+        "word": "sync"
+      },
+      {
+        "distinct_signers": 1,
+        "functions": 1,
+        "names": 1,
+        "wasm": 1,
+        "word": "trade"
+      }
+    ],
+    "functions_whose_name_is_in_one_wasm": {
+      "distinct_signers": 9040,
+      "functions": 167
+    },
+    "functions_whose_name_is_shared": {
+      "distinct_signers": 2311,
+      "functions": 115
+    },
+    "most_signed": [
+      {
+        "contract": "CDL74RF5BLYR2YBLCCI7F5FB6TPSCLKEJUBSD2RSVWZ4YHF3VMFAIGWA",
+        "distinct_signers": 7687,
+        "function": "plant",
+        "wasm_with_that_name": 1
+      },
+      {
+        "contract": "CDL74RF5BLYR2YBLCCI7F5FB6TPSCLKEJUBSD2RSVWZ4YHF3VMFAIGWA",
+        "distinct_signers": 3000,
+        "function": "work",
+        "wasm_with_that_name": 1
+      },
+      {
+        "contract": "CBGSBKYMYO6OMGHQXXNOBRGVUDFUDVC2XLC3SXON5R2SNXILR7XCKKY3",
+        "distinct_signers": 1499,
+        "function": "harvest",
+        "wasm_with_that_name": 2
+      },
+      {
+        "contract": "CCISQHV7UC3NZQ5WGADCNDYCG4FRWNKPISEGPLKADC3FFYEBG7QYIPRO",
+        "distinct_signers": 1019,
+        "function": "batch_plant",
+        "wasm_with_that_name": 1
+      },
+      {
+        "contract": "CDMIM23WOUL5CZBKX3GOA3V5R5AMVIMTCP52KCDQORWELAPLJ27WZCHL",
+        "distinct_signers": 271,
+        "function": "swap_exact_input_single_hints",
+        "wasm_with_that_name": 1
+      },
+      {
+        "contract": "CDMJRRH5MAJLB7T5SQAWQOOL7UJ3BABGTURSVKIE6AEDSXESDDJIBVCT",
+        "distinct_signers": 250,
+        "function": "swap",
+        "wasm_with_that_name": 7
+      },
+      {
+        "contract": "CDL74RF5BLYR2YBLCCI7F5FB6TPSCLKEJUBSD2RSVWZ4YHF3VMFAIGWA",
+        "distinct_signers": 188,
+        "function": "harvest",
+        "wasm_with_that_name": 2
+      },
+      {
+        "contract": "CCISQHV7UC3NZQ5WGADCNDYCG4FRWNKPISEGPLKADC3FFYEBG7QYIPRO",
+        "distinct_signers": 140,
+        "function": "batch_work",
+        "wasm_with_that_name": 1
+      }
+    ],
+    "names_in_one_wasm": 119,
+    "names_in_three_or_more_wasm": 13,
+    "names_in_two_or_more_wasm": 22,
+    "shared_names_with_two_or_more_parameter_lists": 19,
+    "stellar_asset_contracts": [
+      {
+        "distinct_signers": 2802,
+        "functions": 3,
+        "name": "burn"
+      },
+      {
+        "distinct_signers": 525,
+        "functions": 27,
+        "name": "transfer"
+      },
+      {
+        "distinct_signers": 10,
+        "functions": 8,
+        "name": "approve"
+      },
+      {
+        "distinct_signers": 2,
+        "functions": 1,
+        "name": "decimals"
+      },
+      {
+        "distinct_signers": 1,
+        "functions": 2,
+        "name": "mint"
+      },
+      {
+        "distinct_signers": 1,
+        "functions": 1,
+        "name": "trust"
+      }
+    ],
+    "ten_most_common_first_words": {
+      "distinct_signers": 726,
+      "functions": 149
+    }
+  },
+  "sample": {
+    "distinct_signers_of_followed": 9545,
+    "functions_followed": 282,
+    "functions_in_sample": 337,
+    "stellar_asset_contract_functions": 42
+  },
+  "values": {
+    "per_function": [
+      {
+        "distinct_signers": 12,
+        "functions": 27,
+        "row": "No value at all"
+      },
+      {
+        "distinct_signers": 8,
+        "functions": 11,
+        "row": "Values, none of them at a fixed position"
+      },
+      {
+        "distinct_signers": 1542,
+        "functions": 45,
+        "row": "1 value at a fixed position"
+      },
+      {
+        "distinct_signers": 8653,
+        "functions": 48,
+        "row": "2 values at a fixed position"
+      },
+      {
+        "distinct_signers": 3400,
+        "functions": 50,
+        "row": "3 values at a fixed position"
+      },
+      {
+        "distinct_signers": 317,
+        "functions": 76,
+        "row": "4 to 6 values at a fixed position"
+      },
+      {
+        "distinct_signers": 338,
+        "functions": 25,
+        "row": "7 or more values at a fixed position"
+      }
+    ],
+    "reach": [
+      {
+        "distinct_signers": 8470,
+        "functions": 123,
+        "row": "Every value is at a fixed position"
+      },
+      {
+        "distinct_signers": 2776,
+        "functions": 132,
+        "row": "At least one value is in a vector, behind an option or in a union case"
+      },
+      {
+        "distinct_signers": 9505,
+        "functions": 214,
+        "row": "An address at a fixed position"
+      },
+      {
+        "distinct_signers": 1699,
+        "functions": 87,
+        "row": "Two or more addresses at fixed positions"
+      }
+    ],
+    "token_quantities": [
+      {
+        "distinct_signers": 9420,
+        "functions": 126,
+        "row": "Takes a token quantity"
+      },
+      {
+        "distinct_signers": 8510,
+        "functions": 108,
+        "row": "A quantity at a fixed position"
+      },
+      {
+        "distinct_signers": 1095,
+        "functions": 18,
+        "row": "Quantities only in a vector, behind an option or in a union case"
+      },
+      {
+        "distinct_signers": 451,
+        "functions": 35,
+        "row": "A quantity at a fixed position, and the call names its token"
+      },
+      {
+        "distinct_signers": 8107,
+        "functions": 53,
+        "row": "A quantity at a fixed position, and a token is not in the arguments"
+      },
+      {
+        "distinct_signers": 298,
+        "functions": 20,
+        "row": "A quantity at a fixed position, nothing authorized below, and a token contract called or among the arguments"
+      }
+    ]
+  }
+}
